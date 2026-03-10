@@ -729,6 +729,93 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("customers");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.CustomerAddress", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AddressType")
+                        .HasColumnType("integer")
+                        .HasColumnName("address_type");
+
+                    b.Property<string>("City")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("city");
+
+                    b.Property<string>("Country")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("country");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("integer")
+                        .HasColumnName("customer_id");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<bool>("IsDefault")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_default");
+
+                    b.Property<string>("Label")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("label");
+
+                    b.Property<string>("Line1")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("line1");
+
+                    b.Property<string>("Line2")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("line2");
+
+                    b.Property<string>("PostalCode")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("postal_code");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("state");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_customer_addresses");
+
+                    b.HasIndex("CustomerId")
+                        .HasDatabaseName("ix_customer_addresses_customer_id");
+
+                    b.ToTable("customer_addresses");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.Expense", b =>
                 {
                     b.Property<int>("Id")
@@ -900,6 +987,165 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("file_attachments");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.Invoice", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int?>("CreditTerms")
+                        .HasColumnType("integer")
+                        .HasColumnName("credit_terms");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("integer")
+                        .HasColumnName("customer_id");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<DateTime>("DueDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("due_date");
+
+                    b.Property<string>("ExternalId")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("external_id");
+
+                    b.Property<string>("ExternalRef")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("external_ref");
+
+                    b.Property<DateTime>("InvoiceDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("invoice_date");
+
+                    b.Property<string>("InvoiceNumber")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("invoice_number");
+
+                    b.Property<DateTime?>("LastSyncedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_synced_at");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("notes");
+
+                    b.Property<string>("Provider")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("provider");
+
+                    b.Property<int?>("SalesOrderId")
+                        .HasColumnType("integer")
+                        .HasColumnName("sales_order_id");
+
+                    b.Property<int?>("ShipmentId")
+                        .HasColumnType("integer")
+                        .HasColumnName("shipment_id");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<decimal>("TaxRate")
+                        .HasPrecision(8, 6)
+                        .HasColumnType("numeric(8,6)")
+                        .HasColumnName("tax_rate");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_invoices");
+
+                    b.HasIndex("CustomerId")
+                        .HasDatabaseName("ix_invoices_customer_id");
+
+                    b.HasIndex("InvoiceNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ix_invoices_invoice_number");
+
+                    b.HasIndex("SalesOrderId")
+                        .HasDatabaseName("ix_invoices_sales_order_id");
+
+                    b.HasIndex("ShipmentId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_invoices_shipment_id");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_invoices_status");
+
+                    b.ToTable("invoices");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.InvoiceLine", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("description");
+
+                    b.Property<int>("InvoiceId")
+                        .HasColumnType("integer")
+                        .HasColumnName("invoice_id");
+
+                    b.Property<int>("LineNumber")
+                        .HasColumnType("integer")
+                        .HasColumnName("line_number");
+
+                    b.Property<int?>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer")
+                        .HasColumnName("quantity");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("unit_price");
+
+                    b.HasKey("Id")
+                        .HasName("pk_invoice_lines");
+
+                    b.HasIndex("InvoiceId")
+                        .HasDatabaseName("ix_invoice_lines_invoice_id");
+
+                    b.HasIndex("PartId")
+                        .HasDatabaseName("ix_invoice_lines_part_id");
+
+                    b.ToTable("invoice_lines");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.Job", b =>
                 {
                     b.Property<int>("Id")
@@ -983,6 +1229,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("provider");
 
+                    b.Property<int?>("SalesOrderLineId")
+                        .HasColumnType("integer")
+                        .HasColumnName("sales_order_line_id");
+
                     b.Property<DateTime?>("StartDate")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("start_date");
@@ -1019,6 +1269,9 @@ namespace QBEngineer.Data.Migrations
                     b.HasIndex("JobNumber")
                         .IsUnique()
                         .HasDatabaseName("ix_jobs_job_number");
+
+                    b.HasIndex("SalesOrderLineId")
+                        .HasDatabaseName("ix_jobs_sales_order_line_id");
 
                     b.HasIndex("TrackTypeId", "CurrentStageId")
                         .HasDatabaseName("ix_jobs_track_type_id_current_stage_id");
@@ -1591,6 +1844,133 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("parts");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.Payment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("amount");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("integer")
+                        .HasColumnName("customer_id");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("ExternalId")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("external_id");
+
+                    b.Property<string>("ExternalRef")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("external_ref");
+
+                    b.Property<DateTime?>("LastSyncedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_synced_at");
+
+                    b.Property<int>("Method")
+                        .HasColumnType("integer")
+                        .HasColumnName("method");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("notes");
+
+                    b.Property<DateTime>("PaymentDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("payment_date");
+
+                    b.Property<string>("PaymentNumber")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("payment_number");
+
+                    b.Property<string>("Provider")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("provider");
+
+                    b.Property<string>("ReferenceNumber")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("reference_number");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_payments");
+
+                    b.HasIndex("CustomerId")
+                        .HasDatabaseName("ix_payments_customer_id");
+
+                    b.HasIndex("Method")
+                        .HasDatabaseName("ix_payments_method");
+
+                    b.HasIndex("PaymentNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ix_payments_payment_number");
+
+                    b.ToTable("payments");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.PaymentApplication", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("amount");
+
+                    b.Property<int>("InvoiceId")
+                        .HasColumnType("integer")
+                        .HasColumnName("invoice_id");
+
+                    b.Property<int>("PaymentId")
+                        .HasColumnType("integer")
+                        .HasColumnName("payment_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_payment_applications");
+
+                    b.HasIndex("InvoiceId")
+                        .HasDatabaseName("ix_payment_applications_invoice_id");
+
+                    b.HasIndex("PaymentId")
+                        .HasDatabaseName("ix_payment_applications_payment_id");
+
+                    b.ToTable("payment_applications");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.PlanningCycle", b =>
                 {
                     b.Property<int>("Id")
@@ -1696,6 +2076,113 @@ namespace QBEngineer.Data.Migrations
                         .HasDatabaseName("ix_planning_cycle_entries_planning_cycle_id_job_id");
 
                     b.ToTable("planning_cycle_entries");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.PriceList", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int?>("CustomerId")
+                        .HasColumnType("integer")
+                        .HasColumnName("customer_id");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("description");
+
+                    b.Property<DateTime?>("EffectiveFrom")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("effective_from");
+
+                    b.Property<DateTime?>("EffectiveTo")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("effective_to");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<bool>("IsDefault")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_default");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_price_lists");
+
+                    b.HasIndex("CustomerId")
+                        .HasDatabaseName("ix_price_lists_customer_id");
+
+                    b.ToTable("price_lists");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.PriceListEntry", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("MinQuantity")
+                        .HasColumnType("integer")
+                        .HasColumnName("min_quantity");
+
+                    b.Property<int>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<int>("PriceListId")
+                        .HasColumnType("integer")
+                        .HasColumnName("price_list_id");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("unit_price");
+
+                    b.HasKey("Id")
+                        .HasName("pk_price_list_entries");
+
+                    b.HasIndex("PartId")
+                        .HasDatabaseName("ix_price_list_entries_part_id");
+
+                    b.HasIndex("PriceListId")
+                        .HasDatabaseName("ix_price_list_entries_price_list_id");
+
+                    b.HasIndex("PriceListId", "PartId", "MinQuantity")
+                        .IsUnique()
+                        .HasDatabaseName("ix_price_list_entries_price_list_id_part_id_min_quantity");
+
+                    b.ToTable("price_list_entries");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.PurchaseOrder", b =>
@@ -1849,6 +2336,158 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("purchase_order_lines");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.Quote", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime?>("AcceptedDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("accepted_date");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("integer")
+                        .HasColumnName("customer_id");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<DateTime?>("ExpirationDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("expiration_date");
+
+                    b.Property<string>("ExternalId")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("external_id");
+
+                    b.Property<string>("ExternalRef")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("external_ref");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("notes");
+
+                    b.Property<string>("Provider")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("provider");
+
+                    b.Property<string>("QuoteNumber")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("quote_number");
+
+                    b.Property<DateTime?>("SentDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("sent_date");
+
+                    b.Property<int?>("ShippingAddressId")
+                        .HasColumnType("integer")
+                        .HasColumnName("shipping_address_id");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<decimal>("TaxRate")
+                        .HasPrecision(8, 6)
+                        .HasColumnType("numeric(8,6)")
+                        .HasColumnName("tax_rate");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_quotes");
+
+                    b.HasIndex("CustomerId")
+                        .HasDatabaseName("ix_quotes_customer_id");
+
+                    b.HasIndex("QuoteNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ix_quotes_quote_number");
+
+                    b.HasIndex("ShippingAddressId")
+                        .HasDatabaseName("ix_quotes_shipping_address_id");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_quotes_status");
+
+                    b.ToTable("quotes");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.QuoteLine", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("description");
+
+                    b.Property<int>("LineNumber")
+                        .HasColumnType("integer")
+                        .HasColumnName("line_number");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("notes");
+
+                    b.Property<int?>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer")
+                        .HasColumnName("quantity");
+
+                    b.Property<int>("QuoteId")
+                        .HasColumnType("integer")
+                        .HasColumnName("quote_id");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("unit_price");
+
+                    b.HasKey("Id")
+                        .HasName("pk_quote_lines");
+
+                    b.HasIndex("PartId")
+                        .HasDatabaseName("ix_quote_lines_part_id");
+
+                    b.HasIndex("QuoteId")
+                        .HasDatabaseName("ix_quote_lines_quote_id");
+
+                    b.ToTable("quote_lines");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.ReceivingRecord", b =>
                 {
                     b.Property<int>("Id")
@@ -1908,6 +2547,129 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("receiving_records");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.RecurringOrder", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("integer")
+                        .HasColumnName("customer_id");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<int>("IntervalDays")
+                        .HasColumnType("integer")
+                        .HasColumnName("interval_days");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<DateTime?>("LastGeneratedDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_generated_date");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name");
+
+                    b.Property<DateTime>("NextGenerationDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("next_generation_date");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("notes");
+
+                    b.Property<int?>("ShippingAddressId")
+                        .HasColumnType("integer")
+                        .HasColumnName("shipping_address_id");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_recurring_orders");
+
+                    b.HasIndex("CustomerId")
+                        .HasDatabaseName("ix_recurring_orders_customer_id");
+
+                    b.HasIndex("NextGenerationDate")
+                        .HasDatabaseName("ix_recurring_orders_next_generation_date");
+
+                    b.HasIndex("ShippingAddressId")
+                        .HasDatabaseName("ix_recurring_orders_shipping_address_id");
+
+                    b.ToTable("recurring_orders");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.RecurringOrderLine", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("description");
+
+                    b.Property<int>("LineNumber")
+                        .HasColumnType("integer")
+                        .HasColumnName("line_number");
+
+                    b.Property<int>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer")
+                        .HasColumnName("quantity");
+
+                    b.Property<int>("RecurringOrderId")
+                        .HasColumnType("integer")
+                        .HasColumnName("recurring_order_id");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("unit_price");
+
+                    b.HasKey("Id")
+                        .HasName("pk_recurring_order_lines");
+
+                    b.HasIndex("PartId")
+                        .HasDatabaseName("ix_recurring_order_lines_part_id");
+
+                    b.HasIndex("RecurringOrderId")
+                        .HasDatabaseName("ix_recurring_order_lines_recurring_order_id");
+
+                    b.ToTable("recurring_order_lines");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.ReferenceData", b =>
                 {
                     b.Property<int>("Id")
@@ -1962,6 +2724,315 @@ namespace QBEngineer.Data.Migrations
                         .HasDatabaseName("ix_reference_data_group_code_code");
 
                     b.ToTable("reference_data");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.SalesOrder", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("BillingAddressId")
+                        .HasColumnType("integer")
+                        .HasColumnName("billing_address_id");
+
+                    b.Property<DateTime?>("ConfirmedDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("confirmed_date");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int?>("CreditTerms")
+                        .HasColumnType("integer")
+                        .HasColumnName("credit_terms");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("integer")
+                        .HasColumnName("customer_id");
+
+                    b.Property<string>("CustomerPO")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("customer_po");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("ExternalId")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("external_id");
+
+                    b.Property<string>("ExternalRef")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("external_ref");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("notes");
+
+                    b.Property<string>("OrderNumber")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("order_number");
+
+                    b.Property<string>("Provider")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("provider");
+
+                    b.Property<int?>("QuoteId")
+                        .HasColumnType("integer")
+                        .HasColumnName("quote_id");
+
+                    b.Property<DateTime?>("RequestedDeliveryDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("requested_delivery_date");
+
+                    b.Property<int?>("ShippingAddressId")
+                        .HasColumnType("integer")
+                        .HasColumnName("shipping_address_id");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<decimal>("TaxRate")
+                        .HasPrecision(8, 6)
+                        .HasColumnType("numeric(8,6)")
+                        .HasColumnName("tax_rate");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_sales_orders");
+
+                    b.HasIndex("BillingAddressId")
+                        .HasDatabaseName("ix_sales_orders_billing_address_id");
+
+                    b.HasIndex("CustomerId")
+                        .HasDatabaseName("ix_sales_orders_customer_id");
+
+                    b.HasIndex("OrderNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ix_sales_orders_order_number");
+
+                    b.HasIndex("QuoteId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_sales_orders_quote_id");
+
+                    b.HasIndex("ShippingAddressId")
+                        .HasDatabaseName("ix_sales_orders_shipping_address_id");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_sales_orders_status");
+
+                    b.ToTable("sales_orders");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.SalesOrderLine", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("description");
+
+                    b.Property<int>("LineNumber")
+                        .HasColumnType("integer")
+                        .HasColumnName("line_number");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("notes");
+
+                    b.Property<int?>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer")
+                        .HasColumnName("quantity");
+
+                    b.Property<int>("SalesOrderId")
+                        .HasColumnType("integer")
+                        .HasColumnName("sales_order_id");
+
+                    b.Property<int>("ShippedQuantity")
+                        .HasColumnType("integer")
+                        .HasColumnName("shipped_quantity");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("unit_price");
+
+                    b.HasKey("Id")
+                        .HasName("pk_sales_order_lines");
+
+                    b.HasIndex("PartId")
+                        .HasDatabaseName("ix_sales_order_lines_part_id");
+
+                    b.HasIndex("SalesOrderId")
+                        .HasDatabaseName("ix_sales_order_lines_sales_order_id");
+
+                    b.ToTable("sales_order_lines");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.Shipment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Carrier")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("carrier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<DateTime?>("DeliveredDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("delivered_date");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("notes");
+
+                    b.Property<int>("SalesOrderId")
+                        .HasColumnType("integer")
+                        .HasColumnName("sales_order_id");
+
+                    b.Property<string>("ShipmentNumber")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("shipment_number");
+
+                    b.Property<DateTime?>("ShippedDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("shipped_date");
+
+                    b.Property<int?>("ShippingAddressId")
+                        .HasColumnType("integer")
+                        .HasColumnName("shipping_address_id");
+
+                    b.Property<decimal?>("ShippingCost")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("shipping_cost");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<string>("TrackingNumber")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("tracking_number");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<decimal?>("Weight")
+                        .HasPrecision(12, 4)
+                        .HasColumnType("numeric(12,4)")
+                        .HasColumnName("weight");
+
+                    b.HasKey("Id")
+                        .HasName("pk_shipments");
+
+                    b.HasIndex("SalesOrderId")
+                        .HasDatabaseName("ix_shipments_sales_order_id");
+
+                    b.HasIndex("ShipmentNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ix_shipments_shipment_number");
+
+                    b.HasIndex("ShippingAddressId")
+                        .HasDatabaseName("ix_shipments_shipping_address_id");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_shipments_status");
+
+                    b.ToTable("shipments");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.ShipmentLine", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("notes");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer")
+                        .HasColumnName("quantity");
+
+                    b.Property<int>("SalesOrderLineId")
+                        .HasColumnType("integer")
+                        .HasColumnName("sales_order_line_id");
+
+                    b.Property<int>("ShipmentId")
+                        .HasColumnType("integer")
+                        .HasColumnName("shipment_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_shipment_lines");
+
+                    b.HasIndex("SalesOrderLineId")
+                        .HasDatabaseName("ix_shipment_lines_sales_order_line_id");
+
+                    b.HasIndex("ShipmentId")
+                        .HasDatabaseName("ix_shipment_lines_shipment_id");
+
+                    b.ToTable("shipment_lines");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.StorageLocation", b =>
@@ -2726,6 +3797,18 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Customer");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.CustomerAddress", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Customer", "Customer")
+                        .WithMany("Addresses")
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_customer_addresses_customers_customer_id");
+
+                    b.Navigation("Customer");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.Expense", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.Job", "Job")
@@ -2735,6 +3818,54 @@ namespace QBEngineer.Data.Migrations
                         .HasConstraintName("fk_expenses__jobs_job_id");
 
                     b.Navigation("Job");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.Invoice", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Customer", "Customer")
+                        .WithMany("Invoices")
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_invoices_customers_customer_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.SalesOrder", "SalesOrder")
+                        .WithMany("Invoices")
+                        .HasForeignKey("SalesOrderId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_invoices__sales_orders_sales_order_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Shipment", "Shipment")
+                        .WithOne("Invoice")
+                        .HasForeignKey("QBEngineer.Core.Entities.Invoice", "ShipmentId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_invoices__shipments_shipment_id");
+
+                    b.Navigation("Customer");
+
+                    b.Navigation("SalesOrder");
+
+                    b.Navigation("Shipment");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.InvoiceLine", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Invoice", "Invoice")
+                        .WithMany("Lines")
+                        .HasForeignKey("InvoiceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_invoice_lines_invoices_invoice_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Part", "Part")
+                        .WithMany()
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_invoice_lines__parts_part_id");
+
+                    b.Navigation("Invoice");
+
+                    b.Navigation("Part");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Job", b =>
@@ -2752,6 +3883,12 @@ namespace QBEngineer.Data.Migrations
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("fk_jobs_customers_customer_id");
 
+                    b.HasOne("QBEngineer.Core.Entities.SalesOrderLine", "SalesOrderLine")
+                        .WithMany("Jobs")
+                        .HasForeignKey("SalesOrderLineId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_jobs__sales_order_lines_sales_order_line_id");
+
                     b.HasOne("QBEngineer.Core.Entities.TrackType", "TrackType")
                         .WithMany("Jobs")
                         .HasForeignKey("TrackTypeId")
@@ -2762,6 +3899,8 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("CurrentStage");
 
                     b.Navigation("Customer");
+
+                    b.Navigation("SalesOrderLine");
 
                     b.Navigation("TrackType");
                 });
@@ -2860,6 +3999,39 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("ConvertedCustomer");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.Payment", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Customer", "Customer")
+                        .WithMany("Payments")
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_payments_customers_customer_id");
+
+                    b.Navigation("Customer");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.PaymentApplication", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Invoice", "Invoice")
+                        .WithMany("PaymentApplications")
+                        .HasForeignKey("InvoiceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_payment_applications_invoices_invoice_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Payment", "Payment")
+                        .WithMany("Applications")
+                        .HasForeignKey("PaymentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_payment_applications_payments_payment_id");
+
+                    b.Navigation("Invoice");
+
+                    b.Navigation("Payment");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.PlanningCycleEntry", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.Job", "Job")
@@ -2879,6 +4051,38 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Job");
 
                     b.Navigation("PlanningCycle");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.PriceList", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Customer", "Customer")
+                        .WithMany("PriceLists")
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_price_lists_customers_customer_id");
+
+                    b.Navigation("Customer");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.PriceListEntry", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Part", "Part")
+                        .WithMany()
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_price_list_entries_parts_part_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.PriceList", "PriceList")
+                        .WithMany("Entries")
+                        .HasForeignKey("PriceListId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_price_list_entries_price_lists_price_list_id");
+
+                    b.Navigation("Part");
+
+                    b.Navigation("PriceList");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.PurchaseOrder", b =>
@@ -2922,6 +4126,46 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("PurchaseOrder");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.Quote", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Customer", "Customer")
+                        .WithMany("Quotes")
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_quotes_customers_customer_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.CustomerAddress", "ShippingAddress")
+                        .WithMany()
+                        .HasForeignKey("ShippingAddressId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_quotes_customer_addresses_shipping_address_id");
+
+                    b.Navigation("Customer");
+
+                    b.Navigation("ShippingAddress");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.QuoteLine", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Part", "Part")
+                        .WithMany()
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_quote_lines_parts_part_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Quote", "Quote")
+                        .WithMany("Lines")
+                        .HasForeignKey("QuoteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_quote_lines_quotes_quote_id");
+
+                    b.Navigation("Part");
+
+                    b.Navigation("Quote");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.ReceivingRecord", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.PurchaseOrderLine", "PurchaseOrderLine")
@@ -2942,6 +4186,47 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("StorageLocation");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.RecurringOrder", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Customer", "Customer")
+                        .WithMany("RecurringOrders")
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_recurring_orders_customers_customer_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.CustomerAddress", "ShippingAddress")
+                        .WithMany()
+                        .HasForeignKey("ShippingAddressId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_recurring_orders_customer_addresses_shipping_address_id");
+
+                    b.Navigation("Customer");
+
+                    b.Navigation("ShippingAddress");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.RecurringOrderLine", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Part", "Part")
+                        .WithMany()
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_recurring_order_lines_parts_part_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.RecurringOrder", "RecurringOrder")
+                        .WithMany("Lines")
+                        .HasForeignKey("RecurringOrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_recurring_order_lines_recurring_orders_recurring_order_id");
+
+                    b.Navigation("Part");
+
+                    b.Navigation("RecurringOrder");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.ReferenceData", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.ReferenceData", "Parent")
@@ -2951,6 +4236,103 @@ namespace QBEngineer.Data.Migrations
                         .HasConstraintName("fk_reference_data_reference_data_parent_id");
 
                     b.Navigation("Parent");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.SalesOrder", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.CustomerAddress", "BillingAddress")
+                        .WithMany()
+                        .HasForeignKey("BillingAddressId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_sales_orders_customer_addresses_billing_address_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Customer", "Customer")
+                        .WithMany("SalesOrders")
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_sales_orders_customers_customer_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Quote", "Quote")
+                        .WithOne("SalesOrder")
+                        .HasForeignKey("QBEngineer.Core.Entities.SalesOrder", "QuoteId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_sales_orders_quotes_quote_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.CustomerAddress", "ShippingAddress")
+                        .WithMany()
+                        .HasForeignKey("ShippingAddressId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_sales_orders_customer_addresses_shipping_address_id");
+
+                    b.Navigation("BillingAddress");
+
+                    b.Navigation("Customer");
+
+                    b.Navigation("Quote");
+
+                    b.Navigation("ShippingAddress");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.SalesOrderLine", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Part", "Part")
+                        .WithMany()
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_sales_order_lines_parts_part_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.SalesOrder", "SalesOrder")
+                        .WithMany("Lines")
+                        .HasForeignKey("SalesOrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_sales_order_lines_sales_orders_sales_order_id");
+
+                    b.Navigation("Part");
+
+                    b.Navigation("SalesOrder");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.Shipment", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.SalesOrder", "SalesOrder")
+                        .WithMany("Shipments")
+                        .HasForeignKey("SalesOrderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_shipments_sales_orders_sales_order_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.CustomerAddress", "ShippingAddress")
+                        .WithMany()
+                        .HasForeignKey("ShippingAddressId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_shipments_customer_addresses_shipping_address_id");
+
+                    b.Navigation("SalesOrder");
+
+                    b.Navigation("ShippingAddress");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.ShipmentLine", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.SalesOrderLine", "SalesOrderLine")
+                        .WithMany("ShipmentLines")
+                        .HasForeignKey("SalesOrderLineId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_shipment_lines_sales_order_lines_sales_order_line_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Shipment", "Shipment")
+                        .WithMany("Lines")
+                        .HasForeignKey("ShipmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_shipment_lines_shipments_shipment_id");
+
+                    b.Navigation("SalesOrderLine");
+
+                    b.Navigation("Shipment");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.StorageLocation", b =>
@@ -2987,9 +4369,30 @@ namespace QBEngineer.Data.Migrations
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Customer", b =>
                 {
+                    b.Navigation("Addresses");
+
                     b.Navigation("Contacts");
 
+                    b.Navigation("Invoices");
+
                     b.Navigation("Jobs");
+
+                    b.Navigation("Payments");
+
+                    b.Navigation("PriceLists");
+
+                    b.Navigation("Quotes");
+
+                    b.Navigation("RecurringOrders");
+
+                    b.Navigation("SalesOrders");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.Invoice", b =>
+                {
+                    b.Navigation("Lines");
+
+                    b.Navigation("PaymentApplications");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Job", b =>
@@ -3019,7 +4422,17 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("UsedInBOM");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.Payment", b =>
+                {
+                    b.Navigation("Applications");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.PlanningCycle", b =>
+                {
+                    b.Navigation("Entries");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.PriceList", b =>
                 {
                     b.Navigation("Entries");
                 });
@@ -3034,9 +4447,44 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("ReceivingRecords");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.Quote", b =>
+                {
+                    b.Navigation("Lines");
+
+                    b.Navigation("SalesOrder");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.RecurringOrder", b =>
+                {
+                    b.Navigation("Lines");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.ReferenceData", b =>
                 {
                     b.Navigation("Children");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.SalesOrder", b =>
+                {
+                    b.Navigation("Invoices");
+
+                    b.Navigation("Lines");
+
+                    b.Navigation("Shipments");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.SalesOrderLine", b =>
+                {
+                    b.Navigation("Jobs");
+
+                    b.Navigation("ShipmentLines");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.Shipment", b =>
+                {
+                    b.Navigation("Invoice");
+
+                    b.Navigation("Lines");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.StorageLocation", b =>
