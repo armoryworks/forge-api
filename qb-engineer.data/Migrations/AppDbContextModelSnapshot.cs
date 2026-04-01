@@ -3007,6 +3007,57 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("job_links");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.JobNote", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int?>("CreatedBy")
+                        .HasColumnType("integer")
+                        .HasColumnName("created_by");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<int>("JobId")
+                        .HasColumnType("integer")
+                        .HasColumnName("job_id");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("text");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_job_notes");
+
+                    b.HasIndex("CreatedBy")
+                        .HasDatabaseName("ix_job_notes_created_by");
+
+                    b.HasIndex("JobId")
+                        .HasDatabaseName("ix_job_notes_job_id");
+
+                    b.ToTable("job_notes", (string)null);
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.JobPart", b =>
                 {
                     b.Property<int>("Id")
@@ -8041,6 +8092,24 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("TargetJob");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.JobNote", b =>
+                {
+                    b.HasOne("QBEngineer.Data.Context.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("CreatedBy")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_job_notes__asp_net_users_created_by");
+
+                    b.HasOne("QBEngineer.Core.Entities.Job", "Job")
+                        .WithMany("Notes")
+                        .HasForeignKey("JobId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_job_notes_jobs_job_id");
+
+                    b.Navigation("Job");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.JobPart", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.Job", "Job")
@@ -8992,6 +9061,8 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("ChildJobs");
 
                     b.Navigation("JobParts");
+
+                    b.Navigation("Notes");
 
                     b.Navigation("PlanningCycleEntries");
 
