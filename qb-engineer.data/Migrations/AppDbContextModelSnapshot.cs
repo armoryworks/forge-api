@@ -6937,6 +6937,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_default");
 
+                    b.Property<bool>("IsShopFloor")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_shop_floor");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
