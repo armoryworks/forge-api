@@ -3848,6 +3848,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("character varying(1000)")
                         .HasColumnName("qc_criteria");
 
+                    b.Property<int?>("ReferencedOperationId")
+                        .HasColumnType("integer")
+                        .HasColumnName("referenced_operation_id");
+
                     b.Property<int>("StepNumber")
                         .HasColumnType("integer")
                         .HasColumnName("step_number");
@@ -3872,10 +3876,68 @@ namespace QBEngineer.Data.Migrations
                     b.HasIndex("PartId")
                         .HasDatabaseName("ix_operations_part_id");
 
+                    b.HasIndex("ReferencedOperationId")
+                        .HasDatabaseName("ix_operations_referenced_operation_id");
+
                     b.HasIndex("WorkCenterId")
                         .HasDatabaseName("ix_operations_work_center_id");
 
                     b.ToTable("operations");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.OperationMaterial", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BomEntryId")
+                        .HasColumnType("integer")
+                        .HasColumnName("bom_entry_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("notes");
+
+                    b.Property<int>("OperationId")
+                        .HasColumnType("integer")
+                        .HasColumnName("operation_id");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("quantity");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_operation_materials");
+
+                    b.HasIndex("BomEntryId")
+                        .HasDatabaseName("ix_operation_materials_bom_entry_id");
+
+                    b.HasIndex("OperationId")
+                        .HasDatabaseName("ix_operation_materials_operation_id");
+
+                    b.ToTable("operation_materials");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Part", b =>
@@ -8524,6 +8586,12 @@ namespace QBEngineer.Data.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_operations__parts_part_id");
 
+                    b.HasOne("QBEngineer.Core.Entities.Operation", "ReferencedOperation")
+                        .WithMany()
+                        .HasForeignKey("ReferencedOperationId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_operations_operations_referenced_operation_id");
+
                     b.HasOne("QBEngineer.Core.Entities.Asset", "WorkCenter")
                         .WithMany()
                         .HasForeignKey("WorkCenterId")
@@ -8532,7 +8600,30 @@ namespace QBEngineer.Data.Migrations
 
                     b.Navigation("Part");
 
+                    b.Navigation("ReferencedOperation");
+
                     b.Navigation("WorkCenter");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.OperationMaterial", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.BOMEntry", "BomEntry")
+                        .WithMany()
+                        .HasForeignKey("BomEntryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_operation_materials_bomentries_bom_entry_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Operation", "Operation")
+                        .WithMany("Materials")
+                        .HasForeignKey("OperationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_operation_materials_operations_operation_id");
+
+                    b.Navigation("BomEntry");
+
+                    b.Navigation("Operation");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Part", b =>
@@ -9373,6 +9464,11 @@ namespace QBEngineer.Data.Migrations
             modelBuilder.Entity("QBEngineer.Core.Entities.MaintenanceSchedule", b =>
                 {
                     b.Navigation("Logs");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.Operation", b =>
+                {
+                    b.Navigation("Materials");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Part", b =>
