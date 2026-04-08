@@ -3805,6 +3805,79 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("notifications");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.Operation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<int?>("EstimatedMinutes")
+                        .HasColumnType("integer")
+                        .HasColumnName("estimated_minutes");
+
+                    b.Property<string>("Instructions")
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("instructions");
+
+                    b.Property<bool>("IsQcCheckpoint")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_qc_checkpoint");
+
+                    b.Property<int>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<string>("QcCriteria")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("qc_criteria");
+
+                    b.Property<int>("StepNumber")
+                        .HasColumnType("integer")
+                        .HasColumnName("step_number");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("title");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<int?>("WorkCenterId")
+                        .HasColumnType("integer")
+                        .HasColumnName("work_center_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_operations");
+
+                    b.HasIndex("PartId")
+                        .HasDatabaseName("ix_operations_part_id");
+
+                    b.HasIndex("WorkCenterId")
+                        .HasDatabaseName("ix_operations_work_center_id");
+
+                    b.ToTable("operations");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.Part", b =>
                 {
                     b.Property<int>("Id")
@@ -4510,79 +4583,6 @@ namespace QBEngineer.Data.Migrations
                         .HasDatabaseName("ix_price_list_entries_price_list_id_part_id_min_quantity");
 
                     b.ToTable("price_list_entries");
-                });
-
-            modelBuilder.Entity("QBEngineer.Core.Entities.ProcessStep", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
-                        .HasColumnName("id");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<DateTimeOffset>("CreatedAt")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("created_at");
-
-                    b.Property<DateTimeOffset?>("DeletedAt")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("deleted_at");
-
-                    b.Property<string>("DeletedBy")
-                        .HasColumnType("text")
-                        .HasColumnName("deleted_by");
-
-                    b.Property<int?>("EstimatedMinutes")
-                        .HasColumnType("integer")
-                        .HasColumnName("estimated_minutes");
-
-                    b.Property<string>("Instructions")
-                        .HasMaxLength(4000)
-                        .HasColumnType("character varying(4000)")
-                        .HasColumnName("instructions");
-
-                    b.Property<bool>("IsQcCheckpoint")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_qc_checkpoint");
-
-                    b.Property<int>("PartId")
-                        .HasColumnType("integer")
-                        .HasColumnName("part_id");
-
-                    b.Property<string>("QcCriteria")
-                        .HasMaxLength(1000)
-                        .HasColumnType("character varying(1000)")
-                        .HasColumnName("qc_criteria");
-
-                    b.Property<int>("StepNumber")
-                        .HasColumnType("integer")
-                        .HasColumnName("step_number");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)")
-                        .HasColumnName("title");
-
-                    b.Property<DateTimeOffset>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("updated_at");
-
-                    b.Property<int?>("WorkCenterId")
-                        .HasColumnType("integer")
-                        .HasColumnName("work_center_id");
-
-                    b.HasKey("Id")
-                        .HasName("pk_process_steps");
-
-                    b.HasIndex("PartId")
-                        .HasDatabaseName("ix_process_steps_part_id");
-
-                    b.HasIndex("WorkCenterId")
-                        .HasDatabaseName("ix_process_steps_work_center_id");
-
-                    b.ToTable("process_steps");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.ProductionRun", b =>
@@ -8515,6 +8515,26 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("MaintenanceJob");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.Operation", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Part", "Part")
+                        .WithMany("Operations")
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_operations__parts_part_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Asset", "WorkCenter")
+                        .WithMany()
+                        .HasForeignKey("WorkCenterId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_operations_assets_work_center_id");
+
+                    b.Navigation("Part");
+
+                    b.Navigation("WorkCenter");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.Part", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.Vendor", "PreferredVendor")
@@ -8665,26 +8685,6 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Part");
 
                     b.Navigation("PriceList");
-                });
-
-            modelBuilder.Entity("QBEngineer.Core.Entities.ProcessStep", b =>
-                {
-                    b.HasOne("QBEngineer.Core.Entities.Part", "Part")
-                        .WithMany("ProcessSteps")
-                        .HasForeignKey("PartId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_process_steps_parts_part_id");
-
-                    b.HasOne("QBEngineer.Core.Entities.Asset", "WorkCenter")
-                        .WithMany()
-                        .HasForeignKey("WorkCenterId")
-                        .OnDelete(DeleteBehavior.SetNull)
-                        .HasConstraintName("fk_process_steps_assets_work_center_id");
-
-                    b.Navigation("Part");
-
-                    b.Navigation("WorkCenter");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.ProductionRun", b =>
@@ -9379,7 +9379,7 @@ namespace QBEngineer.Data.Migrations
                 {
                     b.Navigation("BOMEntries");
 
-                    b.Navigation("ProcessSteps");
+                    b.Navigation("Operations");
 
                     b.Navigation("PurchaseOrderLines");
 
