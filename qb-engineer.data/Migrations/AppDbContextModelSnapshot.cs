@@ -2192,95 +2192,6 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("employee_profiles");
                 });
 
-            modelBuilder.Entity("QBEngineer.Core.Entities.Estimate", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
-                        .HasColumnName("id");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<int?>("AssignedToId")
-                        .HasColumnType("integer")
-                        .HasColumnName("assigned_to_id");
-
-                    b.Property<DateTimeOffset?>("ConvertedAt")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("converted_at");
-
-                    b.Property<int?>("ConvertedToQuoteId")
-                        .HasColumnType("integer")
-                        .HasColumnName("converted_to_quote_id");
-
-                    b.Property<DateTimeOffset>("CreatedAt")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("created_at");
-
-                    b.Property<int>("CustomerId")
-                        .HasColumnType("integer")
-                        .HasColumnName("customer_id");
-
-                    b.Property<DateTimeOffset?>("DeletedAt")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("deleted_at");
-
-                    b.Property<string>("DeletedBy")
-                        .HasColumnType("text")
-                        .HasColumnName("deleted_by");
-
-                    b.Property<string>("Description")
-                        .HasMaxLength(2000)
-                        .HasColumnType("character varying(2000)")
-                        .HasColumnName("description");
-
-                    b.Property<decimal>("EstimatedAmount")
-                        .HasPrecision(18, 2)
-                        .HasColumnType("numeric(18,2)")
-                        .HasColumnName("estimated_amount");
-
-                    b.Property<string>("Notes")
-                        .HasMaxLength(2000)
-                        .HasColumnType("character varying(2000)")
-                        .HasColumnName("notes");
-
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("status");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasMaxLength(300)
-                        .HasColumnType("character varying(300)")
-                        .HasColumnName("title");
-
-                    b.Property<DateTimeOffset>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("updated_at");
-
-                    b.Property<DateTimeOffset?>("ValidUntil")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("valid_until");
-
-                    b.HasKey("Id")
-                        .HasName("pk_estimates");
-
-                    b.HasIndex("AssignedToId")
-                        .HasDatabaseName("ix_estimates_assigned_to_id");
-
-                    b.HasIndex("ConvertedToQuoteId")
-                        .HasDatabaseName("ix_estimates_converted_to_quote_id");
-
-                    b.HasIndex("CustomerId")
-                        .HasDatabaseName("ix_estimates_customer_id");
-
-                    b.HasIndex("Status")
-                        .HasDatabaseName("ix_estimates_status");
-
-                    b.ToTable("estimates");
-                });
-
             modelBuilder.Entity("QBEngineer.Core.Entities.Expense", b =>
                 {
                     b.Property<int>("Id")
@@ -5134,6 +5045,14 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("accepted_date");
 
+                    b.Property<int?>("AssignedToId")
+                        .HasColumnType("integer")
+                        .HasColumnName("assigned_to_id");
+
+                    b.Property<DateTimeOffset?>("ConvertedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("converted_at");
+
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
@@ -5149,6 +5068,16 @@ namespace QBEngineer.Data.Migrations
                     b.Property<string>("DeletedBy")
                         .HasColumnType("text")
                         .HasColumnName("deleted_by");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("description");
+
+                    b.Property<decimal?>("EstimatedAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("estimated_amount");
 
                     b.Property<DateTimeOffset?>("ExpirationDate")
                         .HasColumnType("timestamp with time zone")
@@ -5175,7 +5104,6 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnName("provider");
 
                     b.Property<string>("QuoteNumber")
-                        .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)")
                         .HasColumnName("quote_number");
@@ -5188,14 +5116,31 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("shipping_address_id");
 
-                    b.Property<int>("Status")
+                    b.Property<int?>("SourceEstimateId")
                         .HasColumnType("integer")
+                        .HasColumnName("source_estimate_id");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
                         .HasColumnName("status");
 
                     b.Property<decimal>("TaxRate")
                         .HasPrecision(8, 6)
                         .HasColumnType("numeric(8,6)")
                         .HasColumnName("tax_rate");
+
+                    b.Property<string>("Title")
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)")
+                        .HasColumnName("title");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("type");
 
                     b.Property<DateTimeOffset>("UpdatedAt")
                         .HasColumnType("timestamp with time zone")
@@ -5204,18 +5149,29 @@ namespace QBEngineer.Data.Migrations
                     b.HasKey("Id")
                         .HasName("pk_quotes");
 
+                    b.HasIndex("AssignedToId")
+                        .HasDatabaseName("ix_quotes_assigned_to_id");
+
                     b.HasIndex("CustomerId")
                         .HasDatabaseName("ix_quotes_customer_id");
 
                     b.HasIndex("QuoteNumber")
                         .IsUnique()
-                        .HasDatabaseName("ix_quotes_quote_number");
+                        .HasDatabaseName("ix_quotes_quote_number")
+                        .HasFilter("quote_number IS NOT NULL");
 
                     b.HasIndex("ShippingAddressId")
                         .HasDatabaseName("ix_quotes_shipping_address_id");
 
+                    b.HasIndex("SourceEstimateId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_quotes_source_estimate_id");
+
                     b.HasIndex("Status")
                         .HasDatabaseName("ix_quotes_status");
+
+                    b.HasIndex("Type")
+                        .HasDatabaseName("ix_quotes_type");
 
                     b.ToTable("quotes");
                 });
@@ -8205,32 +8161,6 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Asset");
                 });
 
-            modelBuilder.Entity("QBEngineer.Core.Entities.Estimate", b =>
-                {
-                    b.HasOne("QBEngineer.Data.Context.ApplicationUser", null)
-                        .WithMany()
-                        .HasForeignKey("AssignedToId")
-                        .OnDelete(DeleteBehavior.SetNull)
-                        .HasConstraintName("fk_estimates__asp_net_users_assigned_to_id");
-
-                    b.HasOne("QBEngineer.Core.Entities.Quote", "ConvertedToQuote")
-                        .WithMany()
-                        .HasForeignKey("ConvertedToQuoteId")
-                        .OnDelete(DeleteBehavior.SetNull)
-                        .HasConstraintName("fk_estimates__quotes_converted_to_quote_id");
-
-                    b.HasOne("QBEngineer.Core.Entities.Customer", "Customer")
-                        .WithMany("Estimates")
-                        .HasForeignKey("CustomerId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("fk_estimates_customers_customer_id");
-
-                    b.Navigation("ConvertedToQuote");
-
-                    b.Navigation("Customer");
-                });
-
             modelBuilder.Entity("QBEngineer.Core.Entities.Expense", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.Job", "Job")
@@ -8912,6 +8842,12 @@ namespace QBEngineer.Data.Migrations
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Quote", b =>
                 {
+                    b.HasOne("QBEngineer.Data.Context.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("AssignedToId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_quotes__asp_net_users_assigned_to_id");
+
                     b.HasOne("QBEngineer.Core.Entities.Customer", "Customer")
                         .WithMany("Quotes")
                         .HasForeignKey("CustomerId")
@@ -8925,9 +8861,17 @@ namespace QBEngineer.Data.Migrations
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("fk_quotes_customer_addresses_shipping_address_id");
 
+                    b.HasOne("QBEngineer.Core.Entities.Quote", "SourceEstimate")
+                        .WithOne("GeneratedQuote")
+                        .HasForeignKey("QBEngineer.Core.Entities.Quote", "SourceEstimateId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_quotes_quotes_source_estimate_id");
+
                     b.Navigation("Customer");
 
                     b.Navigation("ShippingAddress");
+
+                    b.Navigation("SourceEstimate");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.QuoteLine", b =>
@@ -9405,8 +9349,6 @@ namespace QBEngineer.Data.Migrations
 
                     b.Navigation("Contacts");
 
-                    b.Navigation("Estimates");
-
                     b.Navigation("Invoices");
 
                     b.Navigation("Jobs");
@@ -9529,6 +9471,8 @@ namespace QBEngineer.Data.Migrations
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Quote", b =>
                 {
+                    b.Navigation("GeneratedQuote");
+
                     b.Navigation("Lines");
 
                     b.Navigation("SalesOrder");
