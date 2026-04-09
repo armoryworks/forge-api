@@ -5535,6 +5535,12 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_active");
 
+                    b.Property<bool>("IsSeedData")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_seed_data");
+
                     b.Property<string>("Label")
                         .IsRequired()
                         .HasMaxLength(200)
