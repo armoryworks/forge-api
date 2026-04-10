@@ -1515,6 +1515,76 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("contacts");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.ContactInteraction", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Body")
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("body");
+
+                    b.Property<int>("ContactId")
+                        .HasColumnType("integer")
+                        .HasColumnName("contact_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<int?>("DurationMinutes")
+                        .HasColumnType("integer")
+                        .HasColumnName("duration_minutes");
+
+                    b.Property<DateTimeOffset>("InteractionDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("interaction_date");
+
+                    b.Property<string>("Subject")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("subject");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("type");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_contact_interactions");
+
+                    b.HasIndex("ContactId")
+                        .HasDatabaseName("ix_contact_interactions_contact_id");
+
+                    b.HasIndex("UserId")
+                        .HasDatabaseName("ix_contact_interactions_user_id");
+
+                    b.ToTable("contact_interactions");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.Customer", b =>
                 {
                     b.Property<int>("Id")
@@ -2247,6 +2317,129 @@ namespace QBEngineer.Data.Migrations
                         .HasDatabaseName("ix_entity_notes_entity_type_entity_id");
 
                     b.ToTable("entity_notes", (string)null);
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.Event", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("CreatedByUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("created_by_user_id");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("description");
+
+                    b.Property<DateTimeOffset>("EndTime")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("end_time");
+
+                    b.Property<string>("EventType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("event_type");
+
+                    b.Property<bool>("IsCancelled")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_cancelled");
+
+                    b.Property<bool>("IsRequired")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_required");
+
+                    b.Property<string>("Location")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("location");
+
+                    b.Property<DateTimeOffset?>("ReminderSentAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("reminder_sent_at");
+
+                    b.Property<DateTimeOffset>("StartTime")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("start_time");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("title");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_events");
+
+                    b.HasIndex("CreatedByUserId")
+                        .HasDatabaseName("ix_events_created_by_user_id");
+
+                    b.HasIndex("StartTime")
+                        .HasDatabaseName("ix_events_start_time");
+
+                    b.ToTable("events");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.EventAttendee", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("EventId")
+                        .HasColumnType("integer")
+                        .HasColumnName("event_id");
+
+                    b.Property<DateTimeOffset?>("RespondedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("responded_at");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("status");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_event_attendees");
+
+                    b.HasIndex("UserId")
+                        .HasDatabaseName("ix_event_attendees_user_id");
+
+                    b.HasIndex("EventId", "UserId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_event_attendees_event_id_user_id");
+
+                    b.ToTable("event_attendees");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Expense", b =>
@@ -6905,6 +7098,79 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("terminology_entries");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.TimeCorrectionLog", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CorrectedByUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("corrected_by_user_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("OriginalCategory")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("original_category");
+
+                    b.Property<DateOnly>("OriginalDate")
+                        .HasColumnType("date")
+                        .HasColumnName("original_date");
+
+                    b.Property<int>("OriginalDurationMinutes")
+                        .HasColumnType("integer")
+                        .HasColumnName("original_duration_minutes");
+
+                    b.Property<int?>("OriginalJobId")
+                        .HasColumnType("integer")
+                        .HasColumnName("original_job_id");
+
+                    b.Property<string>("OriginalNotes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("original_notes");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("reason");
+
+                    b.Property<int>("TimeEntryId")
+                        .HasColumnType("integer")
+                        .HasColumnName("time_entry_id");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_time_correction_logs");
+
+                    b.HasIndex("CorrectedByUserId")
+                        .HasDatabaseName("ix_time_correction_logs_corrected_by_user_id");
+
+                    b.HasIndex("TimeEntryId")
+                        .HasDatabaseName("ix_time_correction_logs_time_entry_id");
+
+                    b.ToTable("time_correction_logs");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.TimeEntry", b =>
                 {
                     b.Property<int>("Id")
@@ -8140,6 +8406,18 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Customer");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.ContactInteraction", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Contact", "Contact")
+                        .WithMany()
+                        .HasForeignKey("ContactId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_contact_interactions_contacts_contact_id");
+
+                    b.Navigation("Contact");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.CustomerAddress", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.Customer", "Customer")
@@ -8239,6 +8517,18 @@ namespace QBEngineer.Data.Migrations
                         .HasForeignKey("CreatedBy")
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("fk_entity_notes__asp_net_users_created_by");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.EventAttendee", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Event", "Event")
+                        .WithMany("Attendees")
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_event_attendees_events_event_id");
+
+                    b.Navigation("Event");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Expense", b =>
@@ -9288,6 +9578,18 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("FileAttachment");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.TimeCorrectionLog", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.TimeEntry", "TimeEntry")
+                        .WithMany()
+                        .HasForeignKey("TimeEntryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_time_correction_logs__time_entries_time_entry_id");
+
+                    b.Navigation("TimeEntry");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.TimeEntry", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.Job", "Job")
@@ -9447,6 +9749,11 @@ namespace QBEngineer.Data.Migrations
             modelBuilder.Entity("QBEngineer.Core.Entities.CycleCount", b =>
                 {
                     b.Navigation("Lines");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.Event", b =>
+                {
+                    b.Navigation("Attendees");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.FormDefinitionVersion", b =>
