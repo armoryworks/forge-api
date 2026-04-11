@@ -7148,6 +7148,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("original_duration_minutes");
 
+                    b.Property<DateTimeOffset?>("OriginalEndTime")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("original_end_time");
+
                     b.Property<int?>("OriginalJobId")
                         .HasColumnType("integer")
                         .HasColumnName("original_job_id");
@@ -7156,6 +7160,10 @@ namespace QBEngineer.Data.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("character varying(1000)")
                         .HasColumnName("original_notes");
+
+                    b.Property<DateTimeOffset?>("OriginalStartTime")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("original_start_time");
 
                     b.Property<string>("Reason")
                         .IsRequired()
