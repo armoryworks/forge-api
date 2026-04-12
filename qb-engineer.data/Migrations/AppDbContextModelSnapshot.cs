@@ -1891,6 +1891,78 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("compliance_form_templates");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.ConfiguratorOption", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("BomImpactJson")
+                        .HasColumnType("text")
+                        .HasColumnName("bom_impact_json");
+
+                    b.Property<int>("ConfiguratorId")
+                        .HasColumnType("integer")
+                        .HasColumnName("configurator_id");
+
+                    b.Property<string>("DefaultValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("default_value");
+
+                    b.Property<string>("DependsOnOptionId")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("depends_on_option_id");
+
+                    b.Property<string>("HelpText")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("help_text");
+
+                    b.Property<bool>("IsRequired")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_required");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name");
+
+                    b.Property<int>("OptionType")
+                        .HasColumnType("integer")
+                        .HasColumnName("option_type");
+
+                    b.Property<string>("PricingRuleJson")
+                        .HasColumnType("text")
+                        .HasColumnName("pricing_rule_json");
+
+                    b.Property<string>("RoutingImpactJson")
+                        .HasColumnType("text")
+                        .HasColumnName("routing_impact_json");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer")
+                        .HasColumnName("sort_order");
+
+                    b.Property<string>("ValuesJson")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("values_json");
+
+                    b.HasKey("Id")
+                        .HasName("pk_configurator_options");
+
+                    b.HasIndex("ConfiguratorId")
+                        .HasDatabaseName("ix_configurator_options_configurator_id");
+
+                    b.ToTable("configurator_options");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.Contact", b =>
                 {
                     b.Property<int>("Id")
@@ -2325,6 +2397,62 @@ namespace QBEngineer.Data.Migrations
                         .HasDatabaseName("ix_corrective_actions_verified_by_id");
 
                     b.ToTable("corrective_actions");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.Currency", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("code");
+
+                    b.Property<int>("DecimalPlaces")
+                        .HasColumnType("integer")
+                        .HasColumnName("decimal_places");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<bool>("IsBaseCurrency")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_base_currency");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer")
+                        .HasColumnName("sort_order");
+
+                    b.Property<string>("Symbol")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("symbol");
+
+                    b.HasKey("Id")
+                        .HasName("pk_currencies");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_currencies_code");
+
+                    b.HasIndex("IsActive")
+                        .HasDatabaseName("ix_currencies_is_active");
+
+                    b.ToTable("currencies");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Customer", b =>
@@ -3909,6 +4037,56 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("event_attendees");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.ExchangeRate", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateOnly>("EffectiveDate")
+                        .HasColumnType("date")
+                        .HasColumnName("effective_date");
+
+                    b.Property<DateTimeOffset?>("FetchedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("fetched_at");
+
+                    b.Property<int>("FromCurrencyId")
+                        .HasColumnType("integer")
+                        .HasColumnName("from_currency_id");
+
+                    b.Property<decimal>("Rate")
+                        .HasPrecision(18, 8)
+                        .HasColumnType("numeric(18,8)")
+                        .HasColumnName("rate");
+
+                    b.Property<int>("Source")
+                        .HasColumnType("integer")
+                        .HasColumnName("source");
+
+                    b.Property<int>("ToCurrencyId")
+                        .HasColumnType("integer")
+                        .HasColumnName("to_currency_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_exchange_rates");
+
+                    b.HasIndex("EffectiveDate")
+                        .HasDatabaseName("ix_exchange_rates_effective_date");
+
+                    b.HasIndex("ToCurrencyId")
+                        .HasDatabaseName("ix_exchange_rates_to_currency_id");
+
+                    b.HasIndex("FromCurrencyId", "ToCurrencyId", "EffectiveDate")
+                        .IsUnique()
+                        .HasDatabaseName("ix_exchange_rates_from_currency_id_to_currency_id_effective_da~");
+
+                    b.ToTable("exchange_rates");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.Expense", b =>
                 {
                     b.Property<int>("Id")
@@ -4453,6 +4631,152 @@ namespace QBEngineer.Data.Migrations
                         .HasDatabaseName("ix_identity_documents_verified_by_id");
 
                     b.ToTable("identity_documents");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.InterPlantTransfer", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<int>("FromPlantId")
+                        .HasColumnType("integer")
+                        .HasColumnName("from_plant_id");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("notes");
+
+                    b.Property<DateTimeOffset?>("ReceivedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("received_at");
+
+                    b.Property<int?>("ReceivedById")
+                        .HasColumnType("integer")
+                        .HasColumnName("received_by_id");
+
+                    b.Property<DateTimeOffset?>("ShippedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("shipped_at");
+
+                    b.Property<int?>("ShippedById")
+                        .HasColumnType("integer")
+                        .HasColumnName("shipped_by_id");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<int>("ToPlantId")
+                        .HasColumnType("integer")
+                        .HasColumnName("to_plant_id");
+
+                    b.Property<string>("TrackingNumber")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("tracking_number");
+
+                    b.Property<string>("TransferNumber")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("transfer_number");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_inter_plant_transfers");
+
+                    b.HasIndex("FromPlantId")
+                        .HasDatabaseName("ix_inter_plant_transfers_from_plant_id");
+
+                    b.HasIndex("ReceivedById")
+                        .HasDatabaseName("ix_inter_plant_transfers_received_by_id");
+
+                    b.HasIndex("ShippedById")
+                        .HasDatabaseName("ix_inter_plant_transfers_shipped_by_id");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_inter_plant_transfers_status");
+
+                    b.HasIndex("ToPlantId")
+                        .HasDatabaseName("ix_inter_plant_transfers_to_plant_id");
+
+                    b.HasIndex("TransferNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ix_inter_plant_transfers_transfer_number");
+
+                    b.ToTable("inter_plant_transfers");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.InterPlantTransferLine", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("FromLocationId")
+                        .HasColumnType("integer")
+                        .HasColumnName("from_location_id");
+
+                    b.Property<string>("LotNumber")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("lot_number");
+
+                    b.Property<int>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("quantity");
+
+                    b.Property<decimal?>("ReceivedQuantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("received_quantity");
+
+                    b.Property<int?>("ToLocationId")
+                        .HasColumnType("integer")
+                        .HasColumnName("to_location_id");
+
+                    b.Property<int>("TransferId")
+                        .HasColumnType("integer")
+                        .HasColumnName("transfer_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_inter_plant_transfer_lines");
+
+                    b.HasIndex("PartId")
+                        .HasDatabaseName("ix_inter_plant_transfer_lines_part_id");
+
+                    b.HasIndex("TransferId")
+                        .HasDatabaseName("ix_inter_plant_transfer_lines_transfer_id");
+
+                    b.ToTable("inter_plant_transfer_lines");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Invoice", b =>
@@ -7887,6 +8211,81 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("planning_cycle_entries");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.Plant", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("code");
+
+                    b.Property<int>("CompanyLocationId")
+                        .HasColumnType("integer")
+                        .HasColumnName("company_location_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("CurrencyCode")
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("currency_code");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<bool>("IsDefault")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_default");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("TimeZone")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("time_zone");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_plants");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_plants_code");
+
+                    b.HasIndex("CompanyLocationId")
+                        .HasDatabaseName("ix_plants_company_location_id");
+
+                    b.HasIndex("IsActive")
+                        .HasDatabaseName("ix_plants_is_active");
+
+                    b.ToTable("plants");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.PriceList", b =>
                 {
                     b.Property<int>("Id")
@@ -7992,6 +8391,159 @@ namespace QBEngineer.Data.Migrations
                         .HasDatabaseName("ix_price_list_entries_price_list_id_part_id_min_quantity");
 
                     b.ToTable("price_list_entries");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.ProductConfiguration", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("ComputedPrice")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("computed_price");
+
+                    b.Property<string>("ConfigurationCode")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("configuration_code");
+
+                    b.Property<int>("ConfiguratorId")
+                        .HasColumnType("integer")
+                        .HasColumnName("configurator_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("GeneratedBomJson")
+                        .HasColumnType("text")
+                        .HasColumnName("generated_bom_json");
+
+                    b.Property<string>("GeneratedRoutingJson")
+                        .HasColumnType("text")
+                        .HasColumnName("generated_routing_json");
+
+                    b.Property<int?>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<int?>("QuoteId")
+                        .HasColumnType("integer")
+                        .HasColumnName("quote_id");
+
+                    b.Property<string>("SelectionsJson")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("selections_json");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_product_configurations");
+
+                    b.HasIndex("ConfigurationCode")
+                        .IsUnique()
+                        .HasDatabaseName("ix_product_configurations_configuration_code");
+
+                    b.HasIndex("ConfiguratorId")
+                        .HasDatabaseName("ix_product_configurations_configurator_id");
+
+                    b.HasIndex("PartId")
+                        .HasDatabaseName("ix_product_configurations_part_id");
+
+                    b.HasIndex("QuoteId")
+                        .HasDatabaseName("ix_product_configurations_quote_id");
+
+                    b.ToTable("product_configurations");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.ProductConfigurator", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BasePartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("base_part_id");
+
+                    b.Property<decimal?>("BasePrice")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("base_price");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("description");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("PricingFormulaJson")
+                        .HasColumnType("text")
+                        .HasColumnName("pricing_formula_json");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<string>("ValidationRulesJson")
+                        .HasColumnType("text")
+                        .HasColumnName("validation_rules_json");
+
+                    b.HasKey("Id")
+                        .HasName("pk_product_configurators");
+
+                    b.HasIndex("BasePartId")
+                        .HasDatabaseName("ix_product_configurators_base_part_id");
+
+                    b.HasIndex("IsActive")
+                        .HasDatabaseName("ix_product_configurators_is_active");
+
+                    b.ToTable("product_configurators");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.ProductionRun", b =>
@@ -11498,6 +12050,59 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("subcontract_orders");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.SupportedLanguage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("code");
+
+                    b.Property<decimal>("CompletionPercent")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)")
+                        .HasColumnName("completion_percent");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<bool>("IsDefault")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_default");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("NativeName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("native_name");
+
+                    b.HasKey("Id")
+                        .HasName("pk_supported_languages");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_supported_languages_code");
+
+                    b.HasIndex("IsActive")
+                        .HasDatabaseName("ix_supported_languages_is_active");
+
+                    b.ToTable("supported_languages");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.SyncQueueEntry", b =>
                 {
                     b.Property<int>("Id")
@@ -12403,6 +13008,66 @@ namespace QBEngineer.Data.Migrations
                         .HasDatabaseName("ix_training_progress_user_id_module_id");
 
                     b.ToTable("training_progress");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.TranslatedLabel", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Context")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("context");
+
+                    b.Property<bool>("IsApproved")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_approved");
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("key");
+
+                    b.Property<string>("LanguageCode")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("language_code");
+
+                    b.Property<DateTimeOffset?>("TranslatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("translated_at");
+
+                    b.Property<int?>("TranslatedById")
+                        .HasColumnType("integer")
+                        .HasColumnName("translated_by_id");
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("value");
+
+                    b.HasKey("Id")
+                        .HasName("pk_translated_labels");
+
+                    b.HasIndex("LanguageCode")
+                        .HasDatabaseName("ix_translated_labels_language_code");
+
+                    b.HasIndex("TranslatedById")
+                        .HasDatabaseName("ix_translated_labels_translated_by_id");
+
+                    b.HasIndex("Key", "LanguageCode")
+                        .IsUnique()
+                        .HasDatabaseName("ix_translated_labels_key_language_code");
+
+                    b.ToTable("translated_labels");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.UnitOfMeasure", b =>
@@ -13960,6 +14625,18 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("ManualOverrideFile");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.ConfiguratorOption", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.ProductConfigurator", "Configurator")
+                        .WithMany("Options")
+                        .HasForeignKey("ConfiguratorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_configurator_options__product_configurators_configurator_id");
+
+                    b.Navigation("Configurator");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.Contact", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.Customer", "Customer")
@@ -14251,6 +14928,27 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Event");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.ExchangeRate", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Currency", "FromCurrency")
+                        .WithMany()
+                        .HasForeignKey("FromCurrencyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_exchange_rates_currencies_from_currency_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Currency", "ToCurrency")
+                        .WithMany()
+                        .HasForeignKey("ToCurrencyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_exchange_rates_currencies_to_currency_id");
+
+                    b.Navigation("FromCurrency");
+
+                    b.Navigation("ToCurrency");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.Expense", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.Job", "Job")
@@ -14325,6 +15023,48 @@ namespace QBEngineer.Data.Migrations
                         .HasConstraintName("fk_identity_documents_file_attachments_file_attachment_id");
 
                     b.Navigation("FileAttachment");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.InterPlantTransfer", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Plant", "FromPlant")
+                        .WithMany("OutboundTransfers")
+                        .HasForeignKey("FromPlantId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_inter_plant_transfers__plants_from_plant_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Plant", "ToPlant")
+                        .WithMany("InboundTransfers")
+                        .HasForeignKey("ToPlantId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_inter_plant_transfers__plants_to_plant_id");
+
+                    b.Navigation("FromPlant");
+
+                    b.Navigation("ToPlant");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.InterPlantTransferLine", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Part", "Part")
+                        .WithMany()
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_inter_plant_transfer_lines__parts_part_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.InterPlantTransfer", "Transfer")
+                        .WithMany("Lines")
+                        .HasForeignKey("TransferId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_inter_plant_transfer_lines_inter_plant_transfers_transfer_id");
+
+                    b.Navigation("Part");
+
+                    b.Navigation("Transfer");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Invoice", b =>
@@ -15161,6 +15901,18 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("PlanningCycle");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.Plant", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.CompanyLocation", "Location")
+                        .WithMany()
+                        .HasForeignKey("CompanyLocationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_plants_company_locations_company_location_id");
+
+                    b.Navigation("Location");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.PriceList", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.Customer", "Customer")
@@ -15191,6 +15943,46 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Part");
 
                     b.Navigation("PriceList");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.ProductConfiguration", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.ProductConfigurator", "Configurator")
+                        .WithMany("Configurations")
+                        .HasForeignKey("ConfiguratorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_product_configurations__product_configurators_configurator_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Part", "Part")
+                        .WithMany()
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_product_configurations_parts_part_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Quote", "Quote")
+                        .WithMany()
+                        .HasForeignKey("QuoteId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_product_configurations__quotes_quote_id");
+
+                    b.Navigation("Configurator");
+
+                    b.Navigation("Part");
+
+                    b.Navigation("Quote");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.ProductConfigurator", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Part", "BasePart")
+                        .WithMany()
+                        .HasForeignKey("BasePartId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_product_configurators_parts_base_part_id");
+
+                    b.Navigation("BasePart");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.ProductionRun", b =>
@@ -16361,6 +17153,11 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("CalibrationRecords");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.InterPlantTransfer", b =>
+                {
+                    b.Navigation("Lines");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.Invoice", b =>
                 {
                     b.Navigation("Lines");
@@ -16467,9 +17264,23 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Entries");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.Plant", b =>
+                {
+                    b.Navigation("InboundTransfers");
+
+                    b.Navigation("OutboundTransfers");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.PriceList", b =>
                 {
                     b.Navigation("Entries");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.ProductConfigurator", b =>
+                {
+                    b.Navigation("Configurations");
+
+                    b.Navigation("Options");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.PurchaseOrder", b =>
