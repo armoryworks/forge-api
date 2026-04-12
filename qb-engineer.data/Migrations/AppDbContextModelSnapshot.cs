@@ -2414,6 +2414,11 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("asset_id");
 
+                    b.Property<string>("Category")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("category");
+
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
@@ -2426,6 +2431,15 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("text")
                         .HasColumnName("deleted_by");
 
+                    b.Property<string>("Description")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("description");
+
+                    b.Property<int?>("DowntimeReasonId")
+                        .HasColumnType("integer")
+                        .HasColumnName("downtime_reason_id");
+
                     b.Property<DateTimeOffset?>("EndedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("ended_at");
@@ -2433,6 +2447,10 @@ namespace QBEngineer.Data.Migrations
                     b.Property<bool>("IsPlanned")
                         .HasColumnType("boolean")
                         .HasColumnName("is_planned");
+
+                    b.Property<int?>("JobId")
+                        .HasColumnType("integer")
+                        .HasColumnName("job_id");
 
                     b.Property<string>("Notes")
                         .HasMaxLength(2000)
@@ -2462,14 +2480,24 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
 
+                    b.Property<int?>("WorkCenterId")
+                        .HasColumnType("integer")
+                        .HasColumnName("work_center_id");
+
                     b.HasKey("Id")
                         .HasName("pk_downtime_logs");
 
                     b.HasIndex("AssetId")
                         .HasDatabaseName("ix_downtime_logs_asset_id");
 
+                    b.HasIndex("JobId")
+                        .HasDatabaseName("ix_downtime_logs_job_id");
+
                     b.HasIndex("StartedAt")
                         .HasDatabaseName("ix_downtime_logs_started_at");
+
+                    b.HasIndex("WorkCenterId")
+                        .HasDatabaseName("ix_downtime_logs_work_center_id");
 
                     b.ToTable("downtime_logs");
                 });
@@ -6626,6 +6654,11 @@ namespace QBEngineer.Data.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<decimal?>("ActualCycleTimeSeconds")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)")
+                        .HasColumnName("actual_cycle_time_seconds");
+
                     b.Property<DateTimeOffset?>("CompletedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("completed_at");
@@ -6646,6 +6679,11 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("text")
                         .HasColumnName("deleted_by");
 
+                    b.Property<decimal?>("IdealCycleTimeSeconds")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)")
+                        .HasColumnName("ideal_cycle_time_seconds");
+
                     b.Property<int>("JobId")
                         .HasColumnType("integer")
                         .HasColumnName("job_id");
@@ -6662,6 +6700,10 @@ namespace QBEngineer.Data.Migrations
                     b.Property<int>("PartId")
                         .HasColumnType("integer")
                         .HasColumnName("part_id");
+
+                    b.Property<int>("ReworkQuantity")
+                        .HasColumnType("integer")
+                        .HasColumnName("rework_quantity");
 
                     b.Property<string>("RunNumber")
                         .IsRequired()
@@ -6699,6 +6741,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
 
+                    b.Property<int?>("WorkCenterId")
+                        .HasColumnType("integer")
+                        .HasColumnName("work_center_id");
+
                     b.HasKey("Id")
                         .HasName("pk_production_runs");
 
@@ -6714,6 +6760,9 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasIndex("Status")
                         .HasDatabaseName("ix_production_runs_status");
+
+                    b.HasIndex("WorkCenterId")
+                        .HasDatabaseName("ix_production_runs_work_center_id");
 
                     b.ToTable("production_runs");
                 });
@@ -11461,7 +11510,23 @@ namespace QBEngineer.Data.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_downtime_logs_assets_asset_id");
 
+                    b.HasOne("QBEngineer.Core.Entities.Job", "Job")
+                        .WithMany()
+                        .HasForeignKey("JobId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_downtime_logs__jobs_job_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.WorkCenter", "WorkCenter")
+                        .WithMany()
+                        .HasForeignKey("WorkCenterId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_downtime_logs__work_centers_work_center_id");
+
                     b.Navigation("Asset");
+
+                    b.Navigation("Job");
+
+                    b.Navigation("WorkCenter");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.EdiMapping", b =>
@@ -12397,9 +12462,17 @@ namespace QBEngineer.Data.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_production_runs_parts_part_id");
 
+                    b.HasOne("QBEngineer.Core.Entities.WorkCenter", "WorkCenter")
+                        .WithMany()
+                        .HasForeignKey("WorkCenterId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_production_runs__work_centers_work_center_id");
+
                     b.Navigation("Job");
 
                     b.Navigation("Part");
+
+                    b.Navigation("WorkCenter");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.PurchaseOrder", b =>
