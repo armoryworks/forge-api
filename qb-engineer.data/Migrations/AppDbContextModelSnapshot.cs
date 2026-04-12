@@ -4607,6 +4607,10 @@ namespace QBEngineer.Data.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("AssetId")
+                        .HasColumnType("integer")
+                        .HasColumnName("asset_id");
+
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
@@ -4632,6 +4636,15 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_qc_checkpoint");
 
+                    b.Property<bool>("IsSubcontract")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_subcontract");
+
+                    b.Property<decimal>("OverlapPercent")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)")
+                        .HasColumnName("overlap_percent");
+
                     b.Property<int>("PartId")
                         .HasColumnType("integer")
                         .HasColumnName("part_id");
@@ -4645,9 +4658,38 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("referenced_operation_id");
 
+                    b.Property<decimal>("RunMinutesEach")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)")
+                        .HasColumnName("run_minutes_each");
+
+                    b.Property<decimal>("RunMinutesLot")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)")
+                        .HasColumnName("run_minutes_lot");
+
+                    b.Property<decimal>("ScrapFactor")
+                        .HasPrecision(5, 4)
+                        .HasColumnType("numeric(5,4)")
+                        .HasColumnName("scrap_factor");
+
+                    b.Property<decimal>("SetupMinutes")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)")
+                        .HasColumnName("setup_minutes");
+
                     b.Property<int>("StepNumber")
                         .HasColumnType("integer")
                         .HasColumnName("step_number");
+
+                    b.Property<decimal?>("SubcontractCost")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("subcontract_cost");
+
+                    b.Property<int?>("SubcontractVendorId")
+                        .HasColumnType("integer")
+                        .HasColumnName("subcontract_vendor_id");
 
                     b.Property<string>("Title")
                         .IsRequired()
@@ -4666,11 +4708,17 @@ namespace QBEngineer.Data.Migrations
                     b.HasKey("Id")
                         .HasName("pk_operations");
 
+                    b.HasIndex("AssetId")
+                        .HasDatabaseName("ix_operations_asset_id");
+
                     b.HasIndex("PartId")
                         .HasDatabaseName("ix_operations_part_id");
 
                     b.HasIndex("ReferencedOperationId")
                         .HasDatabaseName("ix_operations_referenced_operation_id");
+
+                    b.HasIndex("SubcontractVendorId")
+                        .HasDatabaseName("ix_operations_subcontract_vendor_id");
 
                     b.HasIndex("WorkCenterId")
                         .HasDatabaseName("ix_operations_work_center_id");
@@ -7061,6 +7109,188 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("saved_reports");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.ScheduleRun", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset?>("CompletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("completed_at");
+
+                    b.Property<int>("ConflictsDetected")
+                        .HasColumnType("integer")
+                        .HasColumnName("conflicts_detected");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<int>("Direction")
+                        .HasColumnType("integer")
+                        .HasColumnName("direction");
+
+                    b.Property<string>("ErrorMessage")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("error_message");
+
+                    b.Property<int>("OperationsScheduled")
+                        .HasColumnType("integer")
+                        .HasColumnName("operations_scheduled");
+
+                    b.Property<string>("ParametersJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("parameters_json");
+
+                    b.Property<int>("RunByUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("run_by_user_id");
+
+                    b.Property<DateTimeOffset>("RunDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("run_date");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_schedule_runs");
+
+                    b.ToTable("schedule_runs");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.ScheduledOperation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<bool>("IsLocked")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_locked");
+
+                    b.Property<int>("JobId")
+                        .HasColumnType("integer")
+                        .HasColumnName("job_id");
+
+                    b.Property<int>("OperationId")
+                        .HasColumnType("integer")
+                        .HasColumnName("operation_id");
+
+                    b.Property<DateTimeOffset?>("RunEnd")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("run_end");
+
+                    b.Property<decimal>("RunHours")
+                        .HasPrecision(10, 4)
+                        .HasColumnType("numeric(10,4)")
+                        .HasColumnName("run_hours");
+
+                    b.Property<DateTimeOffset?>("RunStart")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("run_start");
+
+                    b.Property<int?>("ScheduleRunId")
+                        .HasColumnType("integer")
+                        .HasColumnName("schedule_run_id");
+
+                    b.Property<DateTimeOffset>("ScheduledEnd")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("scheduled_end");
+
+                    b.Property<DateTimeOffset>("ScheduledStart")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("scheduled_start");
+
+                    b.Property<int>("SequenceNumber")
+                        .HasColumnType("integer")
+                        .HasColumnName("sequence_number");
+
+                    b.Property<DateTimeOffset?>("SetupEnd")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("setup_end");
+
+                    b.Property<decimal>("SetupHours")
+                        .HasPrecision(10, 4)
+                        .HasColumnType("numeric(10,4)")
+                        .HasColumnName("setup_hours");
+
+                    b.Property<DateTimeOffset?>("SetupStart")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("setup_start");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<decimal>("TotalHours")
+                        .HasPrecision(10, 4)
+                        .HasColumnType("numeric(10,4)")
+                        .HasColumnName("total_hours");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<int>("WorkCenterId")
+                        .HasColumnType("integer")
+                        .HasColumnName("work_center_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_scheduled_operations");
+
+                    b.HasIndex("JobId")
+                        .HasDatabaseName("ix_scheduled_operations_job_id");
+
+                    b.HasIndex("OperationId")
+                        .HasDatabaseName("ix_scheduled_operations_operation_id");
+
+                    b.HasIndex("ScheduleRunId")
+                        .HasDatabaseName("ix_scheduled_operations_schedule_run_id");
+
+                    b.HasIndex("WorkCenterId")
+                        .HasDatabaseName("ix_scheduled_operations_work_center_id");
+
+                    b.HasIndex("WorkCenterId", "ScheduledStart")
+                        .HasDatabaseName("ix_scheduled_operations_work_center_id_scheduled_start");
+
+                    b.ToTable("scheduled_operations");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.ScheduledTask", b =>
                 {
                     b.Property<int>("Id")
@@ -7143,6 +7373,64 @@ namespace QBEngineer.Data.Migrations
                         .HasDatabaseName("ix_scheduled_tasks_track_type_id");
 
                     b.ToTable("scheduled_tasks");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.Shift", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BreakMinutes")
+                        .HasColumnType("integer")
+                        .HasColumnName("break_minutes");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<TimeOnly>("EndTime")
+                        .HasColumnType("time without time zone")
+                        .HasColumnName("end_time");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name");
+
+                    b.Property<decimal>("NetHours")
+                        .HasPrecision(8, 2)
+                        .HasColumnType("numeric(8,2)")
+                        .HasColumnName("net_hours");
+
+                    b.Property<TimeOnly>("StartTime")
+                        .HasColumnType("time without time zone")
+                        .HasColumnName("start_time");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_shifts");
+
+                    b.ToTable("shifts");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Shipment", b =>
@@ -8689,6 +8977,180 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("vendors");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.WorkCenter", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("AssetId")
+                        .HasColumnType("integer")
+                        .HasColumnName("asset_id");
+
+                    b.Property<decimal>("BurdenRatePerHour")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("burden_rate_per_hour");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("code");
+
+                    b.Property<int?>("CompanyLocationId")
+                        .HasColumnType("integer")
+                        .HasColumnName("company_location_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<decimal>("DailyCapacityHours")
+                        .HasPrecision(8, 2)
+                        .HasColumnType("numeric(8,2)")
+                        .HasColumnName("daily_capacity_hours");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("description");
+
+                    b.Property<decimal>("EfficiencyPercent")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)")
+                        .HasColumnName("efficiency_percent");
+
+                    b.Property<decimal?>("IdealCycleTimeSeconds")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)")
+                        .HasColumnName("ideal_cycle_time_seconds");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<decimal>("LaborCostPerHour")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("labor_cost_per_hour");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name");
+
+                    b.Property<int>("NumberOfMachines")
+                        .HasColumnType("integer")
+                        .HasColumnName("number_of_machines");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer")
+                        .HasColumnName("sort_order");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_work_centers");
+
+                    b.HasIndex("AssetId")
+                        .HasDatabaseName("ix_work_centers_asset_id");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_work_centers_code");
+
+                    b.HasIndex("CompanyLocationId")
+                        .HasDatabaseName("ix_work_centers_company_location_id");
+
+                    b.ToTable("work_centers");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.WorkCenterCalendar", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("AvailableHours")
+                        .HasPrecision(8, 2)
+                        .HasColumnType("numeric(8,2)")
+                        .HasColumnName("available_hours");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date")
+                        .HasColumnName("date");
+
+                    b.Property<string>("Reason")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("reason");
+
+                    b.Property<int>("WorkCenterId")
+                        .HasColumnType("integer")
+                        .HasColumnName("work_center_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_work_center_calendars");
+
+                    b.HasIndex("WorkCenterId", "Date")
+                        .IsUnique()
+                        .HasDatabaseName("ix_work_center_calendars_work_center_id_date");
+
+                    b.ToTable("work_center_calendars");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.WorkCenterShift", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("DaysOfWeek")
+                        .HasColumnType("integer")
+                        .HasColumnName("days_of_week");
+
+                    b.Property<int>("ShiftId")
+                        .HasColumnType("integer")
+                        .HasColumnName("shift_id");
+
+                    b.Property<int>("WorkCenterId")
+                        .HasColumnType("integer")
+                        .HasColumnName("work_center_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_work_center_shifts");
+
+                    b.HasIndex("ShiftId")
+                        .HasDatabaseName("ix_work_center_shifts_shift_id");
+
+                    b.HasIndex("WorkCenterId", "ShiftId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_work_center_shifts_work_center_id_shift_id");
+
+                    b.ToTable("work_center_shifts");
+                });
+
             modelBuilder.Entity("QBEngineer.Data.Context.ApplicationUser", b =>
                 {
                     b.Property<int>("Id")
@@ -9819,6 +10281,12 @@ namespace QBEngineer.Data.Migrations
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Operation", b =>
                 {
+                    b.HasOne("QBEngineer.Core.Entities.Asset", "Asset")
+                        .WithMany()
+                        .HasForeignKey("AssetId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_operations_assets_asset_id");
+
                     b.HasOne("QBEngineer.Core.Entities.Part", "Part")
                         .WithMany("Operations")
                         .HasForeignKey("PartId")
@@ -9832,15 +10300,25 @@ namespace QBEngineer.Data.Migrations
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("fk_operations_operations_referenced_operation_id");
 
-                    b.HasOne("QBEngineer.Core.Entities.Asset", "WorkCenter")
+                    b.HasOne("QBEngineer.Core.Entities.Vendor", "SubcontractVendor")
                         .WithMany()
+                        .HasForeignKey("SubcontractVendorId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_operations__vendors_subcontract_vendor_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.WorkCenter", "WorkCenter")
+                        .WithMany("Operations")
                         .HasForeignKey("WorkCenterId")
                         .OnDelete(DeleteBehavior.SetNull)
-                        .HasConstraintName("fk_operations_assets_work_center_id");
+                        .HasConstraintName("fk_operations__work_centers_work_center_id");
+
+                    b.Navigation("Asset");
 
                     b.Navigation("Part");
 
                     b.Navigation("ReferencedOperation");
+
+                    b.Navigation("SubcontractVendor");
 
                     b.Navigation("WorkCenter");
                 });
@@ -10415,6 +10893,44 @@ namespace QBEngineer.Data.Migrations
                         .HasConstraintName("fk_saved_reports__asp_net_users_user_id");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.ScheduledOperation", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Job", "Job")
+                        .WithMany()
+                        .HasForeignKey("JobId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_scheduled_operations_jobs_job_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Operation", "Operation")
+                        .WithMany()
+                        .HasForeignKey("OperationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_scheduled_operations_operations_operation_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.ScheduleRun", "ScheduleRun")
+                        .WithMany("Operations")
+                        .HasForeignKey("ScheduleRunId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_scheduled_operations_schedule_runs_schedule_run_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.WorkCenter", "WorkCenter")
+                        .WithMany()
+                        .HasForeignKey("WorkCenterId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_scheduled_operations__work_centers_work_center_id");
+
+                    b.Navigation("Job");
+
+                    b.Navigation("Operation");
+
+                    b.Navigation("ScheduleRun");
+
+                    b.Navigation("WorkCenter");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.ScheduledTask", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.ReferenceData", "InternalProjectType")
@@ -10643,6 +11159,58 @@ namespace QBEngineer.Data.Migrations
                         .HasConstraintName("fk_user_scan_identifiers__asp_net_users_user_id");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.WorkCenter", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Asset", "Asset")
+                        .WithMany()
+                        .HasForeignKey("AssetId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_work_centers_assets_asset_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.CompanyLocation", "Location")
+                        .WithMany()
+                        .HasForeignKey("CompanyLocationId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_work_centers_company_locations_company_location_id");
+
+                    b.Navigation("Asset");
+
+                    b.Navigation("Location");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.WorkCenterCalendar", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.WorkCenter", "WorkCenter")
+                        .WithMany("CalendarOverrides")
+                        .HasForeignKey("WorkCenterId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_work_center_calendars_work_centers_work_center_id");
+
+                    b.Navigation("WorkCenter");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.WorkCenterShift", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Shift", "Shift")
+                        .WithMany("WorkCenterShifts")
+                        .HasForeignKey("ShiftId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_work_center_shifts_shifts_shift_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.WorkCenter", "WorkCenter")
+                        .WithMany("Shifts")
+                        .HasForeignKey("WorkCenterId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_work_center_shifts_work_centers_work_center_id");
+
+                    b.Navigation("Shift");
+
+                    b.Navigation("WorkCenter");
+                });
+
             modelBuilder.Entity("QBEngineer.Data.Context.ApplicationUser", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.CompanyLocation", "WorkLocation")
@@ -10867,6 +11435,16 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("ShipmentLines");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.ScheduleRun", b =>
+                {
+                    b.Navigation("Operations");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.Shift", b =>
+                {
+                    b.Navigation("WorkCenterShifts");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.Shipment", b =>
                 {
                     b.Navigation("Invoice");
@@ -10907,6 +11485,15 @@ namespace QBEngineer.Data.Migrations
             modelBuilder.Entity("QBEngineer.Core.Entities.Vendor", b =>
                 {
                     b.Navigation("PurchaseOrders");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.WorkCenter", b =>
+                {
+                    b.Navigation("CalendarOverrides");
+
+                    b.Navigation("Operations");
+
+                    b.Navigation("Shifts");
                 });
 #pragma warning restore 612, 618
         }
