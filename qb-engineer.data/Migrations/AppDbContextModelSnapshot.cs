@@ -3196,6 +3196,26 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("due_date");
 
+                    b.Property<decimal>("EstimatedBurdenCost")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("estimated_burden_cost");
+
+                    b.Property<decimal>("EstimatedLaborCost")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("estimated_labor_cost");
+
+                    b.Property<decimal>("EstimatedMaterialCost")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("estimated_material_cost");
+
+                    b.Property<decimal>("EstimatedSubcontractCost")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("estimated_subcontract_cost");
+
                     b.Property<string>("ExternalId")
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
@@ -3252,6 +3272,11 @@ namespace QBEngineer.Data.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)")
                         .HasColumnName("provider");
+
+                    b.Property<decimal>("QuotedPrice")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("quoted_price");
 
                     b.Property<int?>("SalesOrderLineId")
                         .HasColumnType("integer")
@@ -3719,6 +3744,56 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("kiosk_terminals");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.LaborRate", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal?>("DoubletimeRatePerHour")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("doubletime_rate_per_hour");
+
+                    b.Property<DateOnly>("EffectiveFrom")
+                        .HasColumnType("date")
+                        .HasColumnName("effective_from");
+
+                    b.Property<DateOnly?>("EffectiveTo")
+                        .HasColumnType("date")
+                        .HasColumnName("effective_to");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("notes");
+
+                    b.Property<decimal>("OvertimeRatePerHour")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("overtime_rate_per_hour");
+
+                    b.Property<decimal>("StandardRatePerHour")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("standard_rate_per_hour");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_labor_rates");
+
+                    b.HasIndex("UserId", "EffectiveFrom")
+                        .HasDatabaseName("ix_labor_rates_user_id_effective_from");
+
+                    b.ToTable("labor_rates");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.Lead", b =>
                 {
                     b.Property<int>("Id")
@@ -4126,6 +4201,111 @@ namespace QBEngineer.Data.Migrations
                         .HasDatabaseName("ix_master_schedule_lines_part_id");
 
                     b.ToTable("master_schedule_lines");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.MaterialIssue", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("BinContentId")
+                        .HasColumnType("integer")
+                        .HasColumnName("bin_content_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<int>("IssueType")
+                        .HasColumnType("integer")
+                        .HasColumnName("issue_type");
+
+                    b.Property<DateTimeOffset>("IssuedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("issued_at");
+
+                    b.Property<int>("IssuedById")
+                        .HasColumnType("integer")
+                        .HasColumnName("issued_by_id");
+
+                    b.Property<int>("JobId")
+                        .HasColumnType("integer")
+                        .HasColumnName("job_id");
+
+                    b.Property<string>("LotNumber")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("lot_number");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("notes");
+
+                    b.Property<int?>("OperationId")
+                        .HasColumnType("integer")
+                        .HasColumnName("operation_id");
+
+                    b.Property<int>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("quantity");
+
+                    b.Property<int?>("ReturnReasonId")
+                        .HasColumnType("integer")
+                        .HasColumnName("return_reason_id");
+
+                    b.Property<int?>("StorageLocationId")
+                        .HasColumnType("integer")
+                        .HasColumnName("storage_location_id");
+
+                    b.Property<decimal>("UnitCost")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("unit_cost");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_material_issues");
+
+                    b.HasIndex("BinContentId")
+                        .HasDatabaseName("ix_material_issues_bin_content_id");
+
+                    b.HasIndex("IssuedById")
+                        .HasDatabaseName("ix_material_issues_issued_by_id");
+
+                    b.HasIndex("JobId")
+                        .HasDatabaseName("ix_material_issues_job_id");
+
+                    b.HasIndex("OperationId")
+                        .HasDatabaseName("ix_material_issues_operation_id");
+
+                    b.HasIndex("PartId")
+                        .HasDatabaseName("ix_material_issues_part_id");
+
+                    b.HasIndex("StorageLocationId")
+                        .HasDatabaseName("ix_material_issues_storage_location_id");
+
+                    b.ToTable("material_issues");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.MrpDemand", b =>
@@ -4611,6 +4791,11 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("asset_id");
 
+                    b.Property<decimal>("BurdenRate")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("burden_rate");
+
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
@@ -4622,6 +4807,16 @@ namespace QBEngineer.Data.Migrations
                     b.Property<string>("DeletedBy")
                         .HasColumnType("text")
                         .HasColumnName("deleted_by");
+
+                    b.Property<decimal>("EstimatedBurdenCost")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("estimated_burden_cost");
+
+                    b.Property<decimal>("EstimatedLaborCost")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("estimated_labor_cost");
 
                     b.Property<int?>("EstimatedMinutes")
                         .HasColumnType("integer")
@@ -4639,6 +4834,11 @@ namespace QBEngineer.Data.Migrations
                     b.Property<bool>("IsSubcontract")
                         .HasColumnType("boolean")
                         .HasColumnName("is_subcontract");
+
+                    b.Property<decimal>("LaborRate")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("labor_rate");
 
                     b.Property<decimal>("OverlapPercent")
                         .HasPrecision(5, 2)
@@ -8152,6 +8352,11 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("text")
                         .HasColumnName("accounting_time_activity_id");
 
+                    b.Property<decimal>("BurdenCost")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("burden_cost");
+
                     b.Property<string>("Category")
                         .HasColumnType("text")
                         .HasColumnName("category");
@@ -8188,9 +8393,18 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("job_id");
 
+                    b.Property<decimal>("LaborCost")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("labor_cost");
+
                     b.Property<string>("Notes")
                         .HasColumnType("text")
                         .HasColumnName("notes");
+
+                    b.Property<int?>("OperationId")
+                        .HasColumnType("integer")
+                        .HasColumnName("operation_id");
 
                     b.Property<DateTimeOffset?>("TimerStart")
                         .HasColumnType("timestamp with time zone")
@@ -8213,6 +8427,9 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasIndex("JobId")
                         .HasDatabaseName("ix_time_entries_job_id");
+
+                    b.HasIndex("OperationId")
+                        .HasDatabaseName("ix_time_entries_operation_id");
 
                     b.HasIndex("UserId", "Date")
                         .HasDatabaseName("ix_time_entries_user_id_date");
@@ -10063,6 +10280,16 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Team");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.LaborRate", b =>
+                {
+                    b.HasOne("QBEngineer.Data.Context.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_labor_rates__asp_net_users_user_id");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.Lead", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.Customer", "ConvertedCustomer")
@@ -10161,6 +10388,58 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("MasterSchedule");
 
                     b.Navigation("Part");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.MaterialIssue", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.BinContent", "BinContent")
+                        .WithMany()
+                        .HasForeignKey("BinContentId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_material_issues_bin_contents_bin_content_id");
+
+                    b.HasOne("QBEngineer.Data.Context.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("IssuedById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_material_issues__asp_net_users_issued_by_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Job", "Job")
+                        .WithMany("MaterialIssues")
+                        .HasForeignKey("JobId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_material_issues_jobs_job_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Operation", "Operation")
+                        .WithMany()
+                        .HasForeignKey("OperationId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_material_issues__operations_operation_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Part", "Part")
+                        .WithMany()
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_material_issues__parts_part_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.StorageLocation", "StorageLocation")
+                        .WithMany()
+                        .HasForeignKey("StorageLocationId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_material_issues__storage_locations_storage_location_id");
+
+                    b.Navigation("BinContent");
+
+                    b.Navigation("Job");
+
+                    b.Navigation("Operation");
+
+                    b.Navigation("Part");
+
+                    b.Navigation("StorageLocation");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.MrpDemand", b =>
@@ -11062,7 +11341,15 @@ namespace QBEngineer.Data.Migrations
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("fk_time_entries_jobs_job_id");
 
+                    b.HasOne("QBEngineer.Core.Entities.Operation", "Operation")
+                        .WithMany()
+                        .HasForeignKey("OperationId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_time_entries_operations_operation_id");
+
                     b.Navigation("Job");
+
+                    b.Navigation("Operation");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.TrainingModule", b =>
@@ -11296,6 +11583,8 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("ChildJobs");
 
                     b.Navigation("JobParts");
+
+                    b.Navigation("MaterialIssues");
 
                     b.Navigation("Notes");
 
