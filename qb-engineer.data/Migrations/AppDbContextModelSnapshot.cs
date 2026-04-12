@@ -2814,6 +2814,56 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("downtime_logs");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.EcoAffectedItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ChangeDescription")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("change_description");
+
+                    b.Property<int>("EcoId")
+                        .HasColumnType("integer")
+                        .HasColumnName("eco_id");
+
+                    b.Property<int>("EntityId")
+                        .HasColumnType("integer")
+                        .HasColumnName("entity_id");
+
+                    b.Property<string>("EntityType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("entity_type");
+
+                    b.Property<bool>("IsImplemented")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_implemented");
+
+                    b.Property<string>("NewValue")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("new_value");
+
+                    b.Property<string>("OldValue")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("old_value");
+
+                    b.HasKey("Id")
+                        .HasName("pk_eco_affected_items");
+
+                    b.HasIndex("EcoId")
+                        .HasDatabaseName("ix_eco_affected_items_eco_id");
+
+                    b.ToTable("eco_affected_items");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.EdiMapping", b =>
                 {
                     b.Property<int>("Id")
@@ -3327,6 +3377,118 @@ namespace QBEngineer.Data.Migrations
                         .HasDatabaseName("ix_employee_profiles_user_id");
 
                     b.ToTable("employee_profiles");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.EngineeringChangeOrder", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("ApprovalRequestId")
+                        .HasColumnType("integer")
+                        .HasColumnName("approval_request_id");
+
+                    b.Property<DateTimeOffset?>("ApprovedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("approved_at");
+
+                    b.Property<int?>("ApprovedById")
+                        .HasColumnType("integer")
+                        .HasColumnName("approved_by_id");
+
+                    b.Property<int>("ChangeType")
+                        .HasColumnType("integer")
+                        .HasColumnName("change_type");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("description");
+
+                    b.Property<string>("EcoNumber")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("eco_number");
+
+                    b.Property<DateOnly?>("EffectiveDate")
+                        .HasColumnType("date")
+                        .HasColumnName("effective_date");
+
+                    b.Property<string>("ImpactAnalysis")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("impact_analysis");
+
+                    b.Property<DateTimeOffset?>("ImplementedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("implemented_at");
+
+                    b.Property<int?>("ImplementedById")
+                        .HasColumnType("integer")
+                        .HasColumnName("implemented_by_id");
+
+                    b.Property<int>("Priority")
+                        .HasColumnType("integer")
+                        .HasColumnName("priority");
+
+                    b.Property<string>("ReasonForChange")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("reason_for_change");
+
+                    b.Property<int>("RequestedById")
+                        .HasColumnType("integer")
+                        .HasColumnName("requested_by_id");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("title");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_engineering_change_orders");
+
+                    b.HasIndex("ApprovedById")
+                        .HasDatabaseName("ix_engineering_change_orders_approved_by_id");
+
+                    b.HasIndex("EcoNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ix_engineering_change_orders_eco_number");
+
+                    b.HasIndex("RequestedById")
+                        .HasDatabaseName("ix_engineering_change_orders_requested_by_id");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_engineering_change_orders_status");
+
+                    b.ToTable("engineering_change_orders");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.EntityNote", b =>
@@ -12608,6 +12770,18 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("WorkCenter");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.EcoAffectedItem", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.EngineeringChangeOrder", "Eco")
+                        .WithMany("AffectedItems")
+                        .HasForeignKey("EcoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_eco_affected_items__engineering_change_orders_eco_id");
+
+                    b.Navigation("Eco");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.EdiMapping", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.EdiTradingPartner", "TradingPartner")
@@ -14595,6 +14769,11 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Mappings");
 
                     b.Navigation("Transactions");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.EngineeringChangeOrder", b =>
+                {
+                    b.Navigation("AffectedItems");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Event", b =>
