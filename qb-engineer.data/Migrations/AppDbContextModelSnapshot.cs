@@ -2844,6 +2844,84 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("corrective_actions");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.CreditHold", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("integer")
+                        .HasColumnName("customer_id");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("notes");
+
+                    b.Property<DateTimeOffset>("PlacedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("placed_at");
+
+                    b.Property<int>("PlacedById")
+                        .HasColumnType("integer")
+                        .HasColumnName("placed_by_id");
+
+                    b.Property<int>("Reason")
+                        .HasColumnType("integer")
+                        .HasColumnName("reason");
+
+                    b.Property<string>("ReleaseNotes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("release_notes");
+
+                    b.Property<DateTimeOffset?>("ReleasedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("released_at");
+
+                    b.Property<int?>("ReleasedById")
+                        .HasColumnType("integer")
+                        .HasColumnName("released_by_id");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_credit_holds");
+
+                    b.HasIndex("CustomerId")
+                        .HasDatabaseName("ix_credit_holds_customer_id");
+
+                    b.HasIndex("IsActive")
+                        .HasDatabaseName("ix_credit_holds_is_active");
+
+                    b.HasIndex("PlacedById")
+                        .HasDatabaseName("ix_credit_holds_placed_by_id");
+
+                    b.ToTable("credit_holds");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.Currency", b =>
                 {
                     b.Property<int>("Id")
@@ -11327,6 +11405,85 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("quote_lines");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.ReceivingInspection", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal?>("AcceptedQuantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("accepted_quantity");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<DateTimeOffset>("InspectedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("inspected_at");
+
+                    b.Property<int>("InspectedById")
+                        .HasColumnType("integer")
+                        .HasColumnName("inspected_by_id");
+
+                    b.Property<int?>("NcrId")
+                        .HasColumnType("integer")
+                        .HasColumnName("ncr_id");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("notes");
+
+                    b.Property<int?>("QcInspectionId")
+                        .HasColumnType("integer")
+                        .HasColumnName("qc_inspection_id");
+
+                    b.Property<int>("ReceivingRecordId")
+                        .HasColumnType("integer")
+                        .HasColumnName("receiving_record_id");
+
+                    b.Property<decimal?>("RejectedQuantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("rejected_quantity");
+
+                    b.Property<int>("Result")
+                        .HasColumnType("integer")
+                        .HasColumnName("result");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_receiving_inspections");
+
+                    b.HasIndex("InspectedById")
+                        .HasDatabaseName("ix_receiving_inspections_inspected_by_id");
+
+                    b.HasIndex("QcInspectionId")
+                        .HasDatabaseName("ix_receiving_inspections_qc_inspection_id");
+
+                    b.HasIndex("ReceivingRecordId")
+                        .HasDatabaseName("ix_receiving_inspections_receiving_record_id");
+
+                    b.ToTable("receiving_inspections");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.ReceivingRecord", b =>
                 {
                     b.Property<int>("Id")
@@ -16958,6 +17115,18 @@ namespace QBEngineer.Data.Migrations
                         .HasConstraintName("fk_corrective_actions__asp_net_users_verified_by_id");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.CreditHold", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Customer", "Customer")
+                        .WithMany()
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_credit_holds__customers_customer_id");
+
+                    b.Navigation("Customer");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.CustomerAddress", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.Customer", "Customer")
@@ -18811,6 +18980,26 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Part");
 
                     b.Navigation("Quote");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.ReceivingInspection", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.QcInspection", "QcInspection")
+                        .WithMany()
+                        .HasForeignKey("QcInspectionId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_receiving_inspections_qc_inspections_qc_inspection_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.ReceivingRecord", "ReceivingRecord")
+                        .WithMany()
+                        .HasForeignKey("ReceivingRecordId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_receiving_inspections__receiving_records_receiving_record_id");
+
+                    b.Navigation("QcInspection");
+
+                    b.Navigation("ReceivingRecord");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.ReceivingRecord", b =>
