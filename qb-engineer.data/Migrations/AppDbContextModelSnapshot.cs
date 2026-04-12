@@ -4899,6 +4899,236 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("file_attachments");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.FmeaAnalysis", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("FmeaNumber")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("fmea_number");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("notes");
+
+                    b.Property<int?>("OperationId")
+                        .HasColumnType("integer")
+                        .HasColumnName("operation_id");
+
+                    b.Property<DateOnly?>("OriginalDate")
+                        .HasColumnType("date")
+                        .HasColumnName("original_date");
+
+                    b.Property<int?>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<int?>("PpapSubmissionId")
+                        .HasColumnType("integer")
+                        .HasColumnName("ppap_submission_id");
+
+                    b.Property<string>("PreparedBy")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("prepared_by");
+
+                    b.Property<string>("Responsibility")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("responsibility");
+
+                    b.Property<DateOnly?>("RevisionDate")
+                        .HasColumnType("date")
+                        .HasColumnName("revision_date");
+
+                    b.Property<int>("RevisionNumber")
+                        .HasColumnType("integer")
+                        .HasColumnName("revision_number");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("integer")
+                        .HasColumnName("type");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_fmea_analyses");
+
+                    b.HasIndex("FmeaNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ix_fmea_analyses_fmea_number");
+
+                    b.HasIndex("OperationId")
+                        .HasDatabaseName("ix_fmea_analyses_operation_id");
+
+                    b.HasIndex("PartId")
+                        .HasDatabaseName("ix_fmea_analyses_part_id");
+
+                    b.HasIndex("PpapSubmissionId")
+                        .HasDatabaseName("ix_fmea_analyses_ppap_submission_id");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_fmea_analyses_status");
+
+                    b.ToTable("fmea_analyses");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.FmeaItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset?>("ActionCompletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("action_completed_at");
+
+                    b.Property<string>("ActionTaken")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("action_taken");
+
+                    b.Property<int?>("CapaId")
+                        .HasColumnType("integer")
+                        .HasColumnName("capa_id");
+
+                    b.Property<string>("Classification")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("classification");
+
+                    b.Property<string>("CurrentDetectionControls")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("current_detection_controls");
+
+                    b.Property<string>("CurrentPreventionControls")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("current_prevention_controls");
+
+                    b.Property<int>("Detection")
+                        .HasColumnType("integer")
+                        .HasColumnName("detection");
+
+                    b.Property<string>("FailureMode")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("failure_mode");
+
+                    b.Property<int>("FmeaId")
+                        .HasColumnType("integer")
+                        .HasColumnName("fmea_id");
+
+                    b.Property<string>("Function")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("function");
+
+                    b.Property<int>("ItemNumber")
+                        .HasColumnType("integer")
+                        .HasColumnName("item_number");
+
+                    b.Property<int>("Occurrence")
+                        .HasColumnType("integer")
+                        .HasColumnName("occurrence");
+
+                    b.Property<string>("PotentialCause")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("potential_cause");
+
+                    b.Property<string>("PotentialEffect")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("potential_effect");
+
+                    b.Property<string>("ProcessStep")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("process_step");
+
+                    b.Property<string>("RecommendedAction")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("recommended_action");
+
+                    b.Property<int?>("ResponsibleUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("responsible_user_id");
+
+                    b.Property<int?>("RevisedDetection")
+                        .HasColumnType("integer")
+                        .HasColumnName("revised_detection");
+
+                    b.Property<int?>("RevisedOccurrence")
+                        .HasColumnType("integer")
+                        .HasColumnName("revised_occurrence");
+
+                    b.Property<int?>("RevisedSeverity")
+                        .HasColumnType("integer")
+                        .HasColumnName("revised_severity");
+
+                    b.Property<int>("Severity")
+                        .HasColumnType("integer")
+                        .HasColumnName("severity");
+
+                    b.Property<DateOnly?>("TargetCompletionDate")
+                        .HasColumnType("date")
+                        .HasColumnName("target_completion_date");
+
+                    b.HasKey("Id")
+                        .HasName("pk_fmea_items");
+
+                    b.HasIndex("CapaId")
+                        .HasDatabaseName("ix_fmea_items_capa_id");
+
+                    b.HasIndex("FmeaId")
+                        .HasDatabaseName("ix_fmea_items_fmea_id");
+
+                    b.HasIndex("ResponsibleUserId")
+                        .HasDatabaseName("ix_fmea_items_responsible_user_id");
+
+                    b.ToTable("fmea_items");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.ForecastOverride", b =>
                 {
                     b.Property<int>("Id")
@@ -7056,6 +7286,110 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("maintenance_logs");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.MaintenancePrediction", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset?>("AcknowledgedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("acknowledged_at");
+
+                    b.Property<int?>("AcknowledgedByUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("acknowledged_by_user_id");
+
+                    b.Property<decimal>("ConfidencePercent")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)")
+                        .HasColumnName("confidence_percent");
+
+                    b.Property<string>("InputFeaturesJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("input_features_json");
+
+                    b.Property<string>("ModelId")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("model_id");
+
+                    b.Property<string>("ModelVersion")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("model_version");
+
+                    b.Property<DateTimeOffset>("PredictedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("predicted_at");
+
+                    b.Property<DateTimeOffset>("PredictedFailureDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("predicted_failure_date");
+
+                    b.Property<string>("PredictionType")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("prediction_type");
+
+                    b.Property<int?>("PreventiveMaintenanceJobId")
+                        .HasColumnType("integer")
+                        .HasColumnName("preventive_maintenance_job_id");
+
+                    b.Property<decimal?>("RemainingUsefulLifeHours")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)")
+                        .HasColumnName("remaining_useful_life_hours");
+
+                    b.Property<string>("ResolutionNotes")
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("resolution_notes");
+
+                    b.Property<int>("Severity")
+                        .HasColumnType("integer")
+                        .HasColumnName("severity");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<bool>("WasAccurate")
+                        .HasColumnType("boolean")
+                        .HasColumnName("was_accurate");
+
+                    b.Property<int>("WorkCenterId")
+                        .HasColumnType("integer")
+                        .HasColumnName("work_center_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_maintenance_predictions");
+
+                    b.HasIndex("AcknowledgedByUserId")
+                        .HasDatabaseName("ix_maintenance_predictions_acknowledged_by_user_id");
+
+                    b.HasIndex("PreventiveMaintenanceJobId")
+                        .HasDatabaseName("ix_maintenance_predictions_preventive_maintenance_job_id");
+
+                    b.HasIndex("Severity")
+                        .HasDatabaseName("ix_maintenance_predictions_severity");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_maintenance_predictions_status");
+
+                    b.HasIndex("WorkCenterId")
+                        .HasDatabaseName("ix_maintenance_predictions_work_center_id");
+
+                    b.ToTable("maintenance_predictions");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.MaintenanceSchedule", b =>
                 {
                     b.Property<int>("Id")
@@ -7406,6 +7740,110 @@ namespace QBEngineer.Data.Migrations
                         .HasDatabaseName("ix_mfa_recovery_codes_user_id_is_used");
 
                     b.ToTable("mfa_recovery_codes");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.MlModel", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal?>("Accuracy")
+                        .HasPrecision(5, 4)
+                        .HasColumnType("numeric(5,4)")
+                        .HasColumnName("accuracy");
+
+                    b.Property<decimal?>("F1Score")
+                        .HasPrecision(5, 4)
+                        .HasColumnType("numeric(5,4)")
+                        .HasColumnName("f1_score");
+
+                    b.Property<string>("FeatureListJson")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("feature_list_json");
+
+                    b.Property<string>("HyperparametersJson")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("hyperparameters_json");
+
+                    b.Property<string>("ModelArtifactPath")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("model_artifact_path");
+
+                    b.Property<string>("ModelId")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("model_id");
+
+                    b.Property<string>("ModelType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("model_type");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name");
+
+                    b.Property<decimal?>("Precision")
+                        .HasPrecision(5, 4)
+                        .HasColumnType("numeric(5,4)")
+                        .HasColumnName("precision");
+
+                    b.Property<string>("PredictionType")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("prediction_type");
+
+                    b.Property<decimal?>("Recall")
+                        .HasPrecision(5, 4)
+                        .HasColumnType("numeric(5,4)")
+                        .HasColumnName("recall");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<DateTimeOffset>("TrainedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("trained_at");
+
+                    b.Property<int>("TrainingSampleCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("training_sample_count");
+
+                    b.Property<string>("Version")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("version");
+
+                    b.Property<int?>("WorkCenterId")
+                        .HasColumnType("integer")
+                        .HasColumnName("work_center_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_ml_models");
+
+                    b.HasIndex("ModelId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_ml_models_model_id");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_ml_models_status");
+
+                    b.HasIndex("WorkCenterId")
+                        .HasDatabaseName("ix_ml_models_work_center_id");
+
+                    b.ToTable("ml_models");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.MrpDemand", b =>
@@ -9475,6 +9913,223 @@ namespace QBEngineer.Data.Migrations
                         .HasDatabaseName("ix_plants_is_active");
 
                     b.ToTable("plants");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.PpapElement", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("AssignedToUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("assigned_to_user_id");
+
+                    b.Property<DateTimeOffset?>("CompletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("completed_at");
+
+                    b.Property<string>("ElementName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("element_name");
+
+                    b.Property<int>("ElementNumber")
+                        .HasColumnType("integer")
+                        .HasColumnName("element_number");
+
+                    b.Property<bool>("IsRequired")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_required");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("notes");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<int>("SubmissionId")
+                        .HasColumnType("integer")
+                        .HasColumnName("submission_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_ppap_elements");
+
+                    b.HasIndex("AssignedToUserId")
+                        .HasDatabaseName("ix_ppap_elements_assigned_to_user_id");
+
+                    b.HasIndex("SubmissionId", "ElementNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ix_ppap_elements_submission_id_element_number");
+
+                    b.ToTable("ppap_elements");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.PpapSubmission", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset?>("ApprovedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("approved_at");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("CustomerContactName")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("customer_contact_name");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("integer")
+                        .HasColumnName("customer_id");
+
+                    b.Property<string>("CustomerResponseNotes")
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("customer_response_notes");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<DateTimeOffset?>("DueDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("due_date");
+
+                    b.Property<string>("InternalNotes")
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("internal_notes");
+
+                    b.Property<int>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<string>("PartRevision")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("part_revision");
+
+                    b.Property<int>("PpapLevel")
+                        .HasColumnType("integer")
+                        .HasColumnName("ppap_level");
+
+                    b.Property<DateTimeOffset?>("PswSignedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("psw_signed_at");
+
+                    b.Property<int?>("PswSignedByUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("psw_signed_by_user_id");
+
+                    b.Property<int>("Reason")
+                        .HasColumnType("integer")
+                        .HasColumnName("reason");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<string>("SubmissionNumber")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("submission_number");
+
+                    b.Property<DateTimeOffset?>("SubmittedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("submitted_at");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_ppap_submissions");
+
+                    b.HasIndex("CustomerId")
+                        .HasDatabaseName("ix_ppap_submissions_customer_id");
+
+                    b.HasIndex("PartId")
+                        .HasDatabaseName("ix_ppap_submissions_part_id");
+
+                    b.HasIndex("PswSignedByUserId")
+                        .HasDatabaseName("ix_ppap_submissions_psw_signed_by_user_id");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_ppap_submissions_status");
+
+                    b.HasIndex("SubmissionNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ix_ppap_submissions_submission_number");
+
+                    b.ToTable("ppap_submissions");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.PredictionFeedback", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset?>("ActualFailureDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("actual_failure_date");
+
+                    b.Property<bool>("ActualFailureOccurred")
+                        .HasColumnType("boolean")
+                        .HasColumnName("actual_failure_occurred");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("notes");
+
+                    b.Property<decimal?>("PredictionErrorHours")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)")
+                        .HasColumnName("prediction_error_hours");
+
+                    b.Property<int>("PredictionId")
+                        .HasColumnType("integer")
+                        .HasColumnName("prediction_id");
+
+                    b.Property<int?>("RecordedByUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("recorded_by_user_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_prediction_feedbacks");
+
+                    b.HasIndex("PredictionId")
+                        .HasDatabaseName("ix_prediction_feedbacks_prediction_id");
+
+                    b.HasIndex("RecordedByUserId")
+                        .HasDatabaseName("ix_prediction_feedbacks_recorded_by_user_id");
+
+                    b.ToTable("prediction_feedbacks");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.PriceList", b =>
@@ -16610,6 +17265,59 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("PartRevision");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.FmeaAnalysis", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Operation", "Operation")
+                        .WithMany()
+                        .HasForeignKey("OperationId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_fmea_analyses__operations_operation_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Part", "Part")
+                        .WithMany()
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_fmea_analyses__parts_part_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.PpapSubmission", "PpapSubmission")
+                        .WithMany()
+                        .HasForeignKey("PpapSubmissionId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_fmea_analyses__ppap_submissions_ppap_submission_id");
+
+                    b.Navigation("Operation");
+
+                    b.Navigation("Part");
+
+                    b.Navigation("PpapSubmission");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.FmeaItem", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.CorrectiveAction", "Capa")
+                        .WithMany()
+                        .HasForeignKey("CapaId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_fmea_items_corrective_actions_capa_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.FmeaAnalysis", "Fmea")
+                        .WithMany("Items")
+                        .HasForeignKey("FmeaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_fmea_items_fmea_analyses_fmea_id");
+
+                    b.HasOne("QBEngineer.Data.Context.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("ResponsibleUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_fmea_items__asp_net_users_responsible_user_id");
+
+                    b.Navigation("Capa");
+
+                    b.Navigation("Fmea");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.ForecastOverride", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.DemandForecast", "DemandForecast")
@@ -17114,6 +17822,32 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Schedule");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.MaintenancePrediction", b =>
+                {
+                    b.HasOne("QBEngineer.Data.Context.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("AcknowledgedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_maintenance_predictions__asp_net_users_acknowledged_by_user_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Job", "PreventiveMaintenanceJob")
+                        .WithMany()
+                        .HasForeignKey("PreventiveMaintenanceJobId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_maintenance_predictions_jobs_preventive_maintenance_job_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.WorkCenter", "WorkCenter")
+                        .WithMany()
+                        .HasForeignKey("WorkCenterId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_maintenance_predictions__work_centers_work_center_id");
+
+                    b.Navigation("PreventiveMaintenanceJob");
+
+                    b.Navigation("WorkCenter");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.MaintenanceSchedule", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.Asset", "Asset")
@@ -17205,6 +17939,17 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Part");
 
                     b.Navigation("StorageLocation");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.MlModel", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.WorkCenter", "WorkCenter")
+                        .WithMany()
+                        .HasForeignKey("WorkCenterId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_ml_models__work_centers_work_center_id");
+
+                    b.Navigation("WorkCenter");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.MrpDemand", b =>
@@ -17674,6 +18419,69 @@ namespace QBEngineer.Data.Migrations
                         .HasConstraintName("fk_plants_company_locations_company_location_id");
 
                     b.Navigation("Location");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.PpapElement", b =>
+                {
+                    b.HasOne("QBEngineer.Data.Context.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("AssignedToUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_ppap_elements__asp_net_users_assigned_to_user_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.PpapSubmission", "Submission")
+                        .WithMany("Elements")
+                        .HasForeignKey("SubmissionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_ppap_elements__ppap_submissions_submission_id");
+
+                    b.Navigation("Submission");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.PpapSubmission", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Customer", "Customer")
+                        .WithMany()
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_ppap_submissions_customers_customer_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Part", "Part")
+                        .WithMany()
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_ppap_submissions_parts_part_id");
+
+                    b.HasOne("QBEngineer.Data.Context.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("PswSignedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_ppap_submissions__asp_net_users_psw_signed_by_user_id");
+
+                    b.Navigation("Customer");
+
+                    b.Navigation("Part");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.PredictionFeedback", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.MaintenancePrediction", "Prediction")
+                        .WithMany()
+                        .HasForeignKey("PredictionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_prediction_feedbacks_maintenance_predictions_prediction_id");
+
+                    b.HasOne("QBEngineer.Data.Context.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("RecordedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_prediction_feedbacks__asp_net_users_recorded_by_user_id");
+
+                    b.Navigation("Prediction");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.PriceList", b =>
@@ -18972,6 +19780,11 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Attendees");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.FmeaAnalysis", b =>
+                {
+                    b.Navigation("Items");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.FormDefinitionVersion", b =>
                 {
                     b.Navigation("Submissions");
@@ -19113,6 +19926,11 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("InboundTransfers");
 
                     b.Navigation("OutboundTransfers");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.PpapSubmission", b =>
+                {
+                    b.Navigation("Elements");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.PriceList", b =>
