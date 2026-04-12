@@ -5811,6 +5811,14 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("numeric(18,4)")
                         .HasColumnName("subcontract_cost");
 
+                    b.Property<string>("SubcontractInstructions")
+                        .HasColumnType("text")
+                        .HasColumnName("subcontract_instructions");
+
+                    b.Property<int?>("SubcontractLeadTimeDays")
+                        .HasColumnType("integer")
+                        .HasColumnName("subcontract_lead_time_days");
+
                     b.Property<int?>("SubcontractVendorId")
                         .HasColumnType("integer")
                         .HasColumnName("subcontract_vendor_id");
@@ -5960,6 +5968,14 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("numeric(18,4)")
                         .HasColumnName("fixed_order_quantity");
 
+                    b.Property<int>("InspectionFrequency")
+                        .HasColumnType("integer")
+                        .HasColumnName("inspection_frequency");
+
+                    b.Property<int?>("InspectionSkipAfterN")
+                        .HasColumnType("integer")
+                        .HasColumnName("inspection_skip_after_n");
+
                     b.Property<bool>("IsMrpPlanned")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
@@ -6021,6 +6037,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("provider");
 
+                    b.Property<int?>("ReceivingInspectionTemplateId")
+                        .HasColumnType("integer")
+                        .HasColumnName("receiving_inspection_template_id");
+
                     b.Property<decimal?>("ReorderPoint")
                         .HasColumnType("numeric")
                         .HasColumnName("reorder_point");
@@ -6028,6 +6048,10 @@ namespace QBEngineer.Data.Migrations
                     b.Property<decimal?>("ReorderQuantity")
                         .HasColumnType("numeric")
                         .HasColumnName("reorder_quantity");
+
+                    b.Property<bool>("RequiresReceivingInspection")
+                        .HasColumnType("boolean")
+                        .HasColumnName("requires_receiving_inspection");
 
                     b.Property<string>("Revision")
                         .IsRequired()
@@ -7365,6 +7389,30 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("text")
                         .HasColumnName("deleted_by");
 
+                    b.Property<DateTimeOffset?>("InspectedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("inspected_at");
+
+                    b.Property<int?>("InspectedById")
+                        .HasColumnType("integer")
+                        .HasColumnName("inspected_by_id");
+
+                    b.Property<decimal?>("InspectedQuantityAccepted")
+                        .HasColumnType("numeric")
+                        .HasColumnName("inspected_quantity_accepted");
+
+                    b.Property<decimal?>("InspectedQuantityRejected")
+                        .HasColumnType("numeric")
+                        .HasColumnName("inspected_quantity_rejected");
+
+                    b.Property<string>("InspectionNotes")
+                        .HasColumnType("text")
+                        .HasColumnName("inspection_notes");
+
+                    b.Property<int>("InspectionStatus")
+                        .HasColumnType("integer")
+                        .HasColumnName("inspection_status");
+
                     b.Property<string>("Notes")
                         .HasMaxLength(1000)
                         .HasColumnType("character varying(1000)")
@@ -7373,6 +7421,10 @@ namespace QBEngineer.Data.Migrations
                     b.Property<int>("PurchaseOrderLineId")
                         .HasColumnType("integer")
                         .HasColumnName("purchase_order_line_id");
+
+                    b.Property<int?>("QcInspectionId")
+                        .HasColumnType("integer")
+                        .HasColumnName("qc_inspection_id");
 
                     b.Property<int>("QuantityReceived")
                         .HasColumnType("integer")
@@ -9337,6 +9389,124 @@ namespace QBEngineer.Data.Migrations
                         .HasDatabaseName("ix_storage_locations_parent_id");
 
                     b.ToTable("storage_locations");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.SubcontractOrder", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<DateTimeOffset?>("ExpectedReturnDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("expected_return_date");
+
+                    b.Property<int>("JobId")
+                        .HasColumnType("integer")
+                        .HasColumnName("job_id");
+
+                    b.Property<int?>("NcrId")
+                        .HasColumnType("integer")
+                        .HasColumnName("ncr_id");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("notes");
+
+                    b.Property<int>("OperationId")
+                        .HasColumnType("integer")
+                        .HasColumnName("operation_id");
+
+                    b.Property<int?>("PurchaseOrderId")
+                        .HasColumnType("integer")
+                        .HasColumnName("purchase_order_id");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("quantity");
+
+                    b.Property<DateTimeOffset?>("ReceivedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("received_at");
+
+                    b.Property<int?>("ReceivedById")
+                        .HasColumnType("integer")
+                        .HasColumnName("received_by_id");
+
+                    b.Property<decimal?>("ReceivedQuantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("received_quantity");
+
+                    b.Property<string>("ReturnTrackingNumber")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("return_tracking_number");
+
+                    b.Property<DateTimeOffset>("SentAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("sent_at");
+
+                    b.Property<string>("ShippingTrackingNumber")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("shipping_tracking_number");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("status");
+
+                    b.Property<decimal>("UnitCost")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("unit_cost");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<int>("VendorId")
+                        .HasColumnType("integer")
+                        .HasColumnName("vendor_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_subcontract_orders");
+
+                    b.HasIndex("JobId")
+                        .HasDatabaseName("ix_subcontract_orders_job_id");
+
+                    b.HasIndex("OperationId")
+                        .HasDatabaseName("ix_subcontract_orders_operation_id");
+
+                    b.HasIndex("PurchaseOrderId")
+                        .HasDatabaseName("ix_subcontract_orders_purchase_order_id");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_subcontract_orders_status");
+
+                    b.HasIndex("VendorId")
+                        .HasDatabaseName("ix_subcontract_orders_vendor_id");
+
+                    b.ToTable("subcontract_orders");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.SyncQueueEntry", b =>
@@ -13073,6 +13243,44 @@ namespace QBEngineer.Data.Migrations
                         .HasConstraintName("fk_storage_locations_storage_locations_parent_id");
 
                     b.Navigation("Parent");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.SubcontractOrder", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Job", "Job")
+                        .WithMany()
+                        .HasForeignKey("JobId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_subcontract_orders_jobs_job_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Operation", "Operation")
+                        .WithMany()
+                        .HasForeignKey("OperationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_subcontract_orders_operations_operation_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.PurchaseOrder", "PurchaseOrder")
+                        .WithMany()
+                        .HasForeignKey("PurchaseOrderId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_subcontract_orders_purchase_orders_purchase_order_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Vendor", "Vendor")
+                        .WithMany()
+                        .HasForeignKey("VendorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_subcontract_orders__vendors_vendor_id");
+
+                    b.Navigation("Job");
+
+                    b.Navigation("Operation");
+
+                    b.Navigation("PurchaseOrder");
+
+                    b.Navigation("Vendor");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.TaxDocument", b =>
