@@ -6456,6 +6456,10 @@ namespace QBEngineer.Data.Migrations
                         .HasDefaultValue(false)
                         .HasColumnName("is_mrp_planned");
 
+                    b.Property<bool>("IsSerialTracked")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_serial_tracked");
+
                     b.Property<int?>("LeadTimeDays")
                         .HasColumnType("integer")
                         .HasColumnName("lead_time_days");
@@ -9461,6 +9465,177 @@ namespace QBEngineer.Data.Migrations
                         .HasDatabaseName("ix_scheduled_tasks_track_type_id");
 
                     b.ToTable("scheduled_tasks");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.SerialHistory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("action");
+
+                    b.Property<int?>("ActorId")
+                        .HasColumnType("integer")
+                        .HasColumnName("actor_id");
+
+                    b.Property<string>("Details")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("details");
+
+                    b.Property<string>("FromLocationName")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("from_location_name");
+
+                    b.Property<DateTimeOffset>("OccurredAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("occurred_at");
+
+                    b.Property<int>("SerialNumberId")
+                        .HasColumnType("integer")
+                        .HasColumnName("serial_number_id");
+
+                    b.Property<string>("ToLocationName")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("to_location_name");
+
+                    b.HasKey("Id")
+                        .HasName("pk_serial_histories");
+
+                    b.HasIndex("ActorId")
+                        .HasDatabaseName("ix_serial_histories_actor_id");
+
+                    b.HasIndex("OccurredAt")
+                        .HasDatabaseName("ix_serial_histories_occurred_at");
+
+                    b.HasIndex("SerialNumberId")
+                        .HasDatabaseName("ix_serial_histories_serial_number_id");
+
+                    b.ToTable("serial_histories");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.SerialNumber", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int?>("CurrentLocationId")
+                        .HasColumnType("integer")
+                        .HasColumnName("current_location_id");
+
+                    b.Property<int?>("CustomerId")
+                        .HasColumnType("integer")
+                        .HasColumnName("customer_id");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<int?>("JobId")
+                        .HasColumnType("integer")
+                        .HasColumnName("job_id");
+
+                    b.Property<int?>("LotRecordId")
+                        .HasColumnType("integer")
+                        .HasColumnName("lot_record_id");
+
+                    b.Property<DateTimeOffset?>("ManufacturedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("manufactured_at");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("notes");
+
+                    b.Property<int?>("ParentSerialId")
+                        .HasColumnType("integer")
+                        .HasColumnName("parent_serial_id");
+
+                    b.Property<int>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<DateTimeOffset?>("ScrappedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("scrapped_at");
+
+                    b.Property<string>("SerialValue")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("serial_value");
+
+                    b.Property<int?>("ShipmentLineId")
+                        .HasColumnType("integer")
+                        .HasColumnName("shipment_line_id");
+
+                    b.Property<DateTimeOffset?>("ShippedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("shipped_at");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_serial_numbers");
+
+                    b.HasIndex("CurrentLocationId")
+                        .HasDatabaseName("ix_serial_numbers_current_location_id");
+
+                    b.HasIndex("CustomerId")
+                        .HasDatabaseName("ix_serial_numbers_customer_id");
+
+                    b.HasIndex("JobId")
+                        .HasDatabaseName("ix_serial_numbers_job_id");
+
+                    b.HasIndex("LotRecordId")
+                        .HasDatabaseName("ix_serial_numbers_lot_record_id");
+
+                    b.HasIndex("ParentSerialId")
+                        .HasDatabaseName("ix_serial_numbers_parent_serial_id");
+
+                    b.HasIndex("PartId")
+                        .HasDatabaseName("ix_serial_numbers_part_id");
+
+                    b.HasIndex("SerialValue")
+                        .IsUnique()
+                        .HasDatabaseName("ix_serial_numbers_serial_value");
+
+                    b.HasIndex("ShipmentLineId")
+                        .HasDatabaseName("ix_serial_numbers_shipment_line_id");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_serial_numbers_status");
+
+                    b.ToTable("serial_numbers");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Shift", b =>
@@ -14385,6 +14560,54 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("TrackType");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.SerialHistory", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.SerialNumber", "SerialNumber")
+                        .WithMany("History")
+                        .HasForeignKey("SerialNumberId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_serial_histories__serial_numbers_serial_number_id");
+
+                    b.Navigation("SerialNumber");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.SerialNumber", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.StorageLocation", "CurrentLocation")
+                        .WithMany()
+                        .HasForeignKey("CurrentLocationId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_serial_numbers__storage_locations_current_location_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Job", "Job")
+                        .WithMany()
+                        .HasForeignKey("JobId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_serial_numbers_jobs_job_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.SerialNumber", "ParentSerial")
+                        .WithMany("ChildSerials")
+                        .HasForeignKey("ParentSerialId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_serial_numbers_serial_numbers_parent_serial_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Part", "Part")
+                        .WithMany("SerialNumbers")
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_serial_numbers_parts_part_id");
+
+                    b.Navigation("CurrentLocation");
+
+                    b.Navigation("Job");
+
+                    b.Navigation("ParentSerial");
+
+                    b.Navigation("Part");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.Shipment", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.SalesOrder", "SalesOrder")
@@ -14994,6 +15217,8 @@ namespace QBEngineer.Data.Migrations
 
                     b.Navigation("PurchaseOrderLines");
 
+                    b.Navigation("SerialNumbers");
+
                     b.Navigation("UsedInBOM");
                 });
 
@@ -15089,6 +15314,13 @@ namespace QBEngineer.Data.Migrations
             modelBuilder.Entity("QBEngineer.Core.Entities.ScheduleRun", b =>
                 {
                     b.Navigation("Operations");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.SerialNumber", b =>
+                {
+                    b.Navigation("ChildSerials");
+
+                    b.Navigation("History");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Shift", b =>
