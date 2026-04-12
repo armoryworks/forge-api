@@ -6586,6 +6586,86 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("operation_materials");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.OvertimeRule", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("ApplyDailyBeforeWeekly")
+                        .HasColumnType("boolean")
+                        .HasColumnName("apply_daily_before_weekly");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<decimal>("DailyThresholdHours")
+                        .HasPrecision(8, 2)
+                        .HasColumnType("numeric(8,2)")
+                        .HasColumnName("daily_threshold_hours");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<decimal>("DoubletimeMultiplier")
+                        .HasPrecision(6, 3)
+                        .HasColumnType("numeric(6,3)")
+                        .HasColumnName("doubletime_multiplier");
+
+                    b.Property<decimal?>("DoubletimeThresholdDailyHours")
+                        .HasPrecision(8, 2)
+                        .HasColumnType("numeric(8,2)")
+                        .HasColumnName("doubletime_threshold_daily_hours");
+
+                    b.Property<decimal?>("DoubletimeThresholdWeeklyHours")
+                        .HasPrecision(8, 2)
+                        .HasColumnType("numeric(8,2)")
+                        .HasColumnName("doubletime_threshold_weekly_hours");
+
+                    b.Property<bool>("IsDefault")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_default");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name");
+
+                    b.Property<decimal>("OvertimeMultiplier")
+                        .HasPrecision(6, 3)
+                        .HasColumnType("numeric(6,3)")
+                        .HasColumnName("overtime_multiplier");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<decimal>("WeeklyThresholdHours")
+                        .HasPrecision(8, 2)
+                        .HasColumnType("numeric(8,2)")
+                        .HasColumnName("weekly_threshold_hours");
+
+                    b.HasKey("Id")
+                        .HasName("pk_overtime_rules");
+
+                    b.HasIndex("IsDefault")
+                        .IsUnique()
+                        .HasDatabaseName("ix_overtime_rules_is_default")
+                        .HasFilter("is_default = true AND deleted_at IS NULL");
+
+                    b.ToTable("overtime_rules");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.Part", b =>
                 {
                     b.Property<int>("Id")
@@ -9893,6 +9973,56 @@ namespace QBEngineer.Data.Migrations
                         .HasName("pk_shifts");
 
                     b.ToTable("shifts");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.ShiftAssignment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateOnly>("EffectiveFrom")
+                        .HasColumnType("date")
+                        .HasColumnName("effective_from");
+
+                    b.Property<DateOnly?>("EffectiveTo")
+                        .HasColumnType("date")
+                        .HasColumnName("effective_to");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("notes");
+
+                    b.Property<decimal?>("ShiftDifferentialRate")
+                        .HasPrecision(10, 4)
+                        .HasColumnType("numeric(10,4)")
+                        .HasColumnName("shift_differential_rate");
+
+                    b.Property<int>("ShiftId")
+                        .HasColumnType("integer")
+                        .HasColumnName("shift_id");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_shift_assignments");
+
+                    b.HasIndex("ShiftId")
+                        .HasDatabaseName("ix_shift_assignments_shift_id");
+
+                    b.HasIndex("UserId")
+                        .HasDatabaseName("ix_shift_assignments_user_id");
+
+                    b.HasIndex("UserId", "EffectiveFrom")
+                        .HasDatabaseName("ix_shift_assignments_user_id_effective_from");
+
+                    b.ToTable("shift_assignments");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Shipment", b =>
@@ -14844,6 +14974,18 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("ParentSerial");
 
                     b.Navigation("Part");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.ShiftAssignment", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Shift", "Shift")
+                        .WithMany()
+                        .HasForeignKey("ShiftId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_shift_assignments_shifts_shift_id");
+
+                    b.Navigation("Shift");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Shipment", b =>
