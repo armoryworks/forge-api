@@ -3098,6 +3098,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("character varying(20)")
                         .HasColumnName("job_number");
 
+                    b.Property<int?>("MrpPlannedOrderId")
+                        .HasColumnType("integer")
+                        .HasColumnName("mrp_planned_order_id");
+
                     b.Property<int?>("ParentJobId")
                         .HasColumnType("integer")
                         .HasColumnName("parent_job_id");
@@ -3158,6 +3162,10 @@ namespace QBEngineer.Data.Migrations
                     b.HasIndex("JobNumber")
                         .IsUnique()
                         .HasDatabaseName("ix_jobs_job_number");
+
+                    b.HasIndex("MrpPlannedOrderId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_jobs_mrp_planned_order_id");
 
                     b.HasIndex("ParentJobId")
                         .HasDatabaseName("ix_jobs_parent_job_id");
@@ -3879,6 +3887,377 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("maintenance_schedules");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.MrpDemand", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BomLevel")
+                        .HasColumnType("integer")
+                        .HasColumnName("bom_level");
+
+                    b.Property<bool>("IsDependent")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_dependent");
+
+                    b.Property<int>("MrpRunId")
+                        .HasColumnType("integer")
+                        .HasColumnName("mrp_run_id");
+
+                    b.Property<int?>("ParentPlannedOrderId")
+                        .HasColumnType("integer")
+                        .HasColumnName("parent_planned_order_id");
+
+                    b.Property<int>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("quantity");
+
+                    b.Property<DateTimeOffset>("RequiredDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("required_date");
+
+                    b.Property<int>("Source")
+                        .HasColumnType("integer")
+                        .HasColumnName("source");
+
+                    b.Property<int?>("SourceEntityId")
+                        .HasColumnType("integer")
+                        .HasColumnName("source_entity_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_mrp_demands");
+
+                    b.HasIndex("MrpRunId")
+                        .HasDatabaseName("ix_mrp_demands_mrp_run_id");
+
+                    b.HasIndex("ParentPlannedOrderId")
+                        .HasDatabaseName("ix_mrp_demands_parent_planned_order_id");
+
+                    b.HasIndex("PartId")
+                        .HasDatabaseName("ix_mrp_demands_part_id");
+
+                    b.ToTable("mrp_demands");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.MrpException", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ExceptionType")
+                        .HasColumnType("integer")
+                        .HasColumnName("exception_type");
+
+                    b.Property<bool>("IsResolved")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_resolved");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("message");
+
+                    b.Property<int>("MrpRunId")
+                        .HasColumnType("integer")
+                        .HasColumnName("mrp_run_id");
+
+                    b.Property<int>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<string>("ResolutionNotes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("resolution_notes");
+
+                    b.Property<DateTimeOffset?>("ResolvedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("resolved_at");
+
+                    b.Property<int?>("ResolvedByUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("resolved_by_user_id");
+
+                    b.Property<string>("SuggestedAction")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("suggested_action");
+
+                    b.HasKey("Id")
+                        .HasName("pk_mrp_exceptions");
+
+                    b.HasIndex("MrpRunId")
+                        .HasDatabaseName("ix_mrp_exceptions_mrp_run_id");
+
+                    b.HasIndex("PartId")
+                        .HasDatabaseName("ix_mrp_exceptions_part_id");
+
+                    b.HasIndex("ResolvedByUserId")
+                        .HasDatabaseName("ix_mrp_exceptions_resolved_by_user_id");
+
+                    b.ToTable("mrp_exceptions");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.MrpPlannedOrder", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<DateTimeOffset>("DueDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("due_date");
+
+                    b.Property<bool>("IsFirmed")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_firmed");
+
+                    b.Property<int>("MrpRunId")
+                        .HasColumnType("integer")
+                        .HasColumnName("mrp_run_id");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("notes");
+
+                    b.Property<int>("OrderType")
+                        .HasColumnType("integer")
+                        .HasColumnName("order_type");
+
+                    b.Property<int?>("ParentPlannedOrderId")
+                        .HasColumnType("integer")
+                        .HasColumnName("parent_planned_order_id");
+
+                    b.Property<int>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("quantity");
+
+                    b.Property<int?>("ReleasedJobId")
+                        .HasColumnType("integer")
+                        .HasColumnName("released_job_id");
+
+                    b.Property<int?>("ReleasedPurchaseOrderId")
+                        .HasColumnType("integer")
+                        .HasColumnName("released_purchase_order_id");
+
+                    b.Property<DateTimeOffset>("StartDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("start_date");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_mrp_planned_orders");
+
+                    b.HasIndex("MrpRunId")
+                        .HasDatabaseName("ix_mrp_planned_orders_mrp_run_id");
+
+                    b.HasIndex("ParentPlannedOrderId")
+                        .HasDatabaseName("ix_mrp_planned_orders_parent_planned_order_id");
+
+                    b.HasIndex("PartId")
+                        .HasDatabaseName("ix_mrp_planned_orders_part_id");
+
+                    b.HasIndex("ReleasedJobId")
+                        .HasDatabaseName("ix_mrp_planned_orders_released_job_id");
+
+                    b.HasIndex("ReleasedPurchaseOrderId")
+                        .HasDatabaseName("ix_mrp_planned_orders_released_purchase_order_id");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_mrp_planned_orders_status");
+
+                    b.ToTable("mrp_planned_orders");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.MrpRun", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset?>("CompletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("completed_at");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("ErrorMessage")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("error_message");
+
+                    b.Property<int>("ExceptionCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("exception_count");
+
+                    b.Property<int?>("InitiatedByUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("initiated_by_user_id");
+
+                    b.Property<bool>("IsSimulation")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_simulation");
+
+                    b.Property<int>("PlannedOrderCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("planned_order_count");
+
+                    b.Property<int>("PlanningHorizonDays")
+                        .HasColumnType("integer")
+                        .HasColumnName("planning_horizon_days");
+
+                    b.Property<string>("RunNumber")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("run_number");
+
+                    b.Property<int>("RunType")
+                        .HasColumnType("integer")
+                        .HasColumnName("run_type");
+
+                    b.Property<DateTimeOffset?>("StartedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("started_at");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<int>("TotalDemandCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("total_demand_count");
+
+                    b.Property<int>("TotalSupplyCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("total_supply_count");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_mrp_runs");
+
+                    b.HasIndex("InitiatedByUserId")
+                        .HasDatabaseName("ix_mrp_runs_initiated_by_user_id");
+
+                    b.HasIndex("RunNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ix_mrp_runs_run_number");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_mrp_runs_status");
+
+                    b.ToTable("mrp_runs");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.MrpSupply", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("AllocatedQuantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("allocated_quantity");
+
+                    b.Property<DateTimeOffset>("AvailableDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("available_date");
+
+                    b.Property<int>("MrpRunId")
+                        .HasColumnType("integer")
+                        .HasColumnName("mrp_run_id");
+
+                    b.Property<int>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("quantity");
+
+                    b.Property<int>("Source")
+                        .HasColumnType("integer")
+                        .HasColumnName("source");
+
+                    b.Property<int?>("SourceEntityId")
+                        .HasColumnType("integer")
+                        .HasColumnName("source_entity_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_mrp_supplies");
+
+                    b.HasIndex("MrpRunId")
+                        .HasDatabaseName("ix_mrp_supplies_mrp_run_id");
+
+                    b.HasIndex("PartId")
+                        .HasDatabaseName("ix_mrp_supplies_part_id");
+
+                    b.ToTable("mrp_supplies");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.Notification", b =>
                 {
                     b.Property<int>("Id")
@@ -4138,6 +4517,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("text")
                         .HasColumnName("deleted_by");
 
+                    b.Property<int?>("DemandFenceDays")
+                        .HasColumnType("integer")
+                        .HasColumnName("demand_fence_days");
+
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasMaxLength(500)
@@ -4159,9 +4542,24 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("external_ref");
 
+                    b.Property<decimal?>("FixedOrderQuantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("fixed_order_quantity");
+
+                    b.Property<bool>("IsMrpPlanned")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_mrp_planned");
+
                     b.Property<int?>("LeadTimeDays")
                         .HasColumnType("integer")
                         .HasColumnName("lead_time_days");
+
+                    b.Property<int?>("LotSizingRule")
+                        .HasColumnType("integer")
+                        .HasColumnName("lot_sizing_rule");
 
                     b.Property<string>("Material")
                         .HasMaxLength(200)
@@ -4172,10 +4570,20 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("numeric")
                         .HasColumnName("min_stock_threshold");
 
+                    b.Property<decimal?>("MinimumOrderQuantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("minimum_order_quantity");
+
                     b.Property<string>("MoldToolRef")
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
                         .HasColumnName("mold_tool_ref");
+
+                    b.Property<decimal?>("OrderMultiple")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("order_multiple");
 
                     b.Property<string>("PartNumber")
                         .IsRequired()
@@ -4186,6 +4594,10 @@ namespace QBEngineer.Data.Migrations
                     b.Property<int>("PartType")
                         .HasColumnType("integer")
                         .HasColumnName("part_type");
+
+                    b.Property<int?>("PlanningFenceDays")
+                        .HasColumnType("integer")
+                        .HasColumnName("planning_fence_days");
 
                     b.Property<int?>("PreferredVendorId")
                         .HasColumnType("integer")
@@ -5034,6 +5446,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("description");
 
+                    b.Property<int?>("MrpPlannedOrderId")
+                        .HasColumnType("integer")
+                        .HasColumnName("mrp_planned_order_id");
+
                     b.Property<string>("Notes")
                         .HasMaxLength(1000)
                         .HasColumnType("character varying(1000)")
@@ -5062,6 +5478,9 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_purchase_order_lines");
+
+                    b.HasIndex("MrpPlannedOrderId")
+                        .HasDatabaseName("ix_purchase_order_lines_mrp_planned_order_id");
 
                     b.HasIndex("PartId")
                         .HasDatabaseName("ix_purchase_order_lines_part_id");
@@ -8748,6 +9167,12 @@ namespace QBEngineer.Data.Migrations
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("fk_jobs_customers_customer_id");
 
+                    b.HasOne("QBEngineer.Core.Entities.MrpPlannedOrder", "MrpPlannedOrder")
+                        .WithMany()
+                        .HasForeignKey("MrpPlannedOrderId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_jobs__mrp_planned_orders_mrp_planned_order_id");
+
                     b.HasOne("QBEngineer.Core.Entities.Job", "ParentJob")
                         .WithMany("ChildJobs")
                         .HasForeignKey("ParentJobId")
@@ -8778,6 +9203,8 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("CurrentStage");
 
                     b.Navigation("Customer");
+
+                    b.Navigation("MrpPlannedOrder");
 
                     b.Navigation("ParentJob");
 
@@ -8978,6 +9405,122 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Asset");
 
                     b.Navigation("MaintenanceJob");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.MrpDemand", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.MrpRun", "MrpRun")
+                        .WithMany("Demands")
+                        .HasForeignKey("MrpRunId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_mrp_demands__mrp_runs_mrp_run_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.MrpPlannedOrder", "ParentPlannedOrder")
+                        .WithMany("DependentDemands")
+                        .HasForeignKey("ParentPlannedOrderId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_mrp_demands__mrp_planned_orders_parent_planned_order_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Part", "Part")
+                        .WithMany()
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_mrp_demands__parts_part_id");
+
+                    b.Navigation("MrpRun");
+
+                    b.Navigation("ParentPlannedOrder");
+
+                    b.Navigation("Part");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.MrpException", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.MrpRun", "MrpRun")
+                        .WithMany("Exceptions")
+                        .HasForeignKey("MrpRunId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_mrp_exceptions__mrp_runs_mrp_run_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Part", "Part")
+                        .WithMany()
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_mrp_exceptions__parts_part_id");
+
+                    b.Navigation("MrpRun");
+
+                    b.Navigation("Part");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.MrpPlannedOrder", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.MrpRun", "MrpRun")
+                        .WithMany("PlannedOrders")
+                        .HasForeignKey("MrpRunId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_mrp_planned_orders__mrp_runs_mrp_run_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.MrpPlannedOrder", "ParentPlannedOrder")
+                        .WithMany("ChildPlannedOrders")
+                        .HasForeignKey("ParentPlannedOrderId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_mrp_planned_orders_mrp_planned_orders_parent_planned_order_~");
+
+                    b.HasOne("QBEngineer.Core.Entities.Part", "Part")
+                        .WithMany()
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_mrp_planned_orders__parts_part_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Job", "ReleasedJob")
+                        .WithMany()
+                        .HasForeignKey("ReleasedJobId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_mrp_planned_orders_jobs_released_job_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.PurchaseOrder", "ReleasedPurchaseOrder")
+                        .WithMany()
+                        .HasForeignKey("ReleasedPurchaseOrderId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_mrp_planned_orders__purchase_orders_released_purchase_order_id");
+
+                    b.Navigation("MrpRun");
+
+                    b.Navigation("ParentPlannedOrder");
+
+                    b.Navigation("Part");
+
+                    b.Navigation("ReleasedJob");
+
+                    b.Navigation("ReleasedPurchaseOrder");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.MrpSupply", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.MrpRun", "MrpRun")
+                        .WithMany("Supplies")
+                        .HasForeignKey("MrpRunId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_mrp_supplies_mrp_runs_mrp_run_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Part", "Part")
+                        .WithMany()
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_mrp_supplies__parts_part_id");
+
+                    b.Navigation("MrpRun");
+
+                    b.Navigation("Part");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Operation", b =>
@@ -9224,6 +9767,12 @@ namespace QBEngineer.Data.Migrations
 
             modelBuilder.Entity("QBEngineer.Core.Entities.PurchaseOrderLine", b =>
                 {
+                    b.HasOne("QBEngineer.Core.Entities.MrpPlannedOrder", "MrpPlannedOrder")
+                        .WithMany()
+                        .HasForeignKey("MrpPlannedOrderId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_purchase_order_lines_mrp_planned_orders_mrp_planned_order_id");
+
                     b.HasOne("QBEngineer.Core.Entities.Part", "Part")
                         .WithMany("PurchaseOrderLines")
                         .HasForeignKey("PartId")
@@ -9237,6 +9786,8 @@ namespace QBEngineer.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_purchase_order_lines_purchase_orders_purchase_order_id");
+
+                    b.Navigation("MrpPlannedOrder");
 
                     b.Navigation("Part");
 
@@ -9896,6 +10447,24 @@ namespace QBEngineer.Data.Migrations
             modelBuilder.Entity("QBEngineer.Core.Entities.MaintenanceSchedule", b =>
                 {
                     b.Navigation("Logs");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.MrpPlannedOrder", b =>
+                {
+                    b.Navigation("ChildPlannedOrders");
+
+                    b.Navigation("DependentDemands");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.MrpRun", b =>
+                {
+                    b.Navigation("Demands");
+
+                    b.Navigation("Exceptions");
+
+                    b.Navigation("PlannedOrders");
+
+                    b.Navigation("Supplies");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Operation", b =>
