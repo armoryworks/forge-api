@@ -3887,6 +3887,113 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("maintenance_schedules");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.MasterSchedule", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("CreatedByUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("created_by_user_id");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("description");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name");
+
+                    b.Property<DateTimeOffset>("PeriodEnd")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("period_end");
+
+                    b.Property<DateTimeOffset>("PeriodStart")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("period_start");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_master_schedules");
+
+                    b.HasIndex("CreatedByUserId")
+                        .HasDatabaseName("ix_master_schedules_created_by_user_id");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_master_schedules_status");
+
+                    b.ToTable("master_schedules");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.MasterScheduleLine", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("DueDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("due_date");
+
+                    b.Property<int>("MasterScheduleId")
+                        .HasColumnType("integer")
+                        .HasColumnName("master_schedule_id");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("notes");
+
+                    b.Property<int>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("quantity");
+
+                    b.HasKey("Id")
+                        .HasName("pk_master_schedule_lines");
+
+                    b.HasIndex("MasterScheduleId")
+                        .HasDatabaseName("ix_master_schedule_lines_master_schedule_id");
+
+                    b.HasIndex("PartId")
+                        .HasDatabaseName("ix_master_schedule_lines_part_id");
+
+                    b.ToTable("master_schedule_lines");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.MrpDemand", b =>
                 {
                     b.Property<int>("Id")
@@ -9407,6 +9514,27 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("MaintenanceJob");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.MasterScheduleLine", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.MasterSchedule", "MasterSchedule")
+                        .WithMany("Lines")
+                        .HasForeignKey("MasterScheduleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_master_schedule_lines_master_schedules_master_schedule_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Part", "Part")
+                        .WithMany()
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_master_schedule_lines__parts_part_id");
+
+                    b.Navigation("MasterSchedule");
+
+                    b.Navigation("Part");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.MrpDemand", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.MrpRun", "MrpRun")
@@ -10447,6 +10575,11 @@ namespace QBEngineer.Data.Migrations
             modelBuilder.Entity("QBEngineer.Core.Entities.MaintenanceSchedule", b =>
                 {
                     b.Navigation("Logs");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.MasterSchedule", b =>
+                {
+                    b.Navigation("Lines");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.MrpPlannedOrder", b =>
