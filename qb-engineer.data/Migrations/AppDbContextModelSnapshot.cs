@@ -616,6 +616,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("source_type");
 
+                    b.Property<int?>("UomId")
+                        .HasColumnType("integer")
+                        .HasColumnName("uom_id");
+
                     b.Property<DateTimeOffset>("UpdatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
@@ -628,6 +632,9 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasIndex("ParentPartId")
                         .HasDatabaseName("ix_bomentries_parent_part_id");
+
+                    b.HasIndex("UomId")
+                        .HasDatabaseName("ix_bomentries_uom_id");
 
                     b.ToTable("bomentries");
                 });
@@ -802,11 +809,18 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("status");
 
+                    b.Property<int?>("UomId")
+                        .HasColumnType("integer")
+                        .HasColumnName("uom_id");
+
                     b.HasKey("Id")
                         .HasName("pk_bin_contents");
 
                     b.HasIndex("JobId")
                         .HasDatabaseName("ix_bin_contents_job_id");
+
+                    b.HasIndex("UomId")
+                        .HasDatabaseName("ix_bin_contents_uom_id");
 
                     b.HasIndex("LocationId", "EntityType", "EntityId")
                         .HasDatabaseName("ix_bin_contents_location_id_entity_type_entity_id");
@@ -6037,6 +6051,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("provider");
 
+                    b.Property<int?>("PurchaseUomId")
+                        .HasColumnType("integer")
+                        .HasColumnName("purchase_uom_id");
+
                     b.Property<int?>("ReceivingInspectionTemplateId")
                         .HasColumnType("integer")
                         .HasColumnName("receiving_inspection_template_id");
@@ -6063,9 +6081,17 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("safety_stock_days");
 
+                    b.Property<int?>("SalesUomId")
+                        .HasColumnType("integer")
+                        .HasColumnName("sales_uom_id");
+
                     b.Property<int>("Status")
                         .HasColumnType("integer")
                         .HasColumnName("status");
+
+                    b.Property<int?>("StockUomId")
+                        .HasColumnType("integer")
+                        .HasColumnName("stock_uom_id");
 
                     b.Property<int?>("ToolingAssetId")
                         .HasColumnType("integer")
@@ -6084,6 +6110,15 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasIndex("PreferredVendorId")
                         .HasDatabaseName("ix_parts_preferred_vendor_id");
+
+                    b.HasIndex("PurchaseUomId")
+                        .HasDatabaseName("ix_parts_purchase_uom_id");
+
+                    b.HasIndex("SalesUomId")
+                        .HasDatabaseName("ix_parts_sales_uom_id");
+
+                    b.HasIndex("StockUomId")
+                        .HasDatabaseName("ix_parts_stock_uom_id");
 
                     b.HasIndex("ToolingAssetId")
                         .HasDatabaseName("ix_parts_tooling_asset_id");
@@ -6934,6 +6969,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("numeric(18,4)")
                         .HasColumnName("unit_price");
 
+                    b.Property<int?>("UomId")
+                        .HasColumnType("integer")
+                        .HasColumnName("uom_id");
+
                     b.HasKey("Id")
                         .HasName("pk_purchase_order_lines");
 
@@ -6945,6 +6984,9 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasIndex("PurchaseOrderId")
                         .HasDatabaseName("ix_purchase_order_lines_purchase_order_id");
+
+                    b.HasIndex("UomId")
+                        .HasDatabaseName("ix_purchase_order_lines_uom_id");
 
                     b.ToTable("purchase_order_lines");
                 });
@@ -8109,6 +8151,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("numeric(18,4)")
                         .HasColumnName("unit_price");
 
+                    b.Property<int?>("UomId")
+                        .HasColumnType("integer")
+                        .HasColumnName("uom_id");
+
                     b.HasKey("Id")
                         .HasName("pk_sales_order_lines");
 
@@ -8117,6 +8163,9 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasIndex("SalesOrderId")
                         .HasDatabaseName("ix_sales_order_lines_sales_order_id");
+
+                    b.HasIndex("UomId")
+                        .HasDatabaseName("ix_sales_order_lines_uom_id");
 
                     b.ToTable("sales_order_lines");
                 });
@@ -10416,6 +10465,113 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("training_progress");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.UnitOfMeasure", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("category");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("code");
+
+                    b.Property<int>("DecimalPlaces")
+                        .HasColumnType("integer")
+                        .HasColumnName("decimal_places");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<bool>("IsBaseUnit")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_base_unit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer")
+                        .HasColumnName("sort_order");
+
+                    b.Property<string>("Symbol")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("symbol");
+
+                    b.HasKey("Id")
+                        .HasName("pk_units_of_measure");
+
+                    b.HasIndex("Category")
+                        .HasDatabaseName("ix_units_of_measure_category");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_units_of_measure_code");
+
+                    b.ToTable("units_of_measure");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.UomConversion", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("ConversionFactor")
+                        .HasPrecision(18, 8)
+                        .HasColumnType("numeric(18,8)")
+                        .HasColumnName("conversion_factor");
+
+                    b.Property<int>("FromUomId")
+                        .HasColumnType("integer")
+                        .HasColumnName("from_uom_id");
+
+                    b.Property<bool>("IsReversible")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_reversible");
+
+                    b.Property<int?>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<int>("ToUomId")
+                        .HasColumnType("integer")
+                        .HasColumnName("to_uom_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_uom_conversions");
+
+                    b.HasIndex("PartId")
+                        .HasDatabaseName("ix_uom_conversions_part_id");
+
+                    b.HasIndex("ToUomId")
+                        .HasDatabaseName("ix_uom_conversions_to_uom_id");
+
+                    b.HasIndex("FromUomId", "ToUomId", "PartId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_uom_conversions_from_uom_id_to_uom_id_part_id");
+
+                    b.ToTable("uom_conversions");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.UserIntegration", b =>
                 {
                     b.Property<int>("Id")
@@ -11263,9 +11419,16 @@ namespace QBEngineer.Data.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_bomentries__parts_parent_part_id");
 
+                    b.HasOne("QBEngineer.Core.Entities.UnitOfMeasure", "Uom")
+                        .WithMany()
+                        .HasForeignKey("UomId")
+                        .HasConstraintName("fk_bomentries__units_of_measure_uom_id");
+
                     b.Navigation("ChildPart");
 
                     b.Navigation("ParentPart");
+
+                    b.Navigation("Uom");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Barcode", b =>
@@ -11340,9 +11503,16 @@ namespace QBEngineer.Data.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_bin_contents__storage_locations_location_id");
 
+                    b.HasOne("QBEngineer.Core.Entities.UnitOfMeasure", "Uom")
+                        .WithMany()
+                        .HasForeignKey("UomId")
+                        .HasConstraintName("fk_bin_contents__units_of_measure_uom_id");
+
                     b.Navigation("Job");
 
                     b.Navigation("Location");
+
+                    b.Navigation("Uom");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.BinMovement", b =>
@@ -12472,6 +12642,21 @@ namespace QBEngineer.Data.Migrations
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("fk_parts__vendors_preferred_vendor_id");
 
+                    b.HasOne("QBEngineer.Core.Entities.UnitOfMeasure", "PurchaseUom")
+                        .WithMany()
+                        .HasForeignKey("PurchaseUomId")
+                        .HasConstraintName("fk_parts__units_of_measure_purchase_uom_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.UnitOfMeasure", "SalesUom")
+                        .WithMany()
+                        .HasForeignKey("SalesUomId")
+                        .HasConstraintName("fk_parts__units_of_measure_sales_uom_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.UnitOfMeasure", "StockUom")
+                        .WithMany()
+                        .HasForeignKey("StockUomId")
+                        .HasConstraintName("fk_parts__units_of_measure_stock_uom_id");
+
                     b.HasOne("QBEngineer.Core.Entities.Asset", "ToolingAsset")
                         .WithMany()
                         .HasForeignKey("ToolingAssetId")
@@ -12479,6 +12664,12 @@ namespace QBEngineer.Data.Migrations
                         .HasConstraintName("fk_parts_assets_tooling_asset_id");
 
                     b.Navigation("PreferredVendor");
+
+                    b.Navigation("PurchaseUom");
+
+                    b.Navigation("SalesUom");
+
+                    b.Navigation("StockUom");
 
                     b.Navigation("ToolingAsset");
                 });
@@ -12687,11 +12878,18 @@ namespace QBEngineer.Data.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_purchase_order_lines_purchase_orders_purchase_order_id");
 
+                    b.HasOne("QBEngineer.Core.Entities.UnitOfMeasure", "Uom")
+                        .WithMany()
+                        .HasForeignKey("UomId")
+                        .HasConstraintName("fk_purchase_order_lines__units_of_measure_uom_id");
+
                     b.Navigation("MrpPlannedOrder");
 
                     b.Navigation("Part");
 
                     b.Navigation("PurchaseOrder");
+
+                    b.Navigation("Uom");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.QcChecklistItem", b =>
@@ -13006,9 +13204,16 @@ namespace QBEngineer.Data.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_sales_order_lines_sales_orders_sales_order_id");
 
+                    b.HasOne("QBEngineer.Core.Entities.UnitOfMeasure", "Uom")
+                        .WithMany()
+                        .HasForeignKey("UomId")
+                        .HasConstraintName("fk_sales_order_lines__units_of_measure_uom_id");
+
                     b.Navigation("Part");
 
                     b.Navigation("SalesOrder");
+
+                    b.Navigation("Uom");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.SavedReport", b =>
@@ -13399,6 +13604,35 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Module");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.UomConversion", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.UnitOfMeasure", "FromUom")
+                        .WithMany("ConversionsFrom")
+                        .HasForeignKey("FromUomId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_uom_conversions_units_of_measure_from_uom_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Part", "Part")
+                        .WithMany()
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasConstraintName("fk_uom_conversions_parts_part_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.UnitOfMeasure", "ToUom")
+                        .WithMany("ConversionsTo")
+                        .HasForeignKey("ToUomId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_uom_conversions_units_of_measure_to_uom_id");
+
+                    b.Navigation("FromUom");
+
+                    b.Navigation("Part");
+
+                    b.Navigation("ToUom");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.UserPreference", b =>
                 {
                     b.HasOne("QBEngineer.Data.Context.ApplicationUser", null)
@@ -13763,6 +13997,13 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Enrollments");
 
                     b.Navigation("PathModules");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.UnitOfMeasure", b =>
+                {
+                    b.Navigation("ConversionsFrom");
+
+                    b.Navigation("ConversionsTo");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Vendor", b =>
