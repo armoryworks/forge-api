@@ -7382,6 +7382,25 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("acknowledged_date");
 
+                    b.Property<decimal?>("AgreedUnitPrice")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("agreed_unit_price");
+
+                    b.Property<DateTimeOffset?>("BlanketExpirationDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("blanket_expiration_date");
+
+                    b.Property<decimal?>("BlanketReleasedQuantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("blanket_released_quantity");
+
+                    b.Property<decimal?>("BlanketTotalQuantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("blanket_total_quantity");
+
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
@@ -7407,6 +7426,10 @@ namespace QBEngineer.Data.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
                         .HasColumnName("external_ref");
+
+                    b.Property<bool>("IsBlanket")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_blanket");
 
                     b.Property<int?>("JobId")
                         .HasColumnType("integer")
@@ -7532,6 +7555,88 @@ namespace QBEngineer.Data.Migrations
                         .HasDatabaseName("ix_purchase_order_lines_uom_id");
 
                     b.ToTable("purchase_order_lines");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.PurchaseOrderRelease", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset?>("ActualDeliveryDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("actual_delivery_date");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("notes");
+
+                    b.Property<int>("PurchaseOrderId")
+                        .HasColumnType("integer")
+                        .HasColumnName("purchase_order_id");
+
+                    b.Property<int>("PurchaseOrderLineId")
+                        .HasColumnType("integer")
+                        .HasColumnName("purchase_order_line_id");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("quantity");
+
+                    b.Property<int?>("ReceivingRecordId")
+                        .HasColumnType("integer")
+                        .HasColumnName("receiving_record_id");
+
+                    b.Property<int>("ReleaseNumber")
+                        .HasColumnType("integer")
+                        .HasColumnName("release_number");
+
+                    b.Property<DateTimeOffset>("RequestedDeliveryDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("requested_delivery_date");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_purchase_order_releases");
+
+                    b.HasIndex("PurchaseOrderLineId")
+                        .HasDatabaseName("ix_purchase_order_releases_purchase_order_line_id");
+
+                    b.HasIndex("ReceivingRecordId")
+                        .HasDatabaseName("ix_purchase_order_releases_receiving_record_id");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_purchase_order_releases_status");
+
+                    b.HasIndex("PurchaseOrderId", "ReleaseNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ix_purchase_order_releases_purchase_order_id_release_number");
+
+                    b.ToTable("purchase_order_releases");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.QcChecklistItem", b =>
@@ -13826,6 +13931,35 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Uom");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.PurchaseOrderRelease", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.PurchaseOrder", "PurchaseOrder")
+                        .WithMany("Releases")
+                        .HasForeignKey("PurchaseOrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_purchase_order_releases_purchase_orders_purchase_order_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.PurchaseOrderLine", "PurchaseOrderLine")
+                        .WithMany("Releases")
+                        .HasForeignKey("PurchaseOrderLineId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_purchase_order_releases_purchase_order_lines_purchase_order~");
+
+                    b.HasOne("QBEngineer.Core.Entities.ReceivingRecord", "ReceivingRecord")
+                        .WithMany()
+                        .HasForeignKey("ReceivingRecordId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_purchase_order_releases__receiving_records_receiving_record_id");
+
+                    b.Navigation("PurchaseOrder");
+
+                    b.Navigation("PurchaseOrderLine");
+
+                    b.Navigation("ReceivingRecord");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.QcChecklistItem", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.QcChecklistTemplate", "Template")
@@ -14891,11 +15025,15 @@ namespace QBEngineer.Data.Migrations
             modelBuilder.Entity("QBEngineer.Core.Entities.PurchaseOrder", b =>
                 {
                     b.Navigation("Lines");
+
+                    b.Navigation("Releases");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.PurchaseOrderLine", b =>
                 {
                     b.Navigation("ReceivingRecords");
+
+                    b.Navigation("Releases");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.QcChecklistTemplate", b =>
