@@ -11275,6 +11275,134 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("vendors");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.VendorScorecard", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("AvgLeadTimeDays")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("avg_lead_time_days");
+
+                    b.Property<decimal>("AvgPriceVariancePercent")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("avg_price_variance_percent");
+
+                    b.Property<DateTimeOffset>("CalculatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("calculated_at");
+
+                    b.Property<string>("CalculationNotes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("calculation_notes");
+
+                    b.Property<int>("CostIncreaseCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("cost_increase_count");
+
+                    b.Property<int>("EarlyDeliveries")
+                        .HasColumnType("integer")
+                        .HasColumnName("early_deliveries");
+
+                    b.Property<string>("Grade")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("grade");
+
+                    b.Property<int>("LateDeliveries")
+                        .HasColumnType("integer")
+                        .HasColumnName("late_deliveries");
+
+                    b.Property<int>("OnTimeDeliveries")
+                        .HasColumnType("integer")
+                        .HasColumnName("on_time_deliveries");
+
+                    b.Property<decimal>("OnTimeDeliveryPercent")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("on_time_delivery_percent");
+
+                    b.Property<decimal>("OverallScore")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("overall_score");
+
+                    b.Property<DateOnly>("PeriodEnd")
+                        .HasColumnType("date")
+                        .HasColumnName("period_end");
+
+                    b.Property<DateOnly>("PeriodStart")
+                        .HasColumnType("date")
+                        .HasColumnName("period_start");
+
+                    b.Property<decimal>("QualityAcceptancePercent")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("quality_acceptance_percent");
+
+                    b.Property<decimal>("QuantityAccuracyPercent")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("quantity_accuracy_percent");
+
+                    b.Property<int>("QuantityOverages")
+                        .HasColumnType("integer")
+                        .HasColumnName("quantity_overages");
+
+                    b.Property<int>("QuantityShortages")
+                        .HasColumnType("integer")
+                        .HasColumnName("quantity_shortages");
+
+                    b.Property<int>("TotalAccepted")
+                        .HasColumnType("integer")
+                        .HasColumnName("total_accepted");
+
+                    b.Property<int>("TotalInspected")
+                        .HasColumnType("integer")
+                        .HasColumnName("total_inspected");
+
+                    b.Property<int>("TotalLinesReceived")
+                        .HasColumnType("integer")
+                        .HasColumnName("total_lines_received");
+
+                    b.Property<int>("TotalNcrs")
+                        .HasColumnType("integer")
+                        .HasColumnName("total_ncrs");
+
+                    b.Property<int>("TotalPurchaseOrders")
+                        .HasColumnType("integer")
+                        .HasColumnName("total_purchase_orders");
+
+                    b.Property<int>("TotalRejected")
+                        .HasColumnType("integer")
+                        .HasColumnName("total_rejected");
+
+                    b.Property<decimal>("TotalSpend")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("total_spend");
+
+                    b.Property<int>("VendorId")
+                        .HasColumnType("integer")
+                        .HasColumnName("vendor_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_vendor_scorecards");
+
+                    b.HasIndex("VendorId", "PeriodStart")
+                        .HasDatabaseName("ix_vendor_scorecards_vendor_id_period_start");
+
+                    b.ToTable("vendor_scorecards");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.WorkCenter", b =>
                 {
                     b.Property<int>("Id")
@@ -13985,6 +14113,18 @@ namespace QBEngineer.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_user_scan_identifiers__asp_net_users_user_id");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.VendorScorecard", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Vendor", "Vendor")
+                        .WithMany()
+                        .HasForeignKey("VendorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_vendor_scorecards_vendors_vendor_id");
+
+                    b.Navigation("Vendor");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.WorkCenter", b =>
