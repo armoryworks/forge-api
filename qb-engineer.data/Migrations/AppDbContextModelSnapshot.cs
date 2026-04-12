@@ -382,6 +382,271 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("ai_assistants");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.ApprovalDecision", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Comments")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("comments");
+
+                    b.Property<DateTimeOffset>("DecidedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("decided_at");
+
+                    b.Property<int>("DecidedById")
+                        .HasColumnType("integer")
+                        .HasColumnName("decided_by_id");
+
+                    b.Property<string>("Decision")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("decision");
+
+                    b.Property<int?>("DelegatedToUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("delegated_to_user_id");
+
+                    b.Property<int>("RequestId")
+                        .HasColumnType("integer")
+                        .HasColumnName("request_id");
+
+                    b.Property<int>("StepNumber")
+                        .HasColumnType("integer")
+                        .HasColumnName("step_number");
+
+                    b.HasKey("Id")
+                        .HasName("pk_approval_decisions");
+
+                    b.HasIndex("DecidedById")
+                        .HasDatabaseName("ix_approval_decisions_decided_by_id");
+
+                    b.HasIndex("DelegatedToUserId")
+                        .HasDatabaseName("ix_approval_decisions_delegated_to_user_id");
+
+                    b.HasIndex("RequestId")
+                        .HasDatabaseName("ix_approval_decisions_request_id");
+
+                    b.ToTable("approval_decisions");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.ApprovalRequest", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal?>("Amount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("amount");
+
+                    b.Property<DateTimeOffset?>("CompletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("completed_at");
+
+                    b.Property<int>("CurrentStepNumber")
+                        .HasColumnType("integer")
+                        .HasColumnName("current_step_number");
+
+                    b.Property<int>("EntityId")
+                        .HasColumnType("integer")
+                        .HasColumnName("entity_id");
+
+                    b.Property<string>("EntitySummary")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("entity_summary");
+
+                    b.Property<string>("EntityType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("entity_type");
+
+                    b.Property<DateTimeOffset?>("EscalatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("escalated_at");
+
+                    b.Property<DateTimeOffset>("RequestedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("requested_at");
+
+                    b.Property<int>("RequestedById")
+                        .HasColumnType("integer")
+                        .HasColumnName("requested_by_id");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("status");
+
+                    b.Property<int>("WorkflowId")
+                        .HasColumnType("integer")
+                        .HasColumnName("workflow_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_approval_requests");
+
+                    b.HasIndex("RequestedById")
+                        .HasDatabaseName("ix_approval_requests_requested_by_id");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_approval_requests_status");
+
+                    b.HasIndex("WorkflowId")
+                        .HasDatabaseName("ix_approval_requests_workflow_id");
+
+                    b.HasIndex("EntityType", "EntityId")
+                        .HasDatabaseName("ix_approval_requests_entity_type_entity_id");
+
+                    b.ToTable("approval_requests");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.ApprovalStep", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("AllowDelegation")
+                        .HasColumnType("boolean")
+                        .HasColumnName("allow_delegation");
+
+                    b.Property<string>("ApproverRole")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("approver_role");
+
+                    b.Property<string>("ApproverType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("approver_type");
+
+                    b.Property<int?>("ApproverUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("approver_user_id");
+
+                    b.Property<decimal?>("AutoApproveBelow")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("auto_approve_below");
+
+                    b.Property<int?>("EscalationHours")
+                        .HasColumnType("integer")
+                        .HasColumnName("escalation_hours");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name");
+
+                    b.Property<bool>("RequireComments")
+                        .HasColumnType("boolean")
+                        .HasColumnName("require_comments");
+
+                    b.Property<int>("StepNumber")
+                        .HasColumnType("integer")
+                        .HasColumnName("step_number");
+
+                    b.Property<bool>("UseDirectManager")
+                        .HasColumnType("boolean")
+                        .HasColumnName("use_direct_manager");
+
+                    b.Property<int>("WorkflowId")
+                        .HasColumnType("integer")
+                        .HasColumnName("workflow_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_approval_steps");
+
+                    b.HasIndex("ApproverUserId")
+                        .HasDatabaseName("ix_approval_steps_approver_user_id");
+
+                    b.HasIndex("WorkflowId")
+                        .HasDatabaseName("ix_approval_steps_workflow_id");
+
+                    b.ToTable("approval_steps");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.ApprovalWorkflow", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ActivationConditionsJson")
+                        .HasColumnType("text")
+                        .HasColumnName("activation_conditions_json");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("description");
+
+                    b.Property<string>("EntityType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("entity_type");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_approval_workflows");
+
+                    b.HasIndex("EntityType")
+                        .HasDatabaseName("ix_approval_workflows_entity_type");
+
+                    b.HasIndex("IsActive")
+                        .HasDatabaseName("ix_approval_workflows_is_active");
+
+                    b.ToTable("approval_workflows");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.Asset", b =>
                 {
                     b.Property<int>("Id")
@@ -11384,6 +11649,42 @@ namespace QBEngineer.Data.Migrations
                         .HasConstraintName("fk_asp_net_user_tokens__asp_net_users_user_id");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.ApprovalDecision", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.ApprovalRequest", "Request")
+                        .WithMany("Decisions")
+                        .HasForeignKey("RequestId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_approval_decisions__approval_requests_request_id");
+
+                    b.Navigation("Request");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.ApprovalRequest", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.ApprovalWorkflow", "Workflow")
+                        .WithMany("Requests")
+                        .HasForeignKey("WorkflowId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_approval_requests__approval_workflows_workflow_id");
+
+                    b.Navigation("Workflow");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.ApprovalStep", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.ApprovalWorkflow", "Workflow")
+                        .WithMany("Steps")
+                        .HasForeignKey("WorkflowId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_approval_steps__approval_workflows_workflow_id");
+
+                    b.Navigation("Workflow");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.Asset", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.Job", "SourceJob")
@@ -13714,6 +14015,18 @@ namespace QBEngineer.Data.Migrations
                         .HasConstraintName("fk_asp_net_users_company_locations_work_location_id");
 
                     b.Navigation("WorkLocation");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.ApprovalRequest", b =>
+                {
+                    b.Navigation("Decisions");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.ApprovalWorkflow", b =>
+                {
+                    b.Navigation("Requests");
+
+                    b.Navigation("Steps");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.BinContent", b =>
