@@ -6100,6 +6100,211 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("job_subtasks");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.KanbanCard", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("ActiveOrderId")
+                        .HasColumnType("integer")
+                        .HasColumnName("active_order_id");
+
+                    b.Property<string>("ActiveOrderType")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("active_order_type");
+
+                    b.Property<decimal>("BinQuantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("bin_quantity");
+
+                    b.Property<string>("CardNumber")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("card_number");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<DateTimeOffset?>("LastReplenishedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_replenished_at");
+
+                    b.Property<DateTimeOffset?>("LastTriggeredAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_triggered_at");
+
+                    b.Property<decimal?>("LeadTimeDays")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)")
+                        .HasColumnName("lead_time_days");
+
+                    b.Property<int>("NumberOfBins")
+                        .HasColumnType("integer")
+                        .HasColumnName("number_of_bins");
+
+                    b.Property<int>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<int?>("StorageLocationId")
+                        .HasColumnType("integer")
+                        .HasColumnName("storage_location_id");
+
+                    b.Property<int>("SupplySource")
+                        .HasColumnType("integer")
+                        .HasColumnName("supply_source");
+
+                    b.Property<int?>("SupplyVendorId")
+                        .HasColumnType("integer")
+                        .HasColumnName("supply_vendor_id");
+
+                    b.Property<int?>("SupplyWorkCenterId")
+                        .HasColumnType("integer")
+                        .HasColumnName("supply_work_center_id");
+
+                    b.Property<int>("TriggerCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("trigger_count");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<int>("WorkCenterId")
+                        .HasColumnType("integer")
+                        .HasColumnName("work_center_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_kanban_cards");
+
+                    b.HasIndex("CardNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ix_kanban_cards_card_number");
+
+                    b.HasIndex("IsActive")
+                        .HasDatabaseName("ix_kanban_cards_is_active");
+
+                    b.HasIndex("PartId")
+                        .HasDatabaseName("ix_kanban_cards_part_id");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_kanban_cards_status");
+
+                    b.HasIndex("StorageLocationId")
+                        .HasDatabaseName("ix_kanban_cards_storage_location_id");
+
+                    b.HasIndex("SupplyVendorId")
+                        .HasDatabaseName("ix_kanban_cards_supply_vendor_id");
+
+                    b.HasIndex("WorkCenterId")
+                        .HasDatabaseName("ix_kanban_cards_work_center_id");
+
+                    b.ToTable("kanban_cards");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.KanbanTriggerLog", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<DateTimeOffset?>("FulfilledAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("fulfilled_at");
+
+                    b.Property<decimal?>("FulfilledQuantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("fulfilled_quantity");
+
+                    b.Property<int>("KanbanCardId")
+                        .HasColumnType("integer")
+                        .HasColumnName("kanban_card_id");
+
+                    b.Property<int?>("OrderId")
+                        .HasColumnType("integer")
+                        .HasColumnName("order_id");
+
+                    b.Property<string>("OrderType")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("order_type");
+
+                    b.Property<decimal>("RequestedQuantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("requested_quantity");
+
+                    b.Property<int>("TriggerType")
+                        .HasColumnType("integer")
+                        .HasColumnName("trigger_type");
+
+                    b.Property<DateTimeOffset>("TriggeredAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("triggered_at");
+
+                    b.Property<int?>("TriggeredByUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("triggered_by_user_id");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_kanban_trigger_logs");
+
+                    b.HasIndex("KanbanCardId")
+                        .HasDatabaseName("ix_kanban_trigger_logs_kanban_card_id");
+
+                    b.HasIndex("TriggeredAt")
+                        .HasDatabaseName("ix_kanban_trigger_logs_triggered_at");
+
+                    b.HasIndex("TriggeredByUserId")
+                        .HasDatabaseName("ix_kanban_trigger_logs_triggered_by_user_id");
+
+                    b.ToTable("kanban_trigger_logs");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.KioskTerminal", b =>
                 {
                     b.Property<int>("Id")
@@ -9652,6 +9857,130 @@ namespace QBEngineer.Data.Migrations
                         .HasDatabaseName("ix_production_runs_work_center_id");
 
                     b.ToTable("production_runs");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.Project", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateOnly?>("ActualEndDate")
+                        .HasColumnType("date")
+                        .HasColumnName("actual_end_date");
+
+                    b.Property<DateOnly?>("ActualStartDate")
+                        .HasColumnType("date")
+                        .HasColumnName("actual_start_date");
+
+                    b.Property<decimal>("ActualTotal")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("actual_total");
+
+                    b.Property<decimal>("BudgetTotal")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("budget_total");
+
+                    b.Property<decimal>("CommittedTotal")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("committed_total");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int?>("CustomerId")
+                        .HasColumnType("integer")
+                        .HasColumnName("customer_id");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("description");
+
+                    b.Property<decimal>("EstimateAtCompletionTotal")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("estimate_at_completion_total");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("notes");
+
+                    b.Property<decimal?>("PercentComplete")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)")
+                        .HasColumnName("percent_complete");
+
+                    b.Property<DateOnly?>("PlannedEndDate")
+                        .HasColumnType("date")
+                        .HasColumnName("planned_end_date");
+
+                    b.Property<DateOnly?>("PlannedStartDate")
+                        .HasColumnType("date")
+                        .HasColumnName("planned_start_date");
+
+                    b.Property<string>("ProjectNumber")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("project_number");
+
+                    b.Property<decimal?>("RevenueRecognized")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("revenue_recognized");
+
+                    b.Property<int?>("SalesOrderId")
+                        .HasColumnType("integer")
+                        .HasColumnName("sales_order_id");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_projects");
+
+                    b.HasIndex("CustomerId")
+                        .HasDatabaseName("ix_projects_customer_id");
+
+                    b.HasIndex("ProjectNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ix_projects_project_number");
+
+                    b.HasIndex("SalesOrderId")
+                        .HasDatabaseName("ix_projects_sales_order_id");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_projects_status");
+
+                    b.ToTable("projects");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.PurchaseOrder", b =>
@@ -14696,6 +15025,202 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("vendor_scorecards");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.WbsCostEntry", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("amount");
+
+                    b.Property<int>("Category")
+                        .HasColumnType("integer")
+                        .HasColumnName("category");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("description");
+
+                    b.Property<DateTimeOffset>("EntryDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("entry_date");
+
+                    b.Property<int?>("SourceEntityId")
+                        .HasColumnType("integer")
+                        .HasColumnName("source_entity_id");
+
+                    b.Property<string>("SourceEntityType")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("source_entity_type");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<int>("WbsElementId")
+                        .HasColumnType("integer")
+                        .HasColumnName("wbs_element_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_wbs_cost_entries");
+
+                    b.HasIndex("Category")
+                        .HasDatabaseName("ix_wbs_cost_entries_category");
+
+                    b.HasIndex("EntryDate")
+                        .HasDatabaseName("ix_wbs_cost_entries_entry_date");
+
+                    b.HasIndex("WbsElementId")
+                        .HasDatabaseName("ix_wbs_cost_entries_wbs_element_id");
+
+                    b.HasIndex("SourceEntityType", "SourceEntityId")
+                        .HasDatabaseName("ix_wbs_cost_entries_source_entity_type_source_entity_id");
+
+                    b.ToTable("wbs_cost_entries");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.WbsElement", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("ActualLabor")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("actual_labor");
+
+                    b.Property<decimal>("ActualMaterial")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("actual_material");
+
+                    b.Property<decimal>("ActualOther")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("actual_other");
+
+                    b.Property<decimal>("ActualTotal")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("actual_total");
+
+                    b.Property<decimal>("BudgetLabor")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("budget_labor");
+
+                    b.Property<decimal>("BudgetMaterial")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("budget_material");
+
+                    b.Property<decimal>("BudgetOther")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("budget_other");
+
+                    b.Property<decimal>("BudgetTotal")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("budget_total");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("code");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name");
+
+                    b.Property<int?>("ParentElementId")
+                        .HasColumnType("integer")
+                        .HasColumnName("parent_element_id");
+
+                    b.Property<decimal?>("PercentComplete")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)")
+                        .HasColumnName("percent_complete");
+
+                    b.Property<DateOnly?>("PlannedEnd")
+                        .HasColumnType("date")
+                        .HasColumnName("planned_end");
+
+                    b.Property<DateOnly?>("PlannedStart")
+                        .HasColumnType("date")
+                        .HasColumnName("planned_start");
+
+                    b.Property<int>("ProjectId")
+                        .HasColumnType("integer")
+                        .HasColumnName("project_id");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer")
+                        .HasColumnName("sort_order");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("integer")
+                        .HasColumnName("type");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_wbs_elements");
+
+                    b.HasIndex("ParentElementId")
+                        .HasDatabaseName("ix_wbs_elements_parent_element_id");
+
+                    b.HasIndex("ProjectId")
+                        .HasDatabaseName("ix_wbs_elements_project_id");
+
+                    b.HasIndex("ProjectId", "Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_wbs_elements_project_id_code");
+
+                    b.ToTable("wbs_elements");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.WebhookDelivery", b =>
                 {
                     b.Property<int>("Id")
@@ -16399,6 +16924,55 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Job");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.KanbanCard", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Part", "Part")
+                        .WithMany()
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_kanban_cards__parts_part_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.StorageLocation", "StorageLocation")
+                        .WithMany()
+                        .HasForeignKey("StorageLocationId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_kanban_cards__storage_locations_storage_location_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Vendor", "SupplyVendor")
+                        .WithMany()
+                        .HasForeignKey("SupplyVendorId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_kanban_cards__vendors_supply_vendor_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.WorkCenter", "WorkCenter")
+                        .WithMany()
+                        .HasForeignKey("WorkCenterId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_kanban_cards__work_centers_work_center_id");
+
+                    b.Navigation("Part");
+
+                    b.Navigation("StorageLocation");
+
+                    b.Navigation("SupplyVendor");
+
+                    b.Navigation("WorkCenter");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.KanbanTriggerLog", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.KanbanCard", "KanbanCard")
+                        .WithMany("TriggerLogs")
+                        .HasForeignKey("KanbanCardId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_kanban_trigger_logs_kanban_cards_kanban_card_id");
+
+                    b.Navigation("KanbanCard");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.KioskTerminal", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.Team", "Team")
@@ -17201,6 +17775,25 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Part");
 
                     b.Navigation("WorkCenter");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.Project", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Customer", "Customer")
+                        .WithMany()
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_projects_customers_customer_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.SalesOrder", "SalesOrder")
+                        .WithMany()
+                        .HasForeignKey("SalesOrderId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_projects__sales_orders_sales_order_id");
+
+                    b.Navigation("Customer");
+
+                    b.Navigation("SalesOrder");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.PurchaseOrder", b =>
@@ -18166,6 +18759,38 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Vendor");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.WbsCostEntry", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.WbsElement", "WbsElement")
+                        .WithMany("CostEntries")
+                        .HasForeignKey("WbsElementId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_wbs_cost_entries__wbs_elements_wbs_element_id");
+
+                    b.Navigation("WbsElement");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.WbsElement", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.WbsElement", "ParentElement")
+                        .WithMany("ChildElements")
+                        .HasForeignKey("ParentElementId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_wbs_elements_wbs_elements_parent_element_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Project", "Project")
+                        .WithMany("WbsElements")
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_wbs_elements_projects_project_id");
+
+                    b.Navigation("ParentElement");
+
+                    b.Navigation("Project");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.WebhookDelivery", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.WebhookSubscription", "Subscription")
@@ -18393,6 +19018,11 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Jobs");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.KanbanCard", b =>
+                {
+                    b.Navigation("TriggerLogs");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.LeavePolicy", b =>
                 {
                     b.Navigation("Balances");
@@ -18495,6 +19125,11 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Configurations");
 
                     b.Navigation("Options");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.Project", b =>
+                {
+                    b.Navigation("WbsElements");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.PurchaseOrder", b =>
@@ -18637,6 +19272,13 @@ namespace QBEngineer.Data.Migrations
             modelBuilder.Entity("QBEngineer.Core.Entities.Vendor", b =>
                 {
                     b.Navigation("PurchaseOrders");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.WbsElement", b =>
+                {
+                    b.Navigation("ChildElements");
+
+                    b.Navigation("CostEntries");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.WebhookSubscription", b =>
