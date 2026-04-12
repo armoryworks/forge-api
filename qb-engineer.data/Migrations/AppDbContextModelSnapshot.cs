@@ -1160,6 +1160,82 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("bin_movements");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.CalibrationRecord", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AsFoundCondition")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("as_found_condition");
+
+                    b.Property<string>("AsLeftCondition")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("as_left_condition");
+
+                    b.Property<DateTimeOffset>("CalibratedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("calibrated_at");
+
+                    b.Property<int>("CalibratedById")
+                        .HasColumnType("integer")
+                        .HasColumnName("calibrated_by_id");
+
+                    b.Property<int?>("CertificateFileId")
+                        .HasColumnType("integer")
+                        .HasColumnName("certificate_file_id");
+
+                    b.Property<int>("GageId")
+                        .HasColumnType("integer")
+                        .HasColumnName("gage_id");
+
+                    b.Property<string>("LabName")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("lab_name");
+
+                    b.Property<DateOnly?>("NextCalibrationDue")
+                        .HasColumnType("date")
+                        .HasColumnName("next_calibration_due");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("notes");
+
+                    b.Property<int>("Result")
+                        .HasColumnType("integer")
+                        .HasColumnName("result");
+
+                    b.Property<string>("StandardsUsed")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("standards_used");
+
+                    b.HasKey("Id")
+                        .HasName("pk_calibration_records");
+
+                    b.HasIndex("CalibratedAt")
+                        .HasDatabaseName("ix_calibration_records_calibrated_at");
+
+                    b.HasIndex("CalibratedById")
+                        .HasDatabaseName("ix_calibration_records_calibrated_by_id");
+
+                    b.HasIndex("CertificateFileId")
+                        .HasDatabaseName("ix_calibration_records_certificate_file_id");
+
+                    b.HasIndex("GageId")
+                        .HasDatabaseName("ix_calibration_records_gage_id");
+
+                    b.ToTable("calibration_records");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.CapaTask", b =>
                 {
                     b.Property<int>("Id")
@@ -4023,6 +4099,129 @@ namespace QBEngineer.Data.Migrations
                         {
                             t.HasCheckConstraint("ck_form_definition_versions_scope", "template_id IS NOT NULL OR state_code IS NOT NULL");
                         });
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.Gage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AccuracySpec")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("accuracy_spec");
+
+                    b.Property<int?>("AssetId")
+                        .HasColumnType("integer")
+                        .HasColumnName("asset_id");
+
+                    b.Property<int>("CalibrationIntervalDays")
+                        .HasColumnType("integer")
+                        .HasColumnName("calibration_interval_days");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("description");
+
+                    b.Property<string>("GageNumber")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("gage_number");
+
+                    b.Property<string>("GageType")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("gage_type");
+
+                    b.Property<DateTimeOffset?>("LastCalibratedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_calibrated_at");
+
+                    b.Property<int?>("LocationId")
+                        .HasColumnType("integer")
+                        .HasColumnName("location_id");
+
+                    b.Property<string>("Manufacturer")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("manufacturer");
+
+                    b.Property<string>("Model")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("model");
+
+                    b.Property<DateOnly?>("NextCalibrationDue")
+                        .HasColumnType("date")
+                        .HasColumnName("next_calibration_due");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("notes");
+
+                    b.Property<string>("RangeSpec")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("range_spec");
+
+                    b.Property<string>("Resolution")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("resolution");
+
+                    b.Property<string>("SerialNumber")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("serial_number");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_gages");
+
+                    b.HasIndex("AssetId")
+                        .HasDatabaseName("ix_gages_asset_id");
+
+                    b.HasIndex("GageNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ix_gages_gage_number");
+
+                    b.HasIndex("LocationId")
+                        .HasDatabaseName("ix_gages_location_id");
+
+                    b.HasIndex("NextCalibrationDue")
+                        .HasDatabaseName("ix_gages_next_calibration_due");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_gages_status");
+
+                    b.ToTable("gages");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.IdentityDocument", b =>
@@ -12715,6 +12914,26 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("ToLocation");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.CalibrationRecord", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.FileAttachment", "CertificateFile")
+                        .WithMany()
+                        .HasForeignKey("CertificateFileId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_calibration_records__file_attachments_certificate_file_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Gage", "Gage")
+                        .WithMany("CalibrationRecords")
+                        .HasForeignKey("GageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_calibration_records__gages_gage_id");
+
+                    b.Navigation("CertificateFile");
+
+                    b.Navigation("Gage");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.CapaTask", b =>
                 {
                     b.HasOne("QBEngineer.Data.Context.ApplicationUser", null)
@@ -13177,6 +13396,25 @@ namespace QBEngineer.Data.Migrations
                         .HasConstraintName("fk_form_definition_versions_compliance_form_templates_template~");
 
                     b.Navigation("Template");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.Gage", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Asset", "Asset")
+                        .WithMany()
+                        .HasForeignKey("AssetId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_gages_assets_asset_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.StorageLocation", "Location")
+                        .WithMany()
+                        .HasForeignKey("LocationId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_gages__storage_locations_location_id");
+
+                    b.Navigation("Asset");
+
+                    b.Navigation("Location");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.IdentityDocument", b =>
@@ -15141,6 +15379,11 @@ namespace QBEngineer.Data.Migrations
             modelBuilder.Entity("QBEngineer.Core.Entities.FormDefinitionVersion", b =>
                 {
                     b.Navigation("Submissions");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.Gage", b =>
+                {
+                    b.Navigation("CalibrationRecords");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Invoice", b =>
