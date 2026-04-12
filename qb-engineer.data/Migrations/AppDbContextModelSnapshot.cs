@@ -2173,6 +2173,28 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
 
+                    b.Property<DateTimeOffset?>("CreditHoldAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("credit_hold_at");
+
+                    b.Property<int?>("CreditHoldById")
+                        .HasColumnType("integer")
+                        .HasColumnName("credit_hold_by_id");
+
+                    b.Property<string>("CreditHoldReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("credit_hold_reason");
+
+                    b.Property<decimal?>("CreditLimit")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("credit_limit");
+
+                    b.Property<int?>("CreditReviewFrequencyDays")
+                        .HasColumnType("integer")
+                        .HasColumnName("credit_review_frequency_days");
+
                     b.Property<DateTimeOffset?>("DeletedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("deleted_at");
@@ -2200,6 +2222,14 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_active");
 
+                    b.Property<bool>("IsOnCreditHold")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_on_credit_hold");
+
+                    b.Property<DateTimeOffset?>("LastCreditReviewDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_credit_review_date");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -2222,6 +2252,9 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_customers");
+
+                    b.HasIndex("CreditHoldById")
+                        .HasDatabaseName("ix_customers_credit_hold_by_id");
 
                     b.ToTable("customers");
                 });
