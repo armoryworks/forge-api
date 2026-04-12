@@ -1084,6 +1084,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("event_type_code");
 
+                    b.Property<int?>("OperationId")
+                        .HasColumnType("integer")
+                        .HasColumnName("operation_id");
+
                     b.Property<string>("Reason")
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
@@ -1112,6 +1116,9 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasIndex("EventTypeCode")
                         .HasDatabaseName("ix_clock_events_event_type_code");
+
+                    b.HasIndex("OperationId")
+                        .HasDatabaseName("ix_clock_events_operation_id");
 
                     b.HasIndex("UserId", "Timestamp")
                         .HasDatabaseName("ix_clock_events_user_id_timestamp");
@@ -8381,6 +8388,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("duration_minutes");
 
+                    b.Property<int>("EntryType")
+                        .HasColumnType("integer")
+                        .HasColumnName("entry_type");
+
                     b.Property<bool>("IsLocked")
                         .HasColumnType("boolean")
                         .HasColumnName("is_locked");
@@ -9779,6 +9790,15 @@ namespace QBEngineer.Data.Migrations
                         .HasConstraintName("fk_chat_room_members__asp_net_users_user_id");
 
                     b.Navigation("ChatRoom");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.ClockEvent", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Operation", null)
+                        .WithMany()
+                        .HasForeignKey("OperationId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_clock_events__operations_operation_id");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.ComplianceFormSubmission", b =>
