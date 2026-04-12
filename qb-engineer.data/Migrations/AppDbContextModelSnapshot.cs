@@ -5211,6 +5211,212 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("leads");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.LeaveBalance", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("AccruedThisYear")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)")
+                        .HasColumnName("accrued_this_year");
+
+                    b.Property<decimal>("Balance")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)")
+                        .HasColumnName("balance");
+
+                    b.Property<DateTimeOffset>("LastAccrualDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_accrual_date");
+
+                    b.Property<int>("PolicyId")
+                        .HasColumnType("integer")
+                        .HasColumnName("policy_id");
+
+                    b.Property<decimal>("UsedThisYear")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)")
+                        .HasColumnName("used_this_year");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_leave_balances");
+
+                    b.HasIndex("PolicyId")
+                        .HasDatabaseName("ix_leave_balances_policy_id");
+
+                    b.HasIndex("UserId")
+                        .HasDatabaseName("ix_leave_balances_user_id");
+
+                    b.HasIndex("UserId", "PolicyId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_leave_balances_user_id_policy_id");
+
+                    b.ToTable("leave_balances");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.LeavePolicy", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("AccrualRatePerPayPeriod")
+                        .HasPrecision(10, 4)
+                        .HasColumnType("numeric(10,4)")
+                        .HasColumnName("accrual_rate_per_pay_period");
+
+                    b.Property<bool>("AccrueFromHireDate")
+                        .HasColumnType("boolean")
+                        .HasColumnName("accrue_from_hire_date");
+
+                    b.Property<decimal?>("CarryOverLimit")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)")
+                        .HasColumnName("carry_over_limit");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<bool>("IsPaidLeave")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_paid_leave");
+
+                    b.Property<decimal?>("MaxBalance")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)")
+                        .HasColumnName("max_balance");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<int?>("WaitingPeriodDays")
+                        .HasColumnType("integer")
+                        .HasColumnName("waiting_period_days");
+
+                    b.HasKey("Id")
+                        .HasName("pk_leave_policies");
+
+                    b.ToTable("leave_policies");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.LeaveRequest", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("ApprovedById")
+                        .HasColumnType("integer")
+                        .HasColumnName("approved_by_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DecidedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("decided_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("DenialReason")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("denial_reason");
+
+                    b.Property<DateOnly>("EndDate")
+                        .HasColumnType("date")
+                        .HasColumnName("end_date");
+
+                    b.Property<decimal>("Hours")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)")
+                        .HasColumnName("hours");
+
+                    b.Property<int>("PolicyId")
+                        .HasColumnType("integer")
+                        .HasColumnName("policy_id");
+
+                    b.Property<string>("Reason")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("reason");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date")
+                        .HasColumnName("start_date");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_leave_requests");
+
+                    b.HasIndex("ApprovedById")
+                        .HasDatabaseName("ix_leave_requests_approved_by_id");
+
+                    b.HasIndex("PolicyId")
+                        .HasDatabaseName("ix_leave_requests_policy_id");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_leave_requests_status");
+
+                    b.HasIndex("UserId")
+                        .HasDatabaseName("ix_leave_requests_user_id");
+
+                    b.ToTable("leave_requests");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.LotRecord", b =>
                 {
                     b.Property<int>("Id")
@@ -7316,6 +7522,102 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("payment_applications");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.PerformanceReview", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset?>("AcknowledgedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("acknowledged_at");
+
+                    b.Property<string>("CompetenciesJson")
+                        .HasColumnType("text")
+                        .HasColumnName("competencies_json");
+
+                    b.Property<DateTimeOffset?>("CompletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("completed_at");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("CycleId")
+                        .HasColumnType("integer")
+                        .HasColumnName("cycle_id");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<int>("EmployeeId")
+                        .HasColumnType("integer")
+                        .HasColumnName("employee_id");
+
+                    b.Property<string>("EmployeeSelfAssessment")
+                        .HasMaxLength(5000)
+                        .HasColumnType("character varying(5000)")
+                        .HasColumnName("employee_self_assessment");
+
+                    b.Property<string>("GoalsJson")
+                        .HasColumnType("text")
+                        .HasColumnName("goals_json");
+
+                    b.Property<string>("ImprovementComments")
+                        .HasMaxLength(5000)
+                        .HasColumnType("character varying(5000)")
+                        .HasColumnName("improvement_comments");
+
+                    b.Property<decimal?>("OverallRating")
+                        .HasPrecision(3, 1)
+                        .HasColumnType("numeric(3,1)")
+                        .HasColumnName("overall_rating");
+
+                    b.Property<int>("ReviewerId")
+                        .HasColumnType("integer")
+                        .HasColumnName("reviewer_id");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<string>("StrengthsComments")
+                        .HasMaxLength(5000)
+                        .HasColumnType("character varying(5000)")
+                        .HasColumnName("strengths_comments");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_performance_reviews");
+
+                    b.HasIndex("CycleId")
+                        .HasDatabaseName("ix_performance_reviews_cycle_id");
+
+                    b.HasIndex("EmployeeId")
+                        .HasDatabaseName("ix_performance_reviews_employee_id");
+
+                    b.HasIndex("ReviewerId")
+                        .HasDatabaseName("ix_performance_reviews_reviewer_id");
+
+                    b.HasIndex("CycleId", "EmployeeId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_performance_reviews_cycle_id_employee_id");
+
+                    b.ToTable("performance_reviews");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.PlanningCycle", b =>
                 {
                     b.Property<int>("Id")
@@ -9015,6 +9317,60 @@ namespace QBEngineer.Data.Migrations
                         .HasDatabaseName("ix_reservations_sales_order_line_id");
 
                     b.ToTable("reservations");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.ReviewCycle", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("description");
+
+                    b.Property<DateOnly>("EndDate")
+                        .HasColumnType("date")
+                        .HasColumnName("end_date");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date")
+                        .HasColumnName("start_date");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_review_cycles");
+
+                    b.ToTable("review_cycles");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.RfqVendorResponse", b =>
@@ -13810,6 +14166,30 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("ConvertedCustomer");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.LeaveBalance", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.LeavePolicy", "Policy")
+                        .WithMany("Balances")
+                        .HasForeignKey("PolicyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_leave_balances__leave_policies_policy_id");
+
+                    b.Navigation("Policy");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.LeaveRequest", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.LeavePolicy", "Policy")
+                        .WithMany("Requests")
+                        .HasForeignKey("PolicyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_leave_requests_leave_policies_policy_id");
+
+                    b.Navigation("Policy");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.LotRecord", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.Job", "Job")
@@ -14334,6 +14714,18 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Invoice");
 
                     b.Navigation("Payment");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.PerformanceReview", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.ReviewCycle", "Cycle")
+                        .WithMany("Reviews")
+                        .HasForeignKey("CycleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_performance_reviews__review_cycles_cycle_id");
+
+                    b.Navigation("Cycle");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.PlanningCycleEntry", b =>
@@ -15559,6 +15951,13 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Jobs");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.LeavePolicy", b =>
+                {
+                    b.Navigation("Balances");
+
+                    b.Navigation("Requests");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.MaintenanceSchedule", b =>
                 {
                     b.Navigation("Logs");
@@ -15678,6 +16077,11 @@ namespace QBEngineer.Data.Migrations
             modelBuilder.Entity("QBEngineer.Core.Entities.RequestForQuote", b =>
                 {
                     b.Navigation("VendorResponses");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.ReviewCycle", b =>
+                {
+                    b.Navigation("Reviews");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.SalesOrder", b =>
