@@ -6424,6 +6424,89 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("parts");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.PartAlternate", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AlternatePartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("alternate_part_id");
+
+                    b.Property<DateTimeOffset?>("ApprovedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("approved_at");
+
+                    b.Property<int?>("ApprovedById")
+                        .HasColumnType("integer")
+                        .HasColumnName("approved_by_id");
+
+                    b.Property<decimal?>("ConversionFactor")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("numeric(18,6)")
+                        .HasColumnName("conversion_factor");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<bool>("IsApproved")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_approved");
+
+                    b.Property<bool>("IsBidirectional")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_bidirectional");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("notes");
+
+                    b.Property<int>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<int>("Priority")
+                        .HasColumnType("integer")
+                        .HasColumnName("priority");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("integer")
+                        .HasColumnName("type");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_part_alternates");
+
+                    b.HasIndex("AlternatePartId")
+                        .HasDatabaseName("ix_part_alternates_alternate_part_id");
+
+                    b.HasIndex("ApprovedById")
+                        .HasDatabaseName("ix_part_alternates_approved_by_id");
+
+                    b.HasIndex("PartId", "AlternatePartId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_part_alternates_part_id_alternate_part_id");
+
+                    b.ToTable("part_alternates");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.PartPrice", b =>
                 {
                     b.Property<int>("Id")
@@ -13330,6 +13413,27 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("ToolingAsset");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.PartAlternate", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Part", "AlternatePart")
+                        .WithMany()
+                        .HasForeignKey("AlternatePartId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_part_alternates_parts_alternate_part_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Part", "Part")
+                        .WithMany("Alternates")
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_part_alternates_parts_part_id");
+
+                    b.Navigation("AlternatePart");
+
+                    b.Navigation("Part");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.PartPrice", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.Part", "Part")
@@ -14569,6 +14673,8 @@ namespace QBEngineer.Data.Migrations
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Part", b =>
                 {
+                    b.Navigation("Alternates");
+
                     b.Navigation("BOMEntries");
 
                     b.Navigation("Operations");
