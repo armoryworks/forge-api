@@ -1964,6 +1964,95 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("cycle_count_lines");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.DemandForecast", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("AppliedToMasterScheduleId")
+                        .HasColumnType("integer")
+                        .HasColumnName("applied_to_master_schedule_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("created_by_user_id");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("ForecastDataJson")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("forecast_data_json");
+
+                    b.Property<int>("ForecastPeriods")
+                        .HasColumnType("integer")
+                        .HasColumnName("forecast_periods");
+
+                    b.Property<DateTimeOffset>("ForecastStartDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("forecast_start_date");
+
+                    b.Property<int>("HistoricalPeriods")
+                        .HasColumnType("integer")
+                        .HasColumnName("historical_periods");
+
+                    b.Property<int>("Method")
+                        .HasColumnType("integer")
+                        .HasColumnName("method");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name");
+
+                    b.Property<int>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<double?>("SmoothingFactor")
+                        .HasColumnType("double precision")
+                        .HasColumnName("smoothing_factor");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_demand_forecasts");
+
+                    b.HasIndex("AppliedToMasterScheduleId")
+                        .HasDatabaseName("ix_demand_forecasts_applied_to_master_schedule_id");
+
+                    b.HasIndex("CreatedByUserId")
+                        .HasDatabaseName("ix_demand_forecasts_created_by_user_id");
+
+                    b.HasIndex("PartId")
+                        .HasDatabaseName("ix_demand_forecasts_part_id");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_demand_forecasts_status");
+
+                    b.ToTable("demand_forecasts");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.DocumentEmbedding", b =>
                 {
                     b.Property<int>("Id")
@@ -2659,6 +2748,51 @@ namespace QBEngineer.Data.Migrations
                         .HasDatabaseName("ix_file_attachments_entity_type_entity_id");
 
                     b.ToTable("file_attachments");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.ForecastOverride", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("DemandForecastId")
+                        .HasColumnType("integer")
+                        .HasColumnName("demand_forecast_id");
+
+                    b.Property<decimal>("OriginalQuantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("original_quantity");
+
+                    b.Property<int?>("OverriddenByUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("overridden_by_user_id");
+
+                    b.Property<decimal>("OverrideQuantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("override_quantity");
+
+                    b.Property<DateTimeOffset>("PeriodStart")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("period_start");
+
+                    b.Property<string>("Reason")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("reason");
+
+                    b.HasKey("Id")
+                        .HasName("pk_forecast_overrides");
+
+                    b.HasIndex("DemandForecastId")
+                        .HasDatabaseName("ix_forecast_overrides_demand_forecast_id");
+
+                    b.ToTable("forecast_overrides");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.FormDefinitionVersion", b =>
@@ -9127,6 +9261,26 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("CycleCount");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.DemandForecast", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.MasterSchedule", "AppliedToMasterSchedule")
+                        .WithMany()
+                        .HasForeignKey("AppliedToMasterScheduleId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_demand_forecasts__master_schedules_applied_to_master_schedule~");
+
+                    b.HasOne("QBEngineer.Core.Entities.Part", "Part")
+                        .WithMany()
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_demand_forecasts__parts_part_id");
+
+                    b.Navigation("AppliedToMasterSchedule");
+
+                    b.Navigation("Part");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.DowntimeLog", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.Asset", "Asset")
@@ -9180,6 +9334,18 @@ namespace QBEngineer.Data.Migrations
                         .HasConstraintName("fk_file_attachments__part_revisions_part_revision_id");
 
                     b.Navigation("PartRevision");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.ForecastOverride", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.DemandForecast", "DemandForecast")
+                        .WithMany("Overrides")
+                        .HasForeignKey("DemandForecastId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_forecast_overrides_demand_forecasts_demand_forecast_id");
+
+                    b.Navigation("DemandForecast");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.FormDefinitionVersion", b =>
@@ -10531,6 +10697,11 @@ namespace QBEngineer.Data.Migrations
             modelBuilder.Entity("QBEngineer.Core.Entities.CycleCount", b =>
                 {
                     b.Navigation("Lines");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.DemandForecast", b =>
+                {
+                    b.Navigation("Overrides");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Event", b =>
