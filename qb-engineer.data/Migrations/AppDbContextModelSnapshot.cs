@@ -2030,6 +2030,102 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("contact_interactions");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.ControlledDocument", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("category");
+
+                    b.Property<DateTimeOffset?>("CheckedOutAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("checked_out_at");
+
+                    b.Property<int?>("CheckedOutById")
+                        .HasColumnType("integer")
+                        .HasColumnName("checked_out_by_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("CurrentRevision")
+                        .HasColumnType("integer")
+                        .HasColumnName("current_revision");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("description");
+
+                    b.Property<string>("DocumentNumber")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("document_number");
+
+                    b.Property<int>("OwnerId")
+                        .HasColumnType("integer")
+                        .HasColumnName("owner_id");
+
+                    b.Property<DateTimeOffset?>("ReleasedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("released_at");
+
+                    b.Property<DateTimeOffset?>("ReviewDueDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("review_due_date");
+
+                    b.Property<int>("ReviewIntervalDays")
+                        .HasColumnType("integer")
+                        .HasColumnName("review_interval_days");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)")
+                        .HasColumnName("title");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_controlled_documents");
+
+                    b.HasIndex("DocumentNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ix_controlled_documents_document_number");
+
+                    b.HasIndex("OwnerId")
+                        .HasDatabaseName("ix_controlled_documents_owner_id");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_controlled_documents_status");
+
+                    b.ToTable("controlled_documents");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.CorrectiveAction", b =>
                 {
                     b.Property<int>("Id")
@@ -2787,6 +2883,72 @@ namespace QBEngineer.Data.Migrations
                         .HasDatabaseName("ix_document_embeddings_entity_type_entity_id");
 
                     b.ToTable("document_embeddings");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.DocumentRevision", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset?>("ApprovedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("approved_at");
+
+                    b.Property<int?>("ApprovedById")
+                        .HasColumnType("integer")
+                        .HasColumnName("approved_by_id");
+
+                    b.Property<int>("AuthoredById")
+                        .HasColumnType("integer")
+                        .HasColumnName("authored_by_id");
+
+                    b.Property<string>("ChangeDescription")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("change_description");
+
+                    b.Property<int>("DocumentId")
+                        .HasColumnType("integer")
+                        .HasColumnName("document_id");
+
+                    b.Property<int>("FileAttachmentId")
+                        .HasColumnType("integer")
+                        .HasColumnName("file_attachment_id");
+
+                    b.Property<int?>("ReviewedById")
+                        .HasColumnType("integer")
+                        .HasColumnName("reviewed_by_id");
+
+                    b.Property<int>("RevisionNumber")
+                        .HasColumnType("integer")
+                        .HasColumnName("revision_number");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.HasKey("Id")
+                        .HasName("pk_document_revisions");
+
+                    b.HasIndex("AuthoredById")
+                        .HasDatabaseName("ix_document_revisions_authored_by_id");
+
+                    b.HasIndex("DocumentId")
+                        .HasDatabaseName("ix_document_revisions_document_id");
+
+                    b.HasIndex("FileAttachmentId")
+                        .HasDatabaseName("ix_document_revisions_file_attachment_id");
+
+                    b.HasIndex("DocumentId", "RevisionNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ix_document_revisions_document_id_revision_number");
+
+                    b.ToTable("document_revisions");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.DowntimeLog", b =>
@@ -9151,6 +9313,82 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("reorder_suggestions");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.ReportSchedule", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("CronExpression")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("cron_expression");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<int>("Format")
+                        .HasColumnType("integer")
+                        .HasColumnName("format");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<DateTimeOffset?>("LastSentAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_sent_at");
+
+                    b.Property<DateTimeOffset?>("NextRunAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("next_run_at");
+
+                    b.Property<string>("RecipientEmailsJson")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("recipient_emails_json");
+
+                    b.Property<int>("SavedReportId")
+                        .HasColumnType("integer")
+                        .HasColumnName("saved_report_id");
+
+                    b.Property<string>("SubjectTemplate")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("subject_template");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_report_schedules");
+
+                    b.HasIndex("IsActive")
+                        .HasDatabaseName("ix_report_schedules_is_active");
+
+                    b.HasIndex("NextRunAt")
+                        .HasDatabaseName("ix_report_schedules_next_run_at");
+
+                    b.HasIndex("SavedReportId")
+                        .HasDatabaseName("ix_report_schedules_saved_report_id");
+
+                    b.ToTable("report_schedules");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.RequestForQuote", b =>
                 {
                     b.Property<int>("Id")
@@ -12807,6 +13045,159 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("vendor_scorecards");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.WebhookDelivery", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AttemptNumber")
+                        .HasColumnType("integer")
+                        .HasColumnName("attempt_number");
+
+                    b.Property<DateTimeOffset>("AttemptedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("attempted_at");
+
+                    b.Property<decimal>("DurationMs")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("duration_ms");
+
+                    b.Property<string>("ErrorMessage")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("error_message");
+
+                    b.Property<string>("EventType")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("event_type");
+
+                    b.Property<bool>("IsSuccess")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_success");
+
+                    b.Property<string>("PayloadJson")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("payload_json");
+
+                    b.Property<string>("ResponseBody")
+                        .HasColumnType("text")
+                        .HasColumnName("response_body");
+
+                    b.Property<int?>("StatusCode")
+                        .HasColumnType("integer")
+                        .HasColumnName("status_code");
+
+                    b.Property<int>("SubscriptionId")
+                        .HasColumnType("integer")
+                        .HasColumnName("subscription_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_webhook_deliveries");
+
+                    b.HasIndex("AttemptedAt")
+                        .HasDatabaseName("ix_webhook_deliveries_attempted_at");
+
+                    b.HasIndex("IsSuccess")
+                        .HasDatabaseName("ix_webhook_deliveries_is_success");
+
+                    b.HasIndex("SubscriptionId")
+                        .HasDatabaseName("ix_webhook_deliveries_subscription_id");
+
+                    b.ToTable("webhook_deliveries");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.WebhookSubscription", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("AutoDisableOnFailure")
+                        .HasColumnType("boolean")
+                        .HasColumnName("auto_disable_on_failure");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("description");
+
+                    b.Property<string>("EncryptedSecret")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("encrypted_secret");
+
+                    b.Property<string>("EventTypesJson")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("event_types_json");
+
+                    b.Property<int>("FailureCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("failure_count");
+
+                    b.Property<string>("HeadersJson")
+                        .HasColumnType("text")
+                        .HasColumnName("headers_json");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<DateTimeOffset?>("LastDeliveredAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_delivered_at");
+
+                    b.Property<DateTimeOffset?>("LastFailedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_failed_at");
+
+                    b.Property<int>("MaxRetries")
+                        .HasColumnType("integer")
+                        .HasColumnName("max_retries");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("url");
+
+                    b.HasKey("Id")
+                        .HasName("pk_webhook_subscriptions");
+
+                    b.HasIndex("IsActive")
+                        .HasDatabaseName("ix_webhook_subscriptions_is_active");
+
+                    b.ToTable("webhook_subscriptions");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.WorkCenter", b =>
                 {
                     b.Property<int>("Id")
@@ -13725,6 +14116,27 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("AppliedToMasterSchedule");
 
                     b.Navigation("Part");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.DocumentRevision", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.ControlledDocument", "Document")
+                        .WithMany("Revisions")
+                        .HasForeignKey("DocumentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_document_revisions_controlled_documents_document_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.FileAttachment", "FileAttachment")
+                        .WithMany()
+                        .HasForeignKey("FileAttachmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_document_revisions__file_attachments_file_attachment_id");
+
+                    b.Navigation("Document");
+
+                    b.Navigation("FileAttachment");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.DowntimeLog", b =>
@@ -15119,6 +15531,18 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Vendor");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.ReportSchedule", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.SavedReport", "SavedReport")
+                        .WithMany()
+                        .HasForeignKey("SavedReportId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_report_schedules__saved_reports_saved_report_id");
+
+                    b.Navigation("SavedReport");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.RequestForQuote", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.Part", "Part")
@@ -15761,6 +16185,18 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Vendor");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.WebhookDelivery", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.WebhookSubscription", "Subscription")
+                        .WithMany("Deliveries")
+                        .HasForeignKey("SubscriptionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_webhook_deliveries__webhook_subscriptions_subscription_id");
+
+                    b.Navigation("Subscription");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.WorkCenter", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.Asset", "Asset")
@@ -15853,6 +16289,11 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("FormDefinitionVersions");
 
                     b.Navigation("Submissions");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.ControlledDocument", b =>
+                {
+                    b.Navigation("Revisions");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.CorrectiveAction", b =>
@@ -16171,6 +16612,11 @@ namespace QBEngineer.Data.Migrations
             modelBuilder.Entity("QBEngineer.Core.Entities.Vendor", b =>
                 {
                     b.Navigation("PurchaseOrders");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.WebhookSubscription", b =>
+                {
+                    b.Navigation("Deliveries");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.WorkCenter", b =>
