@@ -8216,6 +8216,105 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("reorder_suggestions");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.RequestForQuote", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset?>("AwardedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("awarded_at");
+
+                    b.Property<int?>("AwardedVendorResponseId")
+                        .HasColumnType("integer")
+                        .HasColumnName("awarded_vendor_response_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("description");
+
+                    b.Property<int?>("GeneratedPurchaseOrderId")
+                        .HasColumnType("integer")
+                        .HasColumnName("generated_purchase_order_id");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("notes");
+
+                    b.Property<int>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("quantity");
+
+                    b.Property<DateTimeOffset>("RequiredDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("required_date");
+
+                    b.Property<DateTimeOffset?>("ResponseDeadline")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("response_deadline");
+
+                    b.Property<string>("RfqNumber")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("rfq_number");
+
+                    b.Property<DateTimeOffset?>("SentAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("sent_at");
+
+                    b.Property<string>("SpecialInstructions")
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("special_instructions");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_request_for_quotes");
+
+                    b.HasIndex("PartId")
+                        .HasDatabaseName("ix_request_for_quotes_part_id");
+
+                    b.HasIndex("RfqNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ix_request_for_quotes_rfq_number");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_request_for_quotes_status");
+
+                    b.ToTable("request_for_quotes");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.Reservation", b =>
                 {
                     b.Property<int>("Id")
@@ -8283,6 +8382,101 @@ namespace QBEngineer.Data.Migrations
                         .HasDatabaseName("ix_reservations_sales_order_line_id");
 
                     b.ToTable("reservations");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.RfqVendorResponse", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("DeclineReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("decline_reason");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<DateTimeOffset?>("InvitedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("invited_at");
+
+                    b.Property<bool>("IsAwarded")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_awarded");
+
+                    b.Property<int?>("LeadTimeDays")
+                        .HasColumnType("integer")
+                        .HasColumnName("lead_time_days");
+
+                    b.Property<decimal?>("MinimumOrderQuantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("minimum_order_quantity");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("notes");
+
+                    b.Property<DateTimeOffset?>("QuoteValidUntil")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("quote_valid_until");
+
+                    b.Property<DateTimeOffset?>("RespondedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("responded_at");
+
+                    b.Property<int>("ResponseStatus")
+                        .HasColumnType("integer")
+                        .HasColumnName("response_status");
+
+                    b.Property<int>("RfqId")
+                        .HasColumnType("integer")
+                        .HasColumnName("rfq_id");
+
+                    b.Property<decimal?>("ToolingCost")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("tooling_cost");
+
+                    b.Property<decimal?>("UnitPrice")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("unit_price");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<int>("VendorId")
+                        .HasColumnType("integer")
+                        .HasColumnName("vendor_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_rfq_vendor_responses");
+
+                    b.HasIndex("VendorId")
+                        .HasDatabaseName("ix_rfq_vendor_responses_vendor_id");
+
+                    b.HasIndex("RfqId", "VendorId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_rfq_vendor_responses_rfq_id_vendor_id");
+
+                    b.ToTable("rfq_vendor_responses");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.SalesOrder", b =>
@@ -13578,6 +13772,18 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Vendor");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.RequestForQuote", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Part", "Part")
+                        .WithMany()
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_request_for_quotes_parts_part_id");
+
+                    b.Navigation("Part");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.Reservation", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.BinContent", "BinContent")
@@ -13613,6 +13819,27 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Part");
 
                     b.Navigation("SalesOrderLine");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.RfqVendorResponse", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.RequestForQuote", "Rfq")
+                        .WithMany("VendorResponses")
+                        .HasForeignKey("RfqId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_rfq_vendor_responses_request_for_quotes_rfq_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Vendor", "Vendor")
+                        .WithMany()
+                        .HasForeignKey("VendorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_rfq_vendor_responses__vendors_vendor_id");
+
+                    b.Navigation("Rfq");
+
+                    b.Navigation("Vendor");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.SalesOrder", b =>
@@ -14413,6 +14640,11 @@ namespace QBEngineer.Data.Migrations
             modelBuilder.Entity("QBEngineer.Core.Entities.ReferenceData", b =>
                 {
                     b.Navigation("Children");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.RequestForQuote", b =>
+                {
+                    b.Navigation("VendorResponses");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.SalesOrder", b =>
