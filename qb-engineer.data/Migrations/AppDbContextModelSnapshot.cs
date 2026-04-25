@@ -3460,6 +3460,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_on_credit_hold");
 
+                    b.Property<bool>("IsTaxExempt")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_tax_exempt");
+
                     b.Property<DateTimeOffset?>("LastCreditReviewDate")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("last_credit_review_date");
@@ -3480,6 +3484,11 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("provider");
 
+                    b.Property<string>("TaxExemptionId")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("tax_exemption_id");
+
                     b.Property<DateTimeOffset>("UpdatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
@@ -3489,6 +3498,9 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasIndex("CreditHoldById")
                         .HasDatabaseName("ix_customers_credit_hold_by_id");
+
+                    b.HasIndex("IsTaxExempt")
+                        .HasDatabaseName("ix_customers_is_tax_exempt");
 
                     b.ToTable("customers");
                 });
@@ -6403,6 +6415,11 @@ namespace QBEngineer.Data.Migrations
                     b.Property<int>("CustomerId")
                         .HasColumnType("integer")
                         .HasColumnName("customer_id");
+
+                    b.Property<string>("CustomerPO")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("customer_po");
 
                     b.Property<DateTimeOffset?>("DeletedAt")
                         .HasColumnType("timestamp with time zone")
