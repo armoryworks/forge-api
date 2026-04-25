@@ -6817,9 +6817,17 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("character varying(1000)")
                         .HasColumnName("old_value");
 
+                    b.Property<int?>("OperationId")
+                        .HasColumnType("integer")
+                        .HasColumnName("operation_id");
+
                     b.Property<int?>("UserId")
                         .HasColumnType("integer")
                         .HasColumnName("user_id");
+
+                    b.Property<int?>("WorkCenterId")
+                        .HasColumnType("integer")
+                        .HasColumnName("work_center_id");
 
                     b.HasKey("Id")
                         .HasName("pk_job_activity_logs");
@@ -6829,6 +6837,12 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasIndex("JobId")
                         .HasDatabaseName("ix_job_activity_logs_job_id");
+
+                    b.HasIndex("OperationId")
+                        .HasDatabaseName("ix_job_activity_logs_operation_id");
+
+                    b.HasIndex("WorkCenterId")
+                        .HasDatabaseName("ix_job_activity_logs_work_center_id");
 
                     b.ToTable("job_activity_logs");
                 });
@@ -7370,6 +7384,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
 
+                    b.Property<int?>("WorkCenterId")
+                        .HasColumnType("integer")
+                        .HasColumnName("work_center_id");
+
                     b.HasKey("Id")
                         .HasName("pk_kiosk_terminals");
 
@@ -7379,6 +7397,9 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasIndex("TeamId")
                         .HasDatabaseName("ix_kiosk_terminals_team_id");
+
+                    b.HasIndex("WorkCenterId")
+                        .HasDatabaseName("ix_kiosk_terminals_work_center_id");
 
                     b.ToTable("kiosk_terminals");
                 });
@@ -14912,6 +14933,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("character varying(2000)")
                         .HasColumnName("notes");
 
+                    b.Property<int?>("OperationId")
+                        .HasColumnType("integer")
+                        .HasColumnName("operation_id");
+
                     b.Property<int?>("SetById")
                         .HasColumnType("integer")
                         .HasColumnName("set_by_id");
@@ -14936,11 +14961,21 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
 
+                    b.Property<int?>("WorkCenterId")
+                        .HasColumnType("integer")
+                        .HasColumnName("work_center_id");
+
                     b.HasKey("Id")
                         .HasName("pk_status_entries");
 
+                    b.HasIndex("OperationId")
+                        .HasDatabaseName("ix_status_entries_operation_id");
+
                     b.HasIndex("SetById")
                         .HasDatabaseName("ix_status_entries_set_by_id");
+
+                    b.HasIndex("WorkCenterId")
+                        .HasDatabaseName("ix_status_entries_work_center_id");
 
                     b.HasIndex("EntityType", "EntityId")
                         .HasDatabaseName("ix_status_entries_entity_type_entity_id");
@@ -15632,6 +15667,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("user_id");
 
+                    b.Property<int?>("WorkCenterId")
+                        .HasColumnType("integer")
+                        .HasColumnName("work_center_id");
+
                     b.HasKey("Id")
                         .HasName("pk_time_entries");
 
@@ -15640,6 +15679,9 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasIndex("OperationId")
                         .HasDatabaseName("ix_time_entries_operation_id");
+
+                    b.HasIndex("WorkCenterId")
+                        .HasDatabaseName("ix_time_entries_work_center_id");
 
                     b.HasIndex("UserId", "Date")
                         .HasDatabaseName("ix_time_entries_user_id_date");
@@ -17424,6 +17466,41 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("work_center_calendars");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.WorkCenterQualification", b =>
+                {
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.Property<int>("WorkCenterId")
+                        .HasColumnType("integer")
+                        .HasColumnName("work_center_id");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("notes");
+
+                    b.Property<DateTimeOffset>("QualifiedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("qualified_at");
+
+                    b.Property<int?>("QualifiedById")
+                        .HasColumnType("integer")
+                        .HasColumnName("qualified_by_id");
+
+                    b.HasKey("UserId", "WorkCenterId")
+                        .HasName("pk_work_center_qualifications");
+
+                    b.HasIndex("QualifiedById")
+                        .HasDatabaseName("ix_work_center_qualifications_qualified_by_id");
+
+                    b.HasIndex("WorkCenterId")
+                        .HasDatabaseName("ix_work_center_qualifications_work_center_id");
+
+                    b.ToTable("work_center_qualifications");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.WorkCenterShift", b =>
                 {
                     b.Property<int>("Id")
@@ -18964,7 +19041,23 @@ namespace QBEngineer.Data.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_job_activity_logs_jobs_job_id");
 
+                    b.HasOne("QBEngineer.Core.Entities.Operation", "Operation")
+                        .WithMany()
+                        .HasForeignKey("OperationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_job_activity_logs__operations_operation_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.WorkCenter", "WorkCenter")
+                        .WithMany()
+                        .HasForeignKey("WorkCenterId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_job_activity_logs__work_centers_work_center_id");
+
                     b.Navigation("Job");
+
+                    b.Navigation("Operation");
+
+                    b.Navigation("WorkCenter");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.JobLink", b =>
@@ -19114,7 +19207,15 @@ namespace QBEngineer.Data.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_kiosk_terminals__teams_team_id");
 
+                    b.HasOne("QBEngineer.Core.Entities.WorkCenter", "WorkCenter")
+                        .WithMany()
+                        .HasForeignKey("WorkCenterId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_kiosk_terminals__work_centers_work_center_id");
+
                     b.Navigation("Team");
+
+                    b.Navigation("WorkCenter");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.LaborRate", b =>
@@ -20825,11 +20926,27 @@ namespace QBEngineer.Data.Migrations
 
             modelBuilder.Entity("QBEngineer.Core.Entities.StatusEntry", b =>
                 {
+                    b.HasOne("QBEngineer.Core.Entities.Operation", "Operation")
+                        .WithMany()
+                        .HasForeignKey("OperationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_status_entries_operations_operation_id");
+
                     b.HasOne("QBEngineer.Data.Context.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("SetById")
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("fk_status_entries__asp_net_users_set_by_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.WorkCenter", "WorkCenter")
+                        .WithMany()
+                        .HasForeignKey("WorkCenterId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_status_entries__work_centers_work_center_id");
+
+                    b.Navigation("Operation");
+
+                    b.Navigation("WorkCenter");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.StorageLocation", b =>
@@ -20918,9 +21035,17 @@ namespace QBEngineer.Data.Migrations
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("fk_time_entries_operations_operation_id");
 
+                    b.HasOne("QBEngineer.Core.Entities.WorkCenter", "WorkCenter")
+                        .WithMany()
+                        .HasForeignKey("WorkCenterId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_time_entries__work_centers_work_center_id");
+
                     b.Navigation("Job");
 
                     b.Navigation("Operation");
+
+                    b.Navigation("WorkCenter");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.TrainingModule", b =>
@@ -21149,6 +21274,31 @@ namespace QBEngineer.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_work_center_calendars_work_centers_work_center_id");
+
+                    b.Navigation("WorkCenter");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.WorkCenterQualification", b =>
+                {
+                    b.HasOne("QBEngineer.Data.Context.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("QualifiedById")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_work_center_qualifications__asp_net_users_qualified_by_id");
+
+                    b.HasOne("QBEngineer.Data.Context.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_work_center_qualifications__asp_net_users_user_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.WorkCenter", "WorkCenter")
+                        .WithMany()
+                        .HasForeignKey("WorkCenterId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_work_center_qualifications_work_centers_work_center_id");
 
                     b.Navigation("WorkCenter");
                 });
