@@ -11607,6 +11607,15 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("received_date");
 
+                    b.Property<string>("ShortCloseReason")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("short_close_reason");
+
+                    b.Property<DateTimeOffset?>("ShortClosedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("short_closed_at");
+
                     b.Property<int>("Status")
                         .HasColumnType("integer")
                         .HasColumnName("status");
@@ -11656,6 +11665,13 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnName("id");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("CancelledShortCloseQuantity")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasDefaultValue(0m)
+                        .HasColumnName("cancelled_short_close_quantity");
 
                     b.Property<string>("Description")
                         .IsRequired()
