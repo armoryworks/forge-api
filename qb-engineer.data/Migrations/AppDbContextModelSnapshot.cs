@@ -13130,6 +13130,66 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("rfq_vendor_responses");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.RoleTemplate", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeactivatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deactivated_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("description");
+
+                    b.Property<string>("IncludedRoleNamesJson")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("included_role_names_json");
+
+                    b.Property<bool>("IsSystemDefault")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_system_default");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_role_templates");
+
+                    b.HasIndex("Name")
+                        .IsUnique()
+                        .HasDatabaseName("ix_role_templates_name");
+
+                    b.ToTable("role_templates");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.SalesOrder", b =>
                 {
                     b.Property<int>("Id")
@@ -17662,6 +17722,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("text")
                         .HasColumnName("pin_hash");
 
+                    b.Property<int?>("RoleTemplateId")
+                        .HasColumnType("integer")
+                        .HasColumnName("role_template_id");
+
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("text")
                         .HasColumnName("security_stamp");
@@ -17704,6 +17768,9 @@ namespace QBEngineer.Data.Migrations
                     b.HasIndex("NormalizedUserName")
                         .IsUnique()
                         .HasDatabaseName("user_name_index");
+
+                    b.HasIndex("RoleTemplateId")
+                        .HasDatabaseName("ix_asp_net_users_role_template_id");
 
                     b.HasIndex("WorkLocationId")
                         .HasDatabaseName("ix_asp_net_users_work_location_id");
@@ -21326,11 +21393,19 @@ namespace QBEngineer.Data.Migrations
 
             modelBuilder.Entity("QBEngineer.Data.Context.ApplicationUser", b =>
                 {
+                    b.HasOne("QBEngineer.Core.Entities.RoleTemplate", "RoleTemplate")
+                        .WithMany()
+                        .HasForeignKey("RoleTemplateId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_asp_net_users_role_templates_role_template_id");
+
                     b.HasOne("QBEngineer.Core.Entities.CompanyLocation", "WorkLocation")
                         .WithMany()
                         .HasForeignKey("WorkLocationId")
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("fk_asp_net_users_company_locations_work_location_id");
+
+                    b.Navigation("RoleTemplate");
 
                     b.Navigation("WorkLocation");
                 });
