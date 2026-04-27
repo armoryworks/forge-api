@@ -3450,6 +3450,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("credit_review_frequency_days");
 
+                    b.Property<DateTimeOffset?>("DeactivationDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deactivation_date");
+
                     b.Property<string>("DefaultCurrency")
                         .HasMaxLength(3)
                         .HasColumnType("character varying(3)")
@@ -16921,6 +16925,10 @@ namespace QBEngineer.Data.Migrations
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeactivationDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deactivation_date");
 
                     b.Property<DateTimeOffset?>("DeletedAt")
                         .HasColumnType("timestamp with time zone")
