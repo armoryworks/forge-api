@@ -9499,6 +9499,11 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("subcontract_lead_time_days");
 
+                    b.Property<decimal?>("SubcontractTurnTimeDays")
+                        .HasPrecision(5, 1)
+                        .HasColumnType("numeric(5,1)")
+                        .HasColumnName("subcontract_turn_time_days");
+
                     b.Property<int?>("SubcontractVendorId")
                         .HasColumnType("integer")
                         .HasColumnName("subcontract_vendor_id");
