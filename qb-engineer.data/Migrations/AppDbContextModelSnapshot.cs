@@ -1066,6 +1066,11 @@ namespace QBEngineer.Data.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<decimal?>("AcquisitionCost")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("acquisition_cost");
+
                     b.Property<int>("AssetType")
                         .HasColumnType("integer")
                         .HasColumnName("asset_type");
@@ -1094,6 +1099,15 @@ namespace QBEngineer.Data.Migrations
                     b.Property<string>("DeletedBy")
                         .HasColumnType("text")
                         .HasColumnName("deleted_by");
+
+                    b.Property<int?>("DepreciationMethod")
+                        .HasColumnType("integer")
+                        .HasColumnName("depreciation_method");
+
+                    b.Property<string>("GlAccount")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("gl_account");
 
                     b.Property<bool>("IsCustomerOwned")
                         .HasColumnType("boolean")
@@ -1155,6 +1169,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
 
+                    b.Property<int?>("WorkCenterId")
+                        .HasColumnType("integer")
+                        .HasColumnName("work_center_id");
+
                     b.HasKey("Id")
                         .HasName("pk_assets");
 
@@ -1167,6 +1185,9 @@ namespace QBEngineer.Data.Migrations
                     b.HasIndex("SourcePartId")
                         .IsUnique()
                         .HasDatabaseName("ix_assets_source_part_id");
+
+                    b.HasIndex("WorkCenterId")
+                        .HasDatabaseName("ix_assets_work_center_id");
 
                     b.ToTable("assets");
                 });
@@ -3429,6 +3450,15 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("credit_review_frequency_days");
 
+                    b.Property<string>("DefaultCurrency")
+                        .HasMaxLength(3)
+                        .HasColumnType("character varying(3)")
+                        .HasColumnName("default_currency");
+
+                    b.Property<int?>("DefaultTaxCodeId")
+                        .HasColumnType("integer")
+                        .HasColumnName("default_tax_code_id");
+
                     b.Property<DateTimeOffset?>("DeletedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("deleted_at");
@@ -3498,6 +3528,9 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasIndex("CreditHoldById")
                         .HasDatabaseName("ix_customers_credit_hold_by_id");
+
+                    b.HasIndex("DefaultTaxCodeId")
+                        .HasDatabaseName("ix_customers_default_tax_code_id");
 
                     b.HasIndex("IsTaxExempt")
                         .HasDatabaseName("ix_customers_is_tax_exempt");
@@ -13413,6 +13446,15 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("effective_to");
 
+                    b.Property<bool>("ExemptFlag")
+                        .HasColumnType("boolean")
+                        .HasColumnName("exempt_flag");
+
+                    b.Property<string>("GlPostingAccount")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("gl_posting_account");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean")
                         .HasColumnName("is_active");
@@ -17984,9 +18026,17 @@ namespace QBEngineer.Data.Migrations
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("fk_assets__parts_source_part_id");
 
+                    b.HasOne("QBEngineer.Core.Entities.WorkCenter", "WorkCenter")
+                        .WithMany()
+                        .HasForeignKey("WorkCenterId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_assets__work_centers_work_center_id");
+
                     b.Navigation("SourceJob");
 
                     b.Navigation("SourcePart");
+
+                    b.Navigation("WorkCenter");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.AutoPoSuggestion", b =>
@@ -18514,6 +18564,17 @@ namespace QBEngineer.Data.Migrations
                         .HasConstraintName("fk_credit_holds__customers_customer_id");
 
                     b.Navigation("Customer");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.Customer", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.SalesTaxRate", "DefaultTaxCode")
+                        .WithMany()
+                        .HasForeignKey("DefaultTaxCodeId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_customers__sales_tax_rates_default_tax_code_id");
+
+                    b.Navigation("DefaultTaxCode");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.CustomerAddress", b =>
