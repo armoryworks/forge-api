@@ -11639,8 +11639,9 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("character varying(1000)")
                         .HasColumnName("notes");
 
-                    b.Property<int>("OrderedQuantity")
-                        .HasColumnType("integer")
+                    b.Property<decimal>("OrderedQuantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
                         .HasColumnName("ordered_quantity");
 
                     b.Property<int>("PartId")
@@ -11651,8 +11652,9 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("purchase_order_id");
 
-                    b.Property<int>("ReceivedQuantity")
-                        .HasColumnType("integer")
+                    b.Property<decimal>("ReceivedQuantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
                         .HasColumnName("received_quantity");
 
                     b.Property<decimal>("UnitPrice")
@@ -13370,16 +13372,18 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("part_id");
 
-                    b.Property<int>("Quantity")
-                        .HasColumnType("integer")
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
                         .HasColumnName("quantity");
 
                     b.Property<int>("SalesOrderId")
                         .HasColumnType("integer")
                         .HasColumnName("sales_order_id");
 
-                    b.Property<int>("ShippedQuantity")
-                        .HasColumnType("integer")
+                    b.Property<decimal>("ShippedQuantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
                         .HasColumnName("shipped_quantity");
 
                     b.Property<decimal>("UnitPrice")
