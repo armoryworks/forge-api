@@ -4853,6 +4853,11 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("employee_number");
 
+                    b.Property<string>("FirstName")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("first_name");
+
                     b.Property<string>("Gender")
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)")
@@ -4879,6 +4884,11 @@ namespace QBEngineer.Data.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)")
                         .HasColumnName("job_title");
+
+                    b.Property<string>("LastName")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("last_name");
 
                     b.Property<DateTimeOffset?>("OnboardingBypassedAt")
                         .HasColumnType("timestamp with time zone")
@@ -4930,13 +4940,18 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
 
-                    b.Property<int>("UserId")
+                    b.Property<int?>("UserId")
                         .HasColumnType("integer")
                         .HasColumnName("user_id");
 
                     b.Property<DateTimeOffset?>("W4CompletedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("w4_completed_at");
+
+                    b.Property<string>("WorkEmail")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)")
+                        .HasColumnName("work_email");
 
                     b.Property<DateTimeOffset?>("WorkersCompAcknowledgedAt")
                         .HasColumnType("timestamp with time zone")
@@ -4952,7 +4967,8 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasIndex("UserId")
                         .IsUnique()
-                        .HasDatabaseName("ix_employee_profiles_user_id");
+                        .HasDatabaseName("ix_employee_profiles_user_id")
+                        .HasFilter("user_id IS NOT NULL");
 
                     b.ToTable("employee_profiles");
                 });
