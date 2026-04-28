@@ -4215,6 +4215,88 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("demand_forecasts");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.DiscoveryRun", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AnswersJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("answers_json");
+
+                    b.Property<string>("AppliedDeltasJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("applied_deltas_json");
+
+                    b.Property<string>("AppliedPresetId")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("applied_preset_id");
+
+                    b.Property<DateTimeOffset>("CompletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("completed_at");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<bool>("RanInConsultantMode")
+                        .HasColumnType("boolean")
+                        .HasColumnName("ran_in_consultant_mode");
+
+                    b.Property<double>("RecommendedConfidence")
+                        .HasColumnType("double precision")
+                        .HasColumnName("recommended_confidence");
+
+                    b.Property<string>("RecommendedPresetId")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("recommended_preset_id");
+
+                    b.Property<int>("RunByUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("run_by_user_id");
+
+                    b.Property<DateTimeOffset>("StartedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("started_at");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_discovery_runs");
+
+                    b.HasIndex("AppliedPresetId")
+                        .HasDatabaseName("ix_discovery_runs_applied_preset_id");
+
+                    b.HasIndex("CompletedAt")
+                        .HasDatabaseName("ix_discovery_runs_completed_at");
+
+                    b.HasIndex("RunByUserId")
+                        .HasDatabaseName("ix_discovery_runs_run_by_user_id");
+
+                    b.ToTable("discovery_runs");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.DocumentEmbedding", b =>
                 {
                     b.Property<int>("Id")
