@@ -1762,6 +1762,147 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("bin_movements");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.BomRevision", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int?>("CreatedByUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("created_by_user_id");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<DateTimeOffset>("EffectiveDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("effective_date");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("notes");
+
+                    b.Property<int>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<int>("RevisionNumber")
+                        .HasColumnType("integer")
+                        .HasColumnName("revision_number");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_bom_revisions");
+
+                    b.HasIndex("PartId")
+                        .HasDatabaseName("ix_bom_revisions_part_id");
+
+                    b.HasIndex("PartId", "RevisionNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ix_bom_revisions_part_id_revision_number");
+
+                    b.ToTable("bom_revisions");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.BomRevisionEntry", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BomRevisionId")
+                        .HasColumnType("integer")
+                        .HasColumnName("bom_revision_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<int?>("LeadTimeDays")
+                        .HasColumnType("integer")
+                        .HasColumnName("lead_time_days");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("notes");
+
+                    b.Property<int?>("OperationId")
+                        .HasColumnType("integer")
+                        .HasColumnName("operation_id");
+
+                    b.Property<int>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("quantity");
+
+                    b.Property<string>("ReferenceDesignator")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("reference_designator");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer")
+                        .HasColumnName("sort_order");
+
+                    b.Property<int>("SourceType")
+                        .HasColumnType("integer")
+                        .HasColumnName("source_type");
+
+                    b.Property<string>("UnitOfMeasure")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("unit_of_measure");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_bom_revision_entries");
+
+                    b.HasIndex("BomRevisionId")
+                        .HasDatabaseName("ix_bom_revision_entries_bom_revision_id");
+
+                    b.HasIndex("PartId")
+                        .HasDatabaseName("ix_bom_revision_entries_part_id");
+
+                    b.ToTable("bom_revision_entries");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.CalibrationRecord", b =>
                 {
                     b.Property<int>("Id")
@@ -6637,6 +6778,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("board_position");
 
+                    b.Property<int?>("BomRevisionIdAtRelease")
+                        .HasColumnType("integer")
+                        .HasColumnName("bom_revision_id_at_release");
+
                     b.Property<DateTimeOffset?>("CompletedDate")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("completed_date");
@@ -6806,6 +6951,9 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasIndex("AssigneeId")
                         .HasDatabaseName("ix_jobs_assignee_id");
+
+                    b.HasIndex("BomRevisionIdAtRelease")
+                        .HasDatabaseName("ix_jobs_bom_revision_id_at_release");
 
                     b.HasIndex("CoverPhotoFileId")
                         .HasDatabaseName("ix_jobs_cover_photo_file_id");
@@ -9710,6 +9858,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
 
+                    b.Property<int?>("CurrentBomRevisionId")
+                        .HasColumnType("integer")
+                        .HasColumnName("current_bom_revision_id");
+
                     b.Property<string>("CustomFieldValues")
                         .HasColumnType("jsonb")
                         .HasColumnName("custom_field_values");
@@ -9893,6 +10045,9 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_parts");
+
+                    b.HasIndex("CurrentBomRevisionId")
+                        .HasDatabaseName("ix_parts_current_bom_revision_id");
 
                     b.HasIndex("PartNumber")
                         .IsUnique()
@@ -18321,6 +18476,39 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("ToLocation");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.BomRevision", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Part", "Part")
+                        .WithMany("BomRevisions")
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_bom_revisions__parts_part_id");
+
+                    b.Navigation("Part");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.BomRevisionEntry", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.BomRevision", "BomRevision")
+                        .WithMany("Entries")
+                        .HasForeignKey("BomRevisionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_bom_revision_entries_bom_revisions_bom_revision_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Part", "Part")
+                        .WithMany()
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_bom_revision_entries__parts_part_id");
+
+                    b.Navigation("BomRevision");
+
+                    b.Navigation("Part");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.CalibrationRecord", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.FileAttachment", "CertificateFile")
@@ -19191,6 +19379,12 @@ namespace QBEngineer.Data.Migrations
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Job", b =>
                 {
+                    b.HasOne("QBEngineer.Core.Entities.BomRevision", "BomRevisionAtRelease")
+                        .WithMany()
+                        .HasForeignKey("BomRevisionIdAtRelease")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_jobs_bom_revisions_bom_revision_id_at_release");
+
                     b.HasOne("QBEngineer.Core.Entities.FileAttachment", "CoverPhotoFile")
                         .WithMany()
                         .HasForeignKey("CoverPhotoFileId")
@@ -19240,6 +19434,8 @@ namespace QBEngineer.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_jobs__track_types_track_type_id");
+
+                    b.Navigation("BomRevisionAtRelease");
 
                     b.Navigation("CoverPhotoFile");
 
@@ -19949,6 +20145,12 @@ namespace QBEngineer.Data.Migrations
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Part", b =>
                 {
+                    b.HasOne("QBEngineer.Core.Entities.BomRevision", "CurrentBomRevision")
+                        .WithMany()
+                        .HasForeignKey("CurrentBomRevisionId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_parts_bom_revisions_current_bom_revision_id");
+
                     b.HasOne("QBEngineer.Core.Entities.Vendor", "PreferredVendor")
                         .WithMany()
                         .HasForeignKey("PreferredVendorId")
@@ -19975,6 +20177,8 @@ namespace QBEngineer.Data.Migrations
                         .HasForeignKey("ToolingAssetId")
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("fk_parts_assets_tooling_asset_id");
+
+                    b.Navigation("CurrentBomRevision");
 
                     b.Navigation("PreferredVendor");
 
@@ -21598,6 +21802,11 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Reservations");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.BomRevision", b =>
+                {
+                    b.Navigation("Entries");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.ChatMessage", b =>
                 {
                     b.Navigation("Mentions");
@@ -21793,6 +22002,8 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Alternates");
 
                     b.Navigation("BOMEntries");
+
+                    b.Navigation("BomRevisions");
 
                     b.Navigation("Operations");
 
