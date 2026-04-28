@@ -2050,6 +2050,140 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("capa_tasks");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.Capability", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Area")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)")
+                        .HasColumnName("area");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("code");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("description");
+
+                    b.Property<bool>("Enabled")
+                        .HasColumnType("boolean")
+                        .HasColumnName("enabled");
+
+                    b.Property<bool>("IsDefaultOn")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_default_on");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("RequiresRoles")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)")
+                        .HasColumnName("requires_roles");
+
+                    b.Property<uint>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_capabilities");
+
+                    b.HasIndex("Area")
+                        .HasDatabaseName("ix_capabilities_area");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_capabilities_code");
+
+                    b.ToTable("capabilities");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.CapabilityConfig", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CapabilityId")
+                        .HasColumnType("integer")
+                        .HasColumnName("capability_id");
+
+                    b.Property<string>("ConfigJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("config_json");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<uint>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<int>("SchemaVersion")
+                        .HasColumnType("integer")
+                        .HasColumnName("schema_version");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_capability_configs");
+
+                    b.HasIndex("CapabilityId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_capability_configs_capability_id");
+
+                    b.ToTable("capability_configs");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.ChatMessage", b =>
                 {
                     b.Property<int>("Id")
@@ -18554,6 +18688,18 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Capa");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.CapabilityConfig", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Capability", "Capability")
+                        .WithMany("Configs")
+                        .HasForeignKey("CapabilityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_capability_configs_capabilities_capability_id");
+
+                    b.Navigation("Capability");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.ChatMessage", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.ChatRoom", "ChatRoom")
@@ -21805,6 +21951,11 @@ namespace QBEngineer.Data.Migrations
             modelBuilder.Entity("QBEngineer.Core.Entities.BomRevision", b =>
                 {
                     b.Navigation("Entries");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.Capability", b =>
+                {
+                    b.Navigation("Configs");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.ChatMessage", b =>
