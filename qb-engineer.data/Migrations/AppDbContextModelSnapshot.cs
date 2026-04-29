@@ -3564,6 +3564,218 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("corrective_actions");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.CostCalculation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CalculatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("calculated_at");
+
+                    b.Property<int?>("CalculatedBy")
+                        .HasColumnType("integer")
+                        .HasColumnName("calculated_by");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<int>("EntityId")
+                        .HasColumnType("integer")
+                        .HasColumnName("entity_id");
+
+                    b.Property<string>("EntityType")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("entity_type");
+
+                    b.Property<bool>("IsCurrent")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_current");
+
+                    b.Property<int>("ProfileId")
+                        .HasColumnType("integer")
+                        .HasColumnName("profile_id");
+
+                    b.Property<int>("ProfileVersion")
+                        .HasColumnType("integer")
+                        .HasColumnName("profile_version");
+
+                    b.Property<decimal>("ResultAmount")
+                        .HasColumnType("decimal(18,4)")
+                        .HasColumnName("result_amount");
+
+                    b.Property<string>("ResultBreakdown")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("result_breakdown");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_cost_calculations");
+
+                    b.HasIndex("IsCurrent")
+                        .HasDatabaseName("ix_cost_calculations_is_current");
+
+                    b.HasIndex("ProfileId")
+                        .HasDatabaseName("ix_cost_calculations_profile_id");
+
+                    b.HasIndex("EntityType", "EntityId")
+                        .HasDatabaseName("ix_cost_calculations_entity_type_entity_id");
+
+                    b.ToTable("cost_calculations");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.CostCalculationInputs", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CostCalculationId")
+                        .HasColumnType("integer")
+                        .HasColumnName("cost_calculation_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("CustomInputs")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("custom_inputs");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<decimal?>("DirectLaborCost")
+                        .HasColumnType("decimal(18,4)")
+                        .HasColumnName("direct_labor_cost");
+
+                    b.Property<decimal?>("DirectLaborHours")
+                        .HasColumnType("decimal(10,2)")
+                        .HasColumnName("direct_labor_hours");
+
+                    b.Property<decimal?>("DirectMaterialCost")
+                        .HasColumnType("decimal(18,4)")
+                        .HasColumnName("direct_material_cost");
+
+                    b.Property<decimal?>("MachineHours")
+                        .HasColumnType("decimal(10,2)")
+                        .HasColumnName("machine_hours");
+
+                    b.Property<decimal?>("OverheadAmount")
+                        .HasColumnType("decimal(18,4)")
+                        .HasColumnName("overhead_amount");
+
+                    b.Property<decimal?>("OverheadRatePct")
+                        .HasColumnType("decimal(7,4)")
+                        .HasColumnName("overhead_rate_pct");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_cost_calculation_inputs");
+
+                    b.HasIndex("CostCalculationId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_cost_calculation_inputs_cost_calculation_id");
+
+                    b.ToTable("cost_calculation_inputs");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.CostingProfile", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("code");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("DepartmentalRates")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("departmental_rates");
+
+                    b.Property<DateOnly>("EffectiveFrom")
+                        .HasColumnType("date")
+                        .HasColumnName("effective_from");
+
+                    b.Property<DateOnly?>("EffectiveTo")
+                        .HasColumnType("date")
+                        .HasColumnName("effective_to");
+
+                    b.Property<decimal?>("FlatRatePct")
+                        .HasColumnType("decimal(7,4)")
+                        .HasColumnName("flat_rate_pct");
+
+                    b.Property<string>("Mode")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)")
+                        .HasColumnName("mode");
+
+                    b.Property<string>("Pools")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("pools");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_costing_profiles");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_costing_profiles_code");
+
+                    b.ToTable("costing_profiles");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.CreditHold", b =>
                 {
                     b.Property<int>("Id")
@@ -5510,6 +5722,77 @@ namespace QBEngineer.Data.Migrations
                         .HasDatabaseName("ix_entity_notes_entity_type_entity_id");
 
                     b.ToTable("entity_notes", (string)null);
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.EntityReadinessValidator", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("DisplayNameKey")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)")
+                        .HasColumnName("display_name_key");
+
+                    b.Property<string>("EntityType")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("entity_type");
+
+                    b.Property<bool>("IsSeedData")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_seed_data");
+
+                    b.Property<string>("MissingMessageKey")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)")
+                        .HasColumnName("missing_message_key");
+
+                    b.Property<string>("Predicate")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("predicate");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<string>("ValidatorId")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("validator_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_entity_readiness_validators");
+
+                    b.HasIndex("EntityType")
+                        .HasDatabaseName("ix_entity_readiness_validators_entity_type");
+
+                    b.HasIndex("EntityType", "ValidatorId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_entity_readiness_validators_entity_type_validator_id");
+
+                    b.ToTable("entity_readiness_validators");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Event", b =>
@@ -10090,6 +10373,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("current_bom_revision_id");
 
+                    b.Property<int?>("CurrentCostCalculationId")
+                        .HasColumnType("integer")
+                        .HasColumnName("current_cost_calculation_id");
+
                     b.Property<string>("CustomFieldValues")
                         .HasColumnType("jsonb")
                         .HasColumnName("custom_field_values");
@@ -10161,6 +10448,10 @@ namespace QBEngineer.Data.Migrations
                     b.Property<int?>("LotSizingRule")
                         .HasColumnType("integer")
                         .HasColumnName("lot_sizing_rule");
+
+                    b.Property<decimal?>("ManualCostOverride")
+                        .HasColumnType("decimal(18,4)")
+                        .HasColumnName("manual_cost_override");
 
                     b.Property<string>("Material")
                         .HasMaxLength(200)
@@ -10276,6 +10567,9 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasIndex("CurrentBomRevisionId")
                         .HasDatabaseName("ix_parts_current_bom_revision_id");
+
+                    b.HasIndex("CurrentCostCalculationId")
+                        .HasDatabaseName("ix_parts_current_cost_calculation_id");
 
                     b.HasIndex("PartNumber")
                         .IsUnique()
@@ -18118,6 +18412,208 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("work_center_shifts");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.WorkflowDefinition", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("DefaultMode")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)")
+                        .HasColumnName("default_mode");
+
+                    b.Property<string>("DefinitionId")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("definition_id");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("EntityType")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("entity_type");
+
+                    b.Property<string>("ExpressTemplateComponent")
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)")
+                        .HasColumnName("express_template_component");
+
+                    b.Property<bool>("IsSeedData")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_seed_data");
+
+                    b.Property<string>("StepsJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("steps_json");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_workflow_definitions");
+
+                    b.HasIndex("DefinitionId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_workflow_definitions_definition_id");
+
+                    b.HasIndex("EntityType")
+                        .HasDatabaseName("ix_workflow_definitions_entity_type");
+
+                    b.ToTable("workflow_definitions");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.WorkflowRun", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset?>("AbandonedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("abandoned_at");
+
+                    b.Property<string>("AbandonedReason")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("abandoned_reason");
+
+                    b.Property<DateTimeOffset?>("CompletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("completed_at");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("CurrentStepId")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("current_step_id");
+
+                    b.Property<string>("DefinitionId")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("definition_id");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<int>("EntityId")
+                        .HasColumnType("integer")
+                        .HasColumnName("entity_id");
+
+                    b.Property<string>("EntityType")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("entity_type");
+
+                    b.Property<DateTimeOffset>("LastActivityAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_activity_at");
+
+                    b.Property<string>("Mode")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)")
+                        .HasColumnName("mode");
+
+                    b.Property<DateTimeOffset>("StartedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("started_at");
+
+                    b.Property<int>("StartedByUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("started_by_user_id");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("Version")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.HasKey("Id")
+                        .HasName("pk_workflow_runs");
+
+                    b.HasIndex("DefinitionId")
+                        .HasDatabaseName("ix_workflow_runs_definition_id");
+
+                    b.HasIndex("LastActivityAt")
+                        .HasDatabaseName("ix_workflow_runs_last_activity_at");
+
+                    b.HasIndex("StartedByUserId")
+                        .HasDatabaseName("ix_workflow_runs_started_by_user_id");
+
+                    b.HasIndex("EntityType", "EntityId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_workflow_runs_entity_type_entity_id");
+
+                    b.ToTable("workflow_runs");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.WorkflowRunEntity", b =>
+                {
+                    b.Property<int>("RunId")
+                        .HasColumnType("integer")
+                        .HasColumnName("run_id");
+
+                    b.Property<string>("EntityType")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("entity_type");
+
+                    b.Property<int>("EntityId")
+                        .HasColumnType("integer")
+                        .HasColumnName("entity_id");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("role");
+
+                    b.HasKey("RunId", "EntityType", "EntityId")
+                        .HasName("pk_workflow_run_entities");
+
+                    b.HasIndex("EntityType", "EntityId")
+                        .HasDatabaseName("ix_workflow_run_entities_entity_type_entity_id");
+
+                    b.ToTable("workflow_run_entities");
+                });
+
             modelBuilder.Entity("QBEngineer.Data.Context.ApplicationUser", b =>
                 {
                     b.Property<int>("Id")
@@ -19078,6 +19574,30 @@ namespace QBEngineer.Data.Migrations
                         .HasForeignKey("VerifiedById")
                         .OnDelete(DeleteBehavior.Restrict)
                         .HasConstraintName("fk_corrective_actions__asp_net_users_verified_by_id");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.CostCalculation", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.CostingProfile", "Profile")
+                        .WithMany()
+                        .HasForeignKey("ProfileId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_cost_calculations__costing_profiles_profile_id");
+
+                    b.Navigation("Profile");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.CostCalculationInputs", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.CostCalculation", "CostCalculation")
+                        .WithOne("Inputs")
+                        .HasForeignKey("QBEngineer.Core.Entities.CostCalculationInputs", "CostCalculationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_cost_calculation_inputs_cost_calculations_cost_calculation_~");
+
+                    b.Navigation("CostCalculation");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.CreditHold", b =>
@@ -20391,6 +20911,12 @@ namespace QBEngineer.Data.Migrations
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("fk_parts_bom_revisions_current_bom_revision_id");
 
+                    b.HasOne("QBEngineer.Core.Entities.CostCalculation", "CurrentCostCalculation")
+                        .WithMany()
+                        .HasForeignKey("CurrentCostCalculationId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_parts_cost_calculations_current_cost_calculation_id");
+
                     b.HasOne("QBEngineer.Core.Entities.Vendor", "PreferredVendor")
                         .WithMany()
                         .HasForeignKey("PreferredVendorId")
@@ -20419,6 +20945,8 @@ namespace QBEngineer.Data.Migrations
                         .HasConstraintName("fk_parts_assets_tooling_asset_id");
 
                     b.Navigation("CurrentBomRevision");
+
+                    b.Navigation("CurrentCostCalculation");
 
                     b.Navigation("PreferredVendor");
 
@@ -21994,6 +22522,18 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("WorkCenter");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.WorkflowRunEntity", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.WorkflowRun", "Run")
+                        .WithMany("RunEntities")
+                        .HasForeignKey("RunId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_workflow_run_entities_workflow_runs_run_id");
+
+                    b.Navigation("Run");
+                });
+
             modelBuilder.Entity("QBEngineer.Data.Context.ApplicationUser", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.RoleTemplate", "RoleTemplate")
@@ -22086,6 +22626,11 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("RelatedNcrs");
 
                     b.Navigation("Tasks");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.CostCalculation", b =>
+                {
+                    b.Navigation("Inputs");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Customer", b =>
@@ -22474,6 +23019,11 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Operations");
 
                     b.Navigation("Shifts");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.WorkflowRun", b =>
+                {
+                    b.Navigation("RunEntities");
                 });
 #pragma warning restore 612, 618
         }
