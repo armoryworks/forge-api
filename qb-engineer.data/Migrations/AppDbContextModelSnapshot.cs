@@ -17780,6 +17780,161 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("vendors");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.VendorPart", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Certifications")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("certifications");
+
+                    b.Property<string>("CountryOfOrigin")
+                        .HasMaxLength(2)
+                        .HasColumnType("character varying(2)")
+                        .HasColumnName("country_of_origin");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("HtsCode")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("hts_code");
+
+                    b.Property<bool>("IsApproved")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_approved");
+
+                    b.Property<bool>("IsPreferred")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_preferred");
+
+                    b.Property<DateTimeOffset?>("LastQuotedDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_quoted_date");
+
+                    b.Property<int?>("LeadTimeDays")
+                        .HasColumnType("integer")
+                        .HasColumnName("lead_time_days");
+
+                    b.Property<decimal?>("MinOrderQty")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("min_order_qty");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("notes");
+
+                    b.Property<decimal?>("PackSize")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("pack_size");
+
+                    b.Property<int>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<int>("VendorId")
+                        .HasColumnType("integer")
+                        .HasColumnName("vendor_id");
+
+                    b.Property<string>("VendorMpn")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("vendor_mpn");
+
+                    b.Property<string>("VendorPartNumber")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("vendor_part_number");
+
+                    b.HasKey("Id")
+                        .HasName("pk_vendor_parts");
+
+                    b.HasIndex("PartId")
+                        .HasDatabaseName("ix_vendor_parts_part_id");
+
+                    b.HasIndex("VendorId", "PartId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_vendor_parts_vendor_id_part_id");
+
+                    b.ToTable("vendor_parts");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.VendorPartPriceTier", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("character varying(3)")
+                        .HasColumnName("currency");
+
+                    b.Property<DateTimeOffset>("EffectiveFrom")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("effective_from");
+
+                    b.Property<DateTimeOffset?>("EffectiveTo")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("effective_to");
+
+                    b.Property<decimal>("MinQuantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("min_quantity");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("notes");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("unit_price");
+
+                    b.Property<int>("VendorPartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("vendor_part_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_vendor_part_price_tiers");
+
+                    b.HasIndex("VendorPartId", "EffectiveFrom")
+                        .HasDatabaseName("ix_vendor_part_price_tiers_vendor_part_id_effective_from");
+
+                    b.HasIndex("VendorPartId", "MinQuantity")
+                        .HasDatabaseName("ix_vendor_part_price_tiers_vendor_part_id_min_quantity");
+
+                    b.ToTable("vendor_part_price_tiers");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.VendorScorecard", b =>
                 {
                     b.Property<int>("Id")
@@ -22456,6 +22611,39 @@ namespace QBEngineer.Data.Migrations
                         .HasConstraintName("fk_user_scan_identifiers__asp_net_users_user_id");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.VendorPart", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Part", "Part")
+                        .WithMany()
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_vendor_parts_parts_part_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Vendor", "Vendor")
+                        .WithMany()
+                        .HasForeignKey("VendorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_vendor_parts_vendors_vendor_id");
+
+                    b.Navigation("Part");
+
+                    b.Navigation("Vendor");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.VendorPartPriceTier", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.VendorPart", "VendorPart")
+                        .WithMany("PriceTiers")
+                        .HasForeignKey("VendorPartId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_vendor_part_price_tiers_vendor_parts_vendor_part_id");
+
+                    b.Navigation("VendorPart");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.VendorScorecard", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.Vendor", "Vendor")
@@ -23065,6 +23253,11 @@ namespace QBEngineer.Data.Migrations
             modelBuilder.Entity("QBEngineer.Core.Entities.Vendor", b =>
                 {
                     b.Navigation("PurchaseOrders");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.VendorPart", b =>
+                {
+                    b.Navigation("PriceTiers");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.WbsElement", b =>
