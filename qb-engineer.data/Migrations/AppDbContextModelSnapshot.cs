@@ -10394,9 +10394,8 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnName("demand_fence_days");
 
                     b.Property<string>("Description")
-                        .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
                         .HasColumnName("description");
 
                     b.Property<bool>("ExcludeFromAutoPo")
@@ -10475,6 +10474,12 @@ namespace QBEngineer.Data.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
                         .HasColumnName("mold_tool_ref");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)")
+                        .HasColumnName("name");
 
                     b.Property<decimal?>("OrderMultiple")
                         .HasPrecision(18, 4)
@@ -10570,6 +10575,9 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasIndex("CurrentCostCalculationId")
                         .HasDatabaseName("ix_parts_current_cost_calculation_id");
+
+                    b.HasIndex("Name")
+                        .HasDatabaseName("ix_parts_name");
 
                     b.HasIndex("PartNumber")
                         .IsUnique()
