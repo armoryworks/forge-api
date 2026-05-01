@@ -18535,7 +18535,11 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("text")
                         .HasColumnName("deleted_by");
 
-                    b.Property<int>("EntityId")
+                    b.Property<string>("DraftPayload")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("draft_payload");
+
+                    b.Property<int?>("EntityId")
                         .HasColumnType("integer")
                         .HasColumnName("entity_id");
 
@@ -18587,7 +18591,8 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasIndex("EntityType", "EntityId")
                         .IsUnique()
-                        .HasDatabaseName("ix_workflow_runs_entity_type_entity_id");
+                        .HasDatabaseName("ix_workflow_runs_entity_type_entity_id")
+                        .HasFilter("\"entity_id\" IS NOT NULL");
 
                     b.ToTable("workflow_runs");
                 });
