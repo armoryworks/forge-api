@@ -10488,10 +10488,6 @@ namespace QBEngineer.Data.Migrations
                         .HasDefaultValue(false)
                         .HasColumnName("is_mrp_planned");
 
-                    b.Property<bool>("IsSerialTracked")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_serial_tracked");
-
                     b.Property<int?>("ItemKindId")
                         .HasColumnType("integer")
                         .HasColumnName("item_kind_id");
@@ -10523,11 +10519,6 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("manufacturer_part_number");
 
-                    b.Property<string>("Material")
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)")
-                        .HasColumnName("material");
-
                     b.Property<int?>("MaterialSpecId")
                         .HasColumnType("integer")
                         .HasColumnName("material_spec_id");
@@ -10544,11 +10535,6 @@ namespace QBEngineer.Data.Migrations
                         .HasPrecision(18, 4)
                         .HasColumnType("numeric(18,4)")
                         .HasColumnName("minimum_order_quantity");
-
-                    b.Property<string>("MoldToolRef")
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)")
-                        .HasColumnName("mold_tool_ref");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -10570,10 +10556,6 @@ namespace QBEngineer.Data.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)")
                         .HasColumnName("part_number");
-
-                    b.Property<int>("PartType")
-                        .HasColumnType("integer")
-                        .HasColumnName("part_type");
 
                     b.Property<int?>("PlanningFenceDays")
                         .HasColumnType("integer")
