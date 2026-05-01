@@ -10370,6 +10370,11 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("character varying(2)")
                         .HasColumnName("abc_class");
 
+                    b.Property<string>("BackflushPolicy")
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)")
+                        .HasColumnName("backflush_policy");
+
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
@@ -10385,6 +10390,10 @@ namespace QBEngineer.Data.Migrations
                     b.Property<string>("CustomFieldValues")
                         .HasColumnType("jsonb")
                         .HasColumnName("custom_field_values");
+
+                    b.Property<int?>("DefaultBinId")
+                        .HasColumnType("integer")
+                        .HasColumnName("default_bin_id");
 
                     b.Property<DateTimeOffset?>("DeletedAt")
                         .HasColumnType("timestamp with time zone")
@@ -10402,6 +10411,11 @@ namespace QBEngineer.Data.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("character varying(2000)")
                         .HasColumnName("description");
+
+                    b.Property<string>("DimensionDisplayUnit")
+                        .HasMaxLength(8)
+                        .HasColumnType("character varying(8)")
+                        .HasColumnName("dimension_display_unit");
 
                     b.Property<bool>("ExcludeFromAutoPo")
                         .HasColumnType("boolean")
@@ -10427,6 +10441,21 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("numeric(18,4)")
                         .HasColumnName("fixed_order_quantity");
 
+                    b.Property<string>("HazmatClass")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("hazmat_class");
+
+                    b.Property<decimal?>("HeightMm")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("height_mm");
+
+                    b.Property<string>("HtsCode")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("hts_code");
+
                     b.Property<int>("InspectionFrequency")
                         .HasColumnType("integer")
                         .HasColumnName("inspection_frequency");
@@ -10440,6 +10469,18 @@ namespace QBEngineer.Data.Migrations
                         .HasMaxLength(32)
                         .HasColumnType("character varying(32)")
                         .HasColumnName("inventory_class");
+
+                    b.Property<bool>("IsConfigurable")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_configurable");
+
+                    b.Property<bool>("IsKit")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_kit");
 
                     b.Property<bool>("IsMrpPlanned")
                         .ValueGeneratedOnAdd()
@@ -10458,6 +10499,11 @@ namespace QBEngineer.Data.Migrations
                     b.Property<int?>("LeadTimeDays")
                         .HasColumnType("integer")
                         .HasColumnName("lead_time_days");
+
+                    b.Property<decimal?>("LengthMm")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("length_mm");
 
                     b.Property<int?>("LotSizingRule")
                         .HasColumnType("integer")
@@ -10481,6 +10527,10 @@ namespace QBEngineer.Data.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)")
                         .HasColumnName("material");
+
+                    b.Property<int?>("MaterialSpecId")
+                        .HasColumnType("integer")
+                        .HasColumnName("material_spec_id");
 
                     b.Property<int?>("MinOrderQty")
                         .HasColumnType("integer")
@@ -10582,6 +10632,14 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("sales_uom_id");
 
+                    b.Property<int?>("ShelfLifeDays")
+                        .HasColumnType("integer")
+                        .HasColumnName("shelf_life_days");
+
+                    b.Property<int?>("SourcePartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("source_part_id");
+
                     b.Property<int>("Status")
                         .HasColumnType("integer")
                         .HasColumnName("status");
@@ -10604,6 +10662,35 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
 
+                    b.Property<int?>("ValuationClassId")
+                        .HasColumnType("integer")
+                        .HasColumnName("valuation_class_id");
+
+                    b.Property<string>("VolumeDisplayUnit")
+                        .HasMaxLength(8)
+                        .HasColumnType("character varying(8)")
+                        .HasColumnName("volume_display_unit");
+
+                    b.Property<decimal?>("VolumeMl")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("volume_ml");
+
+                    b.Property<string>("WeightDisplayUnit")
+                        .HasMaxLength(8)
+                        .HasColumnType("character varying(8)")
+                        .HasColumnName("weight_display_unit");
+
+                    b.Property<decimal?>("WeightEach")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("weight_each");
+
+                    b.Property<decimal?>("WidthMm")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("width_mm");
+
                     b.HasKey("Id")
                         .HasName("pk_parts");
 
@@ -10613,11 +10700,17 @@ namespace QBEngineer.Data.Migrations
                     b.HasIndex("CurrentCostCalculationId")
                         .HasDatabaseName("ix_parts_current_cost_calculation_id");
 
+                    b.HasIndex("DefaultBinId")
+                        .HasDatabaseName("ix_parts_default_bin_id");
+
                     b.HasIndex("ItemKindId")
                         .HasDatabaseName("ix_parts_item_kind_id");
 
                     b.HasIndex("ManufacturerPartNumber")
                         .HasDatabaseName("ix_parts_manufacturer_part_number");
+
+                    b.HasIndex("MaterialSpecId")
+                        .HasDatabaseName("ix_parts_material_spec_id");
 
                     b.HasIndex("Name")
                         .HasDatabaseName("ix_parts_name");
@@ -10635,11 +10728,17 @@ namespace QBEngineer.Data.Migrations
                     b.HasIndex("SalesUomId")
                         .HasDatabaseName("ix_parts_sales_uom_id");
 
+                    b.HasIndex("SourcePartId")
+                        .HasDatabaseName("ix_parts_source_part_id");
+
                     b.HasIndex("StockUomId")
                         .HasDatabaseName("ix_parts_stock_uom_id");
 
                     b.HasIndex("ToolingAssetId")
                         .HasDatabaseName("ix_parts_tooling_asset_id");
+
+                    b.HasIndex("ValuationClassId")
+                        .HasDatabaseName("ix_parts_valuation_class_id");
 
                     b.HasIndex("ProcurementSource", "InventoryClass")
                         .HasDatabaseName("ix_parts_procurement_source_inventory_class");
@@ -21131,11 +21230,23 @@ namespace QBEngineer.Data.Migrations
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("fk_parts_cost_calculations_current_cost_calculation_id");
 
+                    b.HasOne("QBEngineer.Core.Entities.StorageLocation", "DefaultBin")
+                        .WithMany()
+                        .HasForeignKey("DefaultBinId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_parts__storage_locations_default_bin_id");
+
                     b.HasOne("QBEngineer.Core.Entities.ReferenceData", "ItemKind")
                         .WithMany()
                         .HasForeignKey("ItemKindId")
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("fk_parts__reference_data_item_kind_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.ReferenceData", "MaterialSpec")
+                        .WithMany()
+                        .HasForeignKey("MaterialSpecId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_parts__reference_data_material_spec_id");
 
                     b.HasOne("QBEngineer.Core.Entities.Vendor", "PreferredVendor")
                         .WithMany()
@@ -21153,6 +21264,12 @@ namespace QBEngineer.Data.Migrations
                         .HasForeignKey("SalesUomId")
                         .HasConstraintName("fk_parts__units_of_measure_sales_uom_id");
 
+                    b.HasOne("QBEngineer.Core.Entities.Part", null)
+                        .WithMany()
+                        .HasForeignKey("SourcePartId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_parts_parts_source_part_id");
+
                     b.HasOne("QBEngineer.Core.Entities.UnitOfMeasure", "StockUom")
                         .WithMany()
                         .HasForeignKey("StockUomId")
@@ -21164,11 +21281,21 @@ namespace QBEngineer.Data.Migrations
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("fk_parts_assets_tooling_asset_id");
 
+                    b.HasOne("QBEngineer.Core.Entities.ReferenceData", "ValuationClass")
+                        .WithMany()
+                        .HasForeignKey("ValuationClassId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_parts__reference_data_valuation_class_id");
+
                     b.Navigation("CurrentBomRevision");
 
                     b.Navigation("CurrentCostCalculation");
 
+                    b.Navigation("DefaultBin");
+
                     b.Navigation("ItemKind");
+
+                    b.Navigation("MaterialSpec");
 
                     b.Navigation("PreferredVendor");
 
@@ -21179,6 +21306,8 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("StockUom");
 
                     b.Navigation("ToolingAsset");
+
+                    b.Navigation("ValuationClass");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.PartAlternate", b =>
