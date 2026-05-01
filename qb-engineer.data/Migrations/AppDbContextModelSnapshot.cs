@@ -10365,6 +10365,11 @@ namespace QBEngineer.Data.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("AbcClass")
+                        .HasMaxLength(2)
+                        .HasColumnType("character varying(2)")
+                        .HasColumnName("abc_class");
+
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
@@ -10430,6 +10435,12 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("inspection_skip_after_n");
 
+                    b.Property<string>("InventoryClass")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("inventory_class");
+
                     b.Property<bool>("IsMrpPlanned")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
@@ -10439,6 +10450,10 @@ namespace QBEngineer.Data.Migrations
                     b.Property<bool>("IsSerialTracked")
                         .HasColumnType("boolean")
                         .HasColumnName("is_serial_tracked");
+
+                    b.Property<int?>("ItemKindId")
+                        .HasColumnType("integer")
+                        .HasColumnName("item_kind_id");
 
                     b.Property<int?>("LeadTimeDays")
                         .HasColumnType("integer")
@@ -10451,6 +10466,16 @@ namespace QBEngineer.Data.Migrations
                     b.Property<decimal?>("ManualCostOverride")
                         .HasColumnType("decimal(18,4)")
                         .HasColumnName("manual_cost_override");
+
+                    b.Property<string>("ManufacturerName")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("manufacturer_name");
+
+                    b.Property<string>("ManufacturerPartNumber")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("manufacturer_part_number");
 
                     b.Property<string>("Material")
                         .HasMaxLength(200)
@@ -10508,6 +10533,12 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("preferred_vendor_id");
 
+                    b.Property<string>("ProcurementSource")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("procurement_source");
+
                     b.Property<string>("Provider")
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)")
@@ -10563,6 +10594,12 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("tooling_asset_id");
 
+                    b.Property<string>("TraceabilityType")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)")
+                        .HasColumnName("traceability_type");
+
                     b.Property<DateTimeOffset>("UpdatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
@@ -10575,6 +10612,12 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasIndex("CurrentCostCalculationId")
                         .HasDatabaseName("ix_parts_current_cost_calculation_id");
+
+                    b.HasIndex("ItemKindId")
+                        .HasDatabaseName("ix_parts_item_kind_id");
+
+                    b.HasIndex("ManufacturerPartNumber")
+                        .HasDatabaseName("ix_parts_manufacturer_part_number");
 
                     b.HasIndex("Name")
                         .HasDatabaseName("ix_parts_name");
@@ -10597,6 +10640,9 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasIndex("ToolingAssetId")
                         .HasDatabaseName("ix_parts_tooling_asset_id");
+
+                    b.HasIndex("ProcurementSource", "InventoryClass")
+                        .HasDatabaseName("ix_parts_procurement_source_inventory_class");
 
                     b.ToTable("parts");
                 });
@@ -20930,6 +20976,12 @@ namespace QBEngineer.Data.Migrations
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("fk_parts_cost_calculations_current_cost_calculation_id");
 
+                    b.HasOne("QBEngineer.Core.Entities.ReferenceData", "ItemKind")
+                        .WithMany()
+                        .HasForeignKey("ItemKindId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_parts__reference_data_item_kind_id");
+
                     b.HasOne("QBEngineer.Core.Entities.Vendor", "PreferredVendor")
                         .WithMany()
                         .HasForeignKey("PreferredVendorId")
@@ -20960,6 +21012,8 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("CurrentBomRevision");
 
                     b.Navigation("CurrentCostCalculation");
+
+                    b.Navigation("ItemKind");
 
                     b.Navigation("PreferredVendor");
 
