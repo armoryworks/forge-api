@@ -10487,10 +10487,6 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("item_kind_id");
 
-                    b.Property<int?>("LeadTimeDays")
-                        .HasColumnType("integer")
-                        .HasColumnName("lead_time_days");
-
                     b.Property<decimal?>("LengthMm")
                         .HasPrecision(18, 4)
                         .HasColumnType("numeric(18,4)")
@@ -10507,10 +10503,6 @@ namespace QBEngineer.Data.Migrations
                     b.Property<int?>("MaterialSpecId")
                         .HasColumnType("integer")
                         .HasColumnName("material_spec_id");
-
-                    b.Property<int?>("MinOrderQty")
-                        .HasColumnType("integer")
-                        .HasColumnName("min_order_qty");
 
                     b.Property<decimal?>("MinStockThreshold")
                         .HasColumnType("numeric")
@@ -10531,10 +10523,6 @@ namespace QBEngineer.Data.Migrations
                         .HasPrecision(18, 4)
                         .HasColumnType("numeric(18,4)")
                         .HasColumnName("order_multiple");
-
-                    b.Property<int?>("PackSize")
-                        .HasColumnType("integer")
-                        .HasColumnName("pack_size");
 
                     b.Property<string>("PartNumber")
                         .IsRequired()
