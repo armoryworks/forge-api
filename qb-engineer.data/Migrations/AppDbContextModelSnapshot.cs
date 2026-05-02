@@ -10426,11 +10426,6 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("external_id");
 
-                    b.Property<string>("ExternalPartNumber")
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)")
-                        .HasColumnName("external_part_number");
-
                     b.Property<string>("ExternalRef")
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
@@ -10508,16 +10503,6 @@ namespace QBEngineer.Data.Migrations
                     b.Property<decimal?>("ManualCostOverride")
                         .HasColumnType("decimal(18,4)")
                         .HasColumnName("manual_cost_override");
-
-                    b.Property<string>("ManufacturerName")
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)")
-                        .HasColumnName("manufacturer_name");
-
-                    b.Property<string>("ManufacturerPartNumber")
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)")
-                        .HasColumnName("manufacturer_part_number");
 
                     b.Property<int?>("MaterialSpecId")
                         .HasColumnType("integer")
@@ -10687,9 +10672,6 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasIndex("ItemKindId")
                         .HasDatabaseName("ix_parts_item_kind_id");
-
-                    b.HasIndex("ManufacturerPartNumber")
-                        .HasDatabaseName("ix_parts_manufacturer_part_number");
 
                     b.HasIndex("MaterialSpecId")
                         .HasDatabaseName("ix_parts_material_spec_id");
@@ -17953,6 +17935,11 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("lead_time_days");
 
+                    b.Property<string>("ManufacturerName")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("manufacturer_name");
+
                     b.Property<decimal?>("MinOrderQty")
                         .HasPrecision(18, 4)
                         .HasColumnType("numeric(18,4)")
@@ -17995,6 +17982,9 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasIndex("PartId")
                         .HasDatabaseName("ix_vendor_parts_part_id");
+
+                    b.HasIndex("VendorMpn")
+                        .HasDatabaseName("ix_vendor_parts_vendor_mpn");
 
                     b.HasIndex("VendorId", "PartId")
                         .IsUnique()
