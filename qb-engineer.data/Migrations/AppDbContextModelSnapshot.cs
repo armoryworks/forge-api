@@ -5667,6 +5667,87 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("engineering_change_orders");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.EntityCapabilityRequirement", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CapabilityCode")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("capability_code");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("DisplayNameKey")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)")
+                        .HasColumnName("display_name_key");
+
+                    b.Property<string>("EntityType")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("entity_type");
+
+                    b.Property<bool>("IsSeedData")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_seed_data");
+
+                    b.Property<string>("MissingMessageKey")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)")
+                        .HasColumnName("missing_message_key");
+
+                    b.Property<string>("Predicate")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("predicate");
+
+                    b.Property<string>("RequirementId")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("requirement_id");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer")
+                        .HasColumnName("sort_order");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_entity_capability_requirements");
+
+                    b.HasIndex("EntityType")
+                        .HasDatabaseName("ix_entity_capability_requirements_entity_type");
+
+                    b.HasIndex("EntityType", "CapabilityCode", "RequirementId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_entity_capability_requirements_entity_type_capability_code_~");
+
+                    b.ToTable("entity_capability_requirements");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.EntityNote", b =>
                 {
                     b.Property<int>("Id")
