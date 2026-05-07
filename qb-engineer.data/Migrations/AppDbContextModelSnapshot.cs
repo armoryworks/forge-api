@@ -15319,9 +15319,18 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("break_minutes");
 
+                    b.Property<decimal>("CapacityHours")
+                        .HasPrecision(8, 2)
+                        .HasColumnType("numeric(8,2)")
+                        .HasColumnName("capacity_hours");
+
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
+
+                    b.Property<int?>("DaysOfWeekMask")
+                        .HasColumnType("integer")
+                        .HasColumnName("days_of_week_mask");
 
                     b.Property<DateTimeOffset?>("DeletedAt")
                         .HasColumnType("timestamp with time zone")
@@ -15350,6 +15359,11 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("numeric(8,2)")
                         .HasColumnName("net_hours");
 
+                    b.Property<decimal>("PremiumMultiplier")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)")
+                        .HasColumnName("premium_multiplier");
+
                     b.Property<TimeOnly>("StartTime")
                         .HasColumnType("time without time zone")
                         .HasColumnName("start_time");
@@ -15358,8 +15372,15 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
 
+                    b.Property<int?>("WorkingCalendarId")
+                        .HasColumnType("integer")
+                        .HasColumnName("working_calendar_id");
+
                     b.HasKey("Id")
                         .HasName("pk_shifts");
+
+                    b.HasIndex("WorkingCalendarId")
+                        .HasDatabaseName("ix_shifts_working_calendar_id");
 
                     b.ToTable("shifts");
                 });
@@ -22672,6 +22693,17 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Part");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.Shift", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.WorkingCalendar", "WorkingCalendar")
+                        .WithMany("Shifts")
+                        .HasForeignKey("WorkingCalendarId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasConstraintName("fk_shifts__working_calendars_working_calendar_id");
+
+                    b.Navigation("WorkingCalendar");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.ShiftAssignment", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.Shift", "Shift")
@@ -23775,6 +23807,8 @@ namespace QBEngineer.Data.Migrations
             modelBuilder.Entity("QBEngineer.Core.Entities.WorkingCalendar", b =>
                 {
                     b.Navigation("Holidays");
+
+                    b.Navigation("Shifts");
                 });
 #pragma warning restore 612, 618
         }
