@@ -12542,6 +12542,11 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("text")
                         .HasColumnName("deleted_by");
 
+                    b.Property<decimal?>("EstimatedFreight")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("estimated_freight");
+
                     b.Property<DateTimeOffset?>("ExpectedDeliveryDate")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("expected_delivery_date");
@@ -12555,6 +12560,20 @@ namespace QBEngineer.Data.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
                         .HasColumnName("external_ref");
+
+                    b.Property<decimal?>("FxRate")
+                        .HasPrecision(18, 8)
+                        .HasColumnType("numeric(18,8)")
+                        .HasColumnName("fx_rate");
+
+                    b.Property<string>("FxRateSource")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("fx_rate_source");
+
+                    b.Property<int>("Incoterm")
+                        .HasColumnType("integer")
+                        .HasColumnName("incoterm");
 
                     b.Property<bool>("IsBlanket")
                         .HasColumnType("boolean")
@@ -12579,6 +12598,14 @@ namespace QBEngineer.Data.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)")
                         .HasColumnName("provider");
+
+                    b.Property<string>("QuoteCurrency")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(3)
+                        .HasColumnType("character varying(3)")
+                        .HasDefaultValue("USD")
+                        .HasColumnName("quote_currency");
 
                     b.Property<DateTimeOffset?>("ReceivedDate")
                         .HasColumnType("timestamp with time zone")
@@ -13306,6 +13333,16 @@ namespace QBEngineer.Data.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<decimal?>("ActualFreight")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("actual_freight");
+
+                    b.Property<decimal?>("AllocatedFreight")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("allocated_freight");
+
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
@@ -13317,6 +13354,10 @@ namespace QBEngineer.Data.Migrations
                     b.Property<string>("DeletedBy")
                         .HasColumnType("text")
                         .HasColumnName("deleted_by");
+
+                    b.Property<int>("FreightAllocationMethod")
+                        .HasColumnType("integer")
+                        .HasColumnName("freight_allocation_method");
 
                     b.Property<DateTimeOffset?>("InspectedAt")
                         .HasColumnType("timestamp with time zone")
@@ -13360,6 +13401,11 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("numeric(18,4)")
                         .HasColumnName("quantity_received");
 
+                    b.Property<string>("ReceiptNumber")
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)")
+                        .HasColumnName("receipt_number");
+
                     b.Property<string>("ReceivedBy")
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)")
@@ -13378,6 +13424,9 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasIndex("PurchaseOrderLineId")
                         .HasDatabaseName("ix_receiving_records_purchase_order_line_id");
+
+                    b.HasIndex("ReceiptNumber")
+                        .HasDatabaseName("ix_receiving_records_receipt_number");
 
                     b.HasIndex("StorageLocationId")
                         .HasDatabaseName("ix_receiving_records_storage_location_id");
@@ -16483,6 +16532,70 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("system_settings");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.TariffRate", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CountryOfOrigin")
+                        .IsRequired()
+                        .HasMaxLength(2)
+                        .HasColumnType("character varying(2)")
+                        .HasColumnName("country_of_origin");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<DateOnly>("EffectiveFrom")
+                        .HasColumnType("date")
+                        .HasColumnName("effective_from");
+
+                    b.Property<DateOnly?>("EffectiveTo")
+                        .HasColumnType("date")
+                        .HasColumnName("effective_to");
+
+                    b.Property<string>("HtsCode")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("hts_code");
+
+                    b.Property<decimal>("RatePct")
+                        .HasPrecision(8, 4)
+                        .HasColumnType("numeric(8,4)")
+                        .HasColumnName("rate_pct");
+
+                    b.Property<string>("Source")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("source");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_tariff_rates");
+
+                    b.HasIndex("HtsCode", "CountryOfOrigin", "EffectiveFrom")
+                        .HasDatabaseName("ix_tariff_rates_hts_code_country_of_origin_effective_from");
+
+                    b.ToTable("tariff_rates");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.TaxDocument", b =>
                 {
                     b.Property<int>("Id")
@@ -18050,6 +18163,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("character varying(20)")
                         .HasColumnName("hts_code");
 
+                    b.Property<int>("Incoterm")
+                        .HasColumnType("integer")
+                        .HasColumnName("incoterm");
+
                     b.Property<bool>("IsApproved")
                         .HasColumnType("boolean")
                         .HasColumnName("is_approved");
@@ -18146,6 +18263,10 @@ namespace QBEngineer.Data.Migrations
                     b.Property<DateTimeOffset?>("EffectiveTo")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("effective_to");
+
+                    b.Property<bool>("FreightIncluded")
+                        .HasColumnType("boolean")
+                        .HasColumnName("freight_included");
 
                     b.Property<decimal>("MinQuantity")
                         .HasPrecision(18, 4)
