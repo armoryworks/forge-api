@@ -2629,6 +2629,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
 
+                    b.Property<int?>("WorkingCalendarId")
+                        .HasColumnType("integer")
+                        .HasColumnName("working_calendar_id");
+
                     b.HasKey("Id")
                         .HasName("pk_company_locations");
 
@@ -2639,6 +2643,9 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasIndex("State")
                         .HasDatabaseName("ix_company_locations_state");
+
+                    b.HasIndex("WorkingCalendarId")
+                        .HasDatabaseName("ix_company_locations_working_calendar_id");
 
                     b.ToTable("company_locations");
                 });
@@ -6862,6 +6869,49 @@ namespace QBEngineer.Data.Migrations
                         .HasDatabaseName("ix_gages_status");
 
                     b.ToTable("gages");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.Holiday", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date")
+                        .HasColumnName("date");
+
+                    b.Property<bool>("IsRecurring")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_recurring");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name");
+
+                    b.Property<DateOnly?>("ObservedDate")
+                        .HasColumnType("date")
+                        .HasColumnName("observed_date");
+
+                    b.Property<int>("WorkingCalendarId")
+                        .HasColumnType("integer")
+                        .HasColumnName("working_calendar_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_holidays");
+
+                    b.HasIndex("WorkingCalendarId", "Date")
+                        .HasDatabaseName("ix_holidays_working_calendar_id_date");
+
+                    b.HasIndex("WorkingCalendarId", "ObservedDate")
+                        .HasDatabaseName("ix_holidays_working_calendar_id_observed_date");
+
+                    b.ToTable("holidays");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.IdentityDocument", b =>
@@ -19021,6 +19071,70 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("workflow_run_entities");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.WorkingCalendar", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<bool>("IsDefault")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_default");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("TimeZone")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("time_zone");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<int>("WorkingDaysMask")
+                        .HasColumnType("integer")
+                        .HasColumnName("working_days_mask");
+
+                    b.HasKey("Id")
+                        .HasName("pk_working_calendars");
+
+                    b.HasIndex("IsDefault")
+                        .IsUnique()
+                        .HasDatabaseName("ix_working_calendars_is_default")
+                        .HasFilter("is_default = true");
+
+                    b.HasIndex("Name")
+                        .IsUnique()
+                        .HasDatabaseName("ix_working_calendars_name");
+
+                    b.ToTable("working_calendars");
+                });
+
             modelBuilder.Entity("QBEngineer.Data.Context.ApplicationUser", b =>
                 {
                     b.Property<int>("Id")
@@ -19802,6 +19916,17 @@ namespace QBEngineer.Data.Migrations
                         .HasConstraintName("fk_clock_events__operations_operation_id");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.CompanyLocation", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.WorkingCalendar", "WorkingCalendar")
+                        .WithMany()
+                        .HasForeignKey("WorkingCalendarId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_company_locations__working_calendars_working_calendar_id");
+
+                    b.Navigation("WorkingCalendar");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.ComplianceFormSubmission", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.FileAttachment", "FilledPdfFile")
@@ -20440,6 +20565,18 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Asset");
 
                     b.Navigation("Location");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.Holiday", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.WorkingCalendar", "WorkingCalendar")
+                        .WithMany("Holidays")
+                        .HasForeignKey("WorkingCalendarId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_holidays__working_calendars_working_calendar_id");
+
+                    b.Navigation("WorkingCalendar");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.IdentityDocument", b =>
@@ -23507,6 +23644,11 @@ namespace QBEngineer.Data.Migrations
             modelBuilder.Entity("QBEngineer.Core.Entities.WorkflowRun", b =>
                 {
                     b.Navigation("RunEntities");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.WorkingCalendar", b =>
+                {
+                    b.Navigation("Holidays");
                 });
 #pragma warning restore 612, 618
         }
