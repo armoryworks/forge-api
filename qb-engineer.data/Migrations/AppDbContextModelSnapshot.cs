@@ -8400,6 +8400,7 @@ namespace QBEngineer.Data.Migrations
                         .HasName("pk_leads");
 
                     b.HasIndex("ConvertedCustomerId")
+                        .IsUnique()
                         .HasDatabaseName("ix_leads_converted_customer_id");
 
                     b.ToTable("leads");
@@ -21104,8 +21105,8 @@ namespace QBEngineer.Data.Migrations
             modelBuilder.Entity("QBEngineer.Core.Entities.Lead", b =>
                 {
                     b.HasOne("QBEngineer.Core.Entities.Customer", "ConvertedCustomer")
-                        .WithMany()
-                        .HasForeignKey("ConvertedCustomerId")
+                        .WithOne("SourceLead")
+                        .HasForeignKey("QBEngineer.Core.Entities.Lead", "ConvertedCustomerId")
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("fk_leads_customers_converted_customer_id");
 
@@ -23425,6 +23426,8 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("RecurringOrders");
 
                     b.Navigation("SalesOrders");
+
+                    b.Navigation("SourceLead");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.CycleCount", b =>
