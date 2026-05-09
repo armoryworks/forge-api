@@ -8364,6 +8364,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("character varying(200)")
                         .HasColumnName("email");
 
+                    b.Property<int>("EngagementShape")
+                        .HasColumnType("integer")
+                        .HasColumnName("engagement_shape");
+
                     b.Property<DateTimeOffset?>("FollowUpDate")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("follow_up_date");
