@@ -10303,6 +10303,48 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("notifications");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.OAuthStateToken", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("expires_at");
+
+                    b.Property<string>("ProviderKey")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("provider_key");
+
+                    b.Property<string>("Token")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)")
+                        .HasColumnName("token");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_oauth_state_tokens");
+
+                    b.HasIndex("Token")
+                        .IsUnique()
+                        .HasDatabaseName("ix_oauth_state_tokens_token");
+
+                    b.HasIndex("UserId")
+                        .HasDatabaseName("ix_oauth_state_tokens_user_id");
+
+                    b.ToTable("oauth_state_tokens");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.Operation", b =>
                 {
                     b.Property<int>("Id")
