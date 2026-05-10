@@ -3377,6 +3377,102 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("contact_interactions");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.ContactOutreachPreferences", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("CallOptOut")
+                        .HasColumnType("boolean")
+                        .HasColumnName("call_opt_out");
+
+                    b.Property<DateTimeOffset?>("CallOptOutAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("call_opt_out_at");
+
+                    b.Property<string>("CallOptOutSource")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("call_opt_out_source");
+
+                    b.Property<int>("ContactId")
+                        .HasColumnType("integer")
+                        .HasColumnName("contact_id");
+
+                    b.Property<string>("CooldownNotes")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("cooldown_notes");
+
+                    b.Property<string>("CooldownReasonCode")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("cooldown_reason_code");
+
+                    b.Property<DateTimeOffset?>("CooldownUntil")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cooldown_until");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<bool>("EmailOptOut")
+                        .HasColumnType("boolean")
+                        .HasColumnName("email_opt_out");
+
+                    b.Property<DateTimeOffset?>("EmailOptOutAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("email_opt_out_at");
+
+                    b.Property<string>("EmailOptOutSource")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("email_opt_out_source");
+
+                    b.Property<bool>("SmsOptOut")
+                        .HasColumnType("boolean")
+                        .HasColumnName("sms_opt_out");
+
+                    b.Property<DateTimeOffset?>("SmsOptOutAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("sms_opt_out_at");
+
+                    b.Property<string>("SmsOptOutSource")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("sms_opt_out_source");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_contact_outreach_preferences");
+
+                    b.HasIndex("ContactId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_contact_outreach_preferences_contact_id")
+                        .HasFilter("deleted_at IS NULL");
+
+                    b.HasIndex("CooldownUntil")
+                        .HasDatabaseName("ix_contact_outreach_preferences_cooldown_until");
+
+                    b.ToTable("contact_outreach_preferences");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.ControlledDocument", b =>
                 {
                     b.Property<int>("Id")
@@ -8578,6 +8674,102 @@ namespace QBEngineer.Data.Migrations
                         .HasDatabaseName("ix_leads_converted_customer_id");
 
                     b.ToTable("leads");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.LeadOutreachPreferences", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("CallOptOut")
+                        .HasColumnType("boolean")
+                        .HasColumnName("call_opt_out");
+
+                    b.Property<DateTimeOffset?>("CallOptOutAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("call_opt_out_at");
+
+                    b.Property<string>("CallOptOutSource")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("call_opt_out_source");
+
+                    b.Property<string>("CooldownNotes")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("cooldown_notes");
+
+                    b.Property<string>("CooldownReasonCode")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("cooldown_reason_code");
+
+                    b.Property<DateTimeOffset?>("CooldownUntil")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cooldown_until");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<bool>("EmailOptOut")
+                        .HasColumnType("boolean")
+                        .HasColumnName("email_opt_out");
+
+                    b.Property<DateTimeOffset?>("EmailOptOutAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("email_opt_out_at");
+
+                    b.Property<string>("EmailOptOutSource")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("email_opt_out_source");
+
+                    b.Property<int>("LeadId")
+                        .HasColumnType("integer")
+                        .HasColumnName("lead_id");
+
+                    b.Property<bool>("SmsOptOut")
+                        .HasColumnType("boolean")
+                        .HasColumnName("sms_opt_out");
+
+                    b.Property<DateTimeOffset?>("SmsOptOutAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("sms_opt_out_at");
+
+                    b.Property<string>("SmsOptOutSource")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("sms_opt_out_source");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_lead_outreach_preferences");
+
+                    b.HasIndex("CooldownUntil")
+                        .HasDatabaseName("ix_lead_outreach_preferences_cooldown_until");
+
+                    b.HasIndex("LeadId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_lead_outreach_preferences_lead_id")
+                        .HasFilter("deleted_at IS NULL");
+
+                    b.ToTable("lead_outreach_preferences");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.LeaveBalance", b =>
@@ -20448,6 +20640,18 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Contact");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.ContactOutreachPreferences", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Contact", "Contact")
+                        .WithOne()
+                        .HasForeignKey("QBEngineer.Core.Entities.ContactOutreachPreferences", "ContactId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_contact_outreach_preferences_contacts_contact_id");
+
+                    b.Navigation("Contact");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.CorrectiveAction", b =>
                 {
                     b.HasOne("QBEngineer.Data.Context.ApplicationUser", null)
@@ -21358,6 +21562,18 @@ namespace QBEngineer.Data.Migrations
                         .HasConstraintName("fk_leads_customers_converted_customer_id");
 
                     b.Navigation("ConvertedCustomer");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.LeadOutreachPreferences", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Lead", "Lead")
+                        .WithOne()
+                        .HasForeignKey("QBEngineer.Core.Entities.LeadOutreachPreferences", "LeadId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_lead_outreach_preferences_leads_lead_id");
+
+                    b.Navigation("Lead");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.LeaveBalance", b =>
