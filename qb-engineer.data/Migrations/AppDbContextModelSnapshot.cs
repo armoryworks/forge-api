@@ -4239,6 +4239,73 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("customer_addresses");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.CustomerPortalAccess", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ContactId")
+                        .HasColumnType("integer")
+                        .HasColumnName("contact_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("integer")
+                        .HasColumnName("customer_id");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<bool>("IsEnabled")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_enabled");
+
+                    b.Property<DateTimeOffset?>("LastLoginAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_login_at");
+
+                    b.Property<DateTimeOffset?>("OneTimeTokenExpiresAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("one_time_token_expires_at");
+
+                    b.Property<string>("OneTimeTokenHash")
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)")
+                        .HasColumnName("one_time_token_hash");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_customer_portal_accesses");
+
+                    b.HasIndex("ContactId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_customer_portal_accesses_contact_id")
+                        .HasFilter("deleted_at IS NULL");
+
+                    b.HasIndex("CustomerId")
+                        .HasDatabaseName("ix_customer_portal_accesses_customer_id");
+
+                    b.HasIndex("OneTimeTokenHash")
+                        .HasDatabaseName("ix_customer_portal_accesses_one_time_token_hash");
+
+                    b.ToTable("customer_portal_accesses");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.CustomerReturn", b =>
                 {
                     b.Property<int>("Id")
@@ -20470,6 +20537,27 @@ namespace QBEngineer.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_customer_addresses_customers_customer_id");
+
+                    b.Navigation("Customer");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.CustomerPortalAccess", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Contact", "Contact")
+                        .WithMany()
+                        .HasForeignKey("ContactId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_customer_portal_accesses_contacts_contact_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Customer", "Customer")
+                        .WithMany()
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_customer_portal_accesses_customers_customer_id");
+
+                    b.Navigation("Contact");
 
                     b.Navigation("Customer");
                 });
