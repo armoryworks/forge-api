@@ -8590,6 +8590,10 @@ namespace QBEngineer.Data.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("CampaignId")
+                        .HasColumnType("integer")
+                        .HasColumnName("campaign_id");
+
                     b.Property<string>("CompanyName")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -8648,6 +8652,12 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("character varying(2000)")
                         .HasColumnName("notes");
 
+                    b.Property<string>("OutreachState")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)")
+                        .HasColumnName("outreach_state");
+
                     b.Property<string>("Phone")
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)")
@@ -8669,9 +8679,15 @@ namespace QBEngineer.Data.Migrations
                     b.HasKey("Id")
                         .HasName("pk_leads");
 
+                    b.HasIndex("CampaignId")
+                        .HasDatabaseName("ix_leads_campaign_id");
+
                     b.HasIndex("ConvertedCustomerId")
                         .IsUnique()
                         .HasDatabaseName("ix_leads_converted_customer_id");
+
+                    b.HasIndex("OutreachState")
+                        .HasDatabaseName("ix_leads_outreach_state");
 
                     b.ToTable("leads");
                 });
@@ -10818,6 +10834,80 @@ namespace QBEngineer.Data.Migrations
                         .HasDatabaseName("ix_operation_materials_operation_id");
 
                     b.ToTable("operation_materials");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.OutreachCampaign", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int?>("DefaultCooldownDays")
+                        .HasColumnType("integer")
+                        .HasColumnName("default_cooldown_days");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("description");
+
+                    b.Property<DateTimeOffset?>("EndedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("ended_at");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name");
+
+                    b.Property<int?>("OwnerUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("owner_user_id");
+
+                    b.Property<DateTimeOffset?>("StartedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("started_at");
+
+                    b.Property<string>("Strategy")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("strategy");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_outreach_campaigns");
+
+                    b.HasIndex("IsActive")
+                        .HasDatabaseName("ix_outreach_campaigns_is_active");
+
+                    b.HasIndex("OwnerUserId")
+                        .HasDatabaseName("ix_outreach_campaigns_owner_user_id");
+
+                    b.ToTable("outreach_campaigns");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.OvertimeRule", b =>
@@ -21555,11 +21645,19 @@ namespace QBEngineer.Data.Migrations
 
             modelBuilder.Entity("QBEngineer.Core.Entities.Lead", b =>
                 {
+                    b.HasOne("QBEngineer.Core.Entities.OutreachCampaign", "Campaign")
+                        .WithMany()
+                        .HasForeignKey("CampaignId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_leads__outreach_campaigns_campaign_id");
+
                     b.HasOne("QBEngineer.Core.Entities.Customer", "ConvertedCustomer")
                         .WithOne("SourceLead")
                         .HasForeignKey("QBEngineer.Core.Entities.Lead", "ConvertedCustomerId")
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("fk_leads_customers_converted_customer_id");
+
+                    b.Navigation("Campaign");
 
                     b.Navigation("ConvertedCustomer");
                 });
