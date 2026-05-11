@@ -18012,6 +18012,20 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("text")
                         .HasColumnName("accounting_time_activity_id");
 
+                    b.Property<int?>("ActivityTypeId")
+                        .HasColumnType("integer")
+                        .HasColumnName("activity_type_id");
+
+                    b.Property<decimal?>("BillRate")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)")
+                        .HasColumnName("bill_rate");
+
+                    b.Property<string>("BillRateCurrency")
+                        .HasMaxLength(3)
+                        .HasColumnType("character varying(3)")
+                        .HasColumnName("bill_rate_currency");
+
                     b.Property<decimal>("BurdenCost")
                         .HasPrecision(18, 4)
                         .HasColumnType("numeric(18,4)")
@@ -18044,6 +18058,12 @@ namespace QBEngineer.Data.Migrations
                     b.Property<int>("EntryType")
                         .HasColumnType("integer")
                         .HasColumnName("entry_type");
+
+                    b.Property<bool>("IsBillable")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true)
+                        .HasColumnName("is_billable");
 
                     b.Property<bool>("IsLocked")
                         .HasColumnType("boolean")
@@ -18092,6 +18112,9 @@ namespace QBEngineer.Data.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_time_entries");
+
+                    b.HasIndex("ActivityTypeId")
+                        .HasDatabaseName("ix_time_entries_activity_type_id");
 
                     b.HasIndex("JobId")
                         .HasDatabaseName("ix_time_entries_job_id");
