@@ -8049,6 +8049,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("assignee_id");
 
+                    b.Property<int?>("BillingModel")
+                        .HasColumnType("integer")
+                        .HasColumnName("billing_model");
+
                     b.Property<int>("BoardPosition")
                         .HasColumnType("integer")
                         .HasColumnName("board_position");
@@ -8110,6 +8114,10 @@ namespace QBEngineer.Data.Migrations
                     b.Property<DateTimeOffset?>("DueDate")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("due_date");
+
+                    b.Property<int?>("EngagementTypeId")
+                        .HasColumnType("integer")
+                        .HasColumnName("engagement_type_id");
 
                     b.Property<decimal>("EstimatedBurdenCost")
                         .HasPrecision(18, 4)
@@ -8183,6 +8191,10 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("priority");
 
+                    b.Property<int?>("ProjectPhaseId")
+                        .HasColumnType("integer")
+                        .HasColumnName("project_phase_id");
+
                     b.Property<string>("Provider")
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)")
@@ -8193,9 +8205,23 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("numeric(18,4)")
                         .HasColumnName("quoted_price");
 
+                    b.Property<decimal?>("RetainerBalanceHours")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)")
+                        .HasColumnName("retainer_balance_hours");
+
+                    b.Property<decimal?>("RetainerHours")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)")
+                        .HasColumnName("retainer_hours");
+
                     b.Property<int?>("SalesOrderLineId")
                         .HasColumnType("integer")
                         .HasColumnName("sales_order_line_id");
+
+                    b.Property<int?>("SowId")
+                        .HasColumnType("integer")
+                        .HasColumnName("sow_id");
 
                     b.Property<DateTimeOffset?>("StartDate")
                         .HasColumnType("timestamp with time zone")
@@ -8242,6 +8268,9 @@ namespace QBEngineer.Data.Migrations
                     b.HasIndex("DueDate")
                         .HasDatabaseName("ix_jobs_due_date");
 
+                    b.HasIndex("EngagementTypeId")
+                        .HasDatabaseName("ix_jobs_engagement_type_id");
+
                     b.HasIndex("JobNumber")
                         .IsUnique()
                         .HasDatabaseName("ix_jobs_job_number");
@@ -8256,8 +8285,14 @@ namespace QBEngineer.Data.Migrations
                     b.HasIndex("PartId")
                         .HasDatabaseName("ix_jobs_part_id");
 
+                    b.HasIndex("ProjectPhaseId")
+                        .HasDatabaseName("ix_jobs_project_phase_id");
+
                     b.HasIndex("SalesOrderLineId")
                         .HasDatabaseName("ix_jobs_sales_order_line_id");
+
+                    b.HasIndex("SowId")
+                        .HasDatabaseName("ix_jobs_sow_id");
 
                     b.HasIndex("TrackTypeId", "CurrentStageId")
                         .HasDatabaseName("ix_jobs_track_type_id_current_stage_id");
