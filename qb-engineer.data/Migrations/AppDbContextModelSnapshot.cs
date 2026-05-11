@@ -2774,6 +2774,93 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("clock_events");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.CloudStorageProvider", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<DateTimeOffset?>("LastConnectedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_connected_at");
+
+                    b.Property<string>("LastError")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("last_error");
+
+                    b.Property<int>("Mode")
+                        .HasColumnType("integer")
+                        .HasColumnName("mode");
+
+                    b.Property<string>("OAuthTokenEncrypted")
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("oauth_token_encrypted");
+
+                    b.Property<string>("ProviderCode")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("provider_code");
+
+                    b.Property<string>("RefreshTokenEncrypted")
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("refresh_token_encrypted");
+
+                    b.Property<string>("RootFolderId")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("root_folder_id");
+
+                    b.Property<string>("ServiceAccountId")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("service_account_id");
+
+                    b.Property<string>("Settings")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("settings");
+
+                    b.Property<DateTimeOffset?>("TokenExpiresAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("token_expires_at");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_cloud_storage_providers");
+
+                    b.HasIndex("ProviderCode", "IsActive")
+                        .IsUnique()
+                        .HasDatabaseName("ix_cloud_storage_providers_provider_code_is_active")
+                        .HasFilter("is_active = true AND deleted_at IS NULL");
+
+                    b.ToTable("cloud_storage_providers");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.CommunicationSyncConfig", b =>
                 {
                     b.Property<int>("Id")
@@ -6267,6 +6354,88 @@ namespace QBEngineer.Data.Migrations
                         .HasDatabaseName("ix_entity_capability_requirements_entity_type_capability_code_~");
 
                     b.ToTable("entity_capability_requirements");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.EntityCloudLink", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid?>("CreatedByUserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by_user_id");
+
+                    b.Property<string>("CreatedVia")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("created_via");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<int>("EntityId")
+                        .HasColumnType("integer")
+                        .HasColumnName("entity_id");
+
+                    b.Property<string>("EntityType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("entity_type");
+
+                    b.Property<string>("FolderExternalId")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("folder_external_id");
+
+                    b.Property<string>("FolderPath")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("folder_path");
+
+                    b.Property<string>("FolderUrl")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("folder_url");
+
+                    b.Property<int>("ProviderId")
+                        .HasColumnType("integer")
+                        .HasColumnName("provider_id");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_entity_cloud_links");
+
+                    b.HasIndex("ProviderId")
+                        .HasDatabaseName("ix_entity_cloud_links_provider_id");
+
+                    b.HasIndex("EntityType", "EntityId")
+                        .HasDatabaseName("ix_entity_cloud_links_entity_type_entity_id");
+
+                    b.HasIndex("EntityType", "EntityId", "ProviderId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_entity_cloud_links_entity_type_entity_id_provider_id")
+                        .HasFilter("deleted_at IS NULL");
+
+                    b.ToTable("entity_cloud_links");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.EntityNote", b =>
@@ -18845,6 +19014,78 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("uom_conversions");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.UserCloudStorageLink", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("ExternalUserId")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("external_user_id");
+
+                    b.Property<DateTimeOffset?>("LastUsedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_used_at");
+
+                    b.Property<string>("OAuthTokenEncrypted")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("oauth_token_encrypted");
+
+                    b.Property<int>("ProviderId")
+                        .HasColumnType("integer")
+                        .HasColumnName("provider_id");
+
+                    b.Property<string>("RefreshTokenEncrypted")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("refresh_token_encrypted");
+
+                    b.Property<DateTimeOffset?>("TokenExpiresAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("token_expires_at");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_user_cloud_storage_links");
+
+                    b.HasIndex("ProviderId")
+                        .HasDatabaseName("ix_user_cloud_storage_links_provider_id");
+
+                    b.HasIndex("UserId", "ProviderId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_user_cloud_storage_links_user_id_provider_id")
+                        .HasFilter("deleted_at IS NULL");
+
+                    b.ToTable("user_cloud_storage_links");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.UserIntegration", b =>
                 {
                     b.Property<int>("Id")
@@ -21768,6 +22009,18 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("TradingPartner");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.EntityCloudLink", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.CloudStorageProvider", "Provider")
+                        .WithMany("EntityLinks")
+                        .HasForeignKey("ProviderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_entity_cloud_links_cloud_storage_providers_provider_id");
+
+                    b.Navigation("Provider");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.EntityNote", b =>
                 {
                     b.HasOne("QBEngineer.Data.Context.ApplicationUser", null)
@@ -24382,6 +24635,18 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("ToUom");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.UserCloudStorageLink", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.CloudStorageProvider", "Provider")
+                        .WithMany("UserLinks")
+                        .HasForeignKey("ProviderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_user_cloud_storage_links_cloud_storage_providers_provider_id");
+
+                    b.Navigation("Provider");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.UserPreference", b =>
                 {
                     b.HasOne("QBEngineer.Data.Context.ApplicationUser", null)
@@ -24663,6 +24928,13 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("Members");
 
                     b.Navigation("Messages");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.CloudStorageProvider", b =>
+                {
+                    b.Navigation("EntityLinks");
+
+                    b.Navigation("UserLinks");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.ComplianceFormTemplate", b =>
