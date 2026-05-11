@@ -4946,6 +4946,111 @@ namespace QBEngineer.Data.Migrations
                     b.ToTable("cycle_count_lines");
                 });
 
+            modelBuilder.Entity("QBEngineer.Core.Entities.Deliverable", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CloudLinkExternalId")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("cloud_link_external_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int?>("CustomerId")
+                        .HasColumnType("integer")
+                        .HasColumnName("customer_id");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<int>("DeliverableTypeId")
+                        .HasColumnType("integer")
+                        .HasColumnName("deliverable_type_id");
+
+                    b.Property<DateTimeOffset?>("DeliveredAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("delivered_at");
+
+                    b.Property<int?>("DeliveredByUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("delivered_by_user_id");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("description");
+
+                    b.Property<DateTimeOffset?>("DueDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("due_date");
+
+                    b.Property<string>("FileAttachmentIds")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("file_attachment_ids");
+
+                    b.Property<int?>("JobId")
+                        .HasColumnType("integer")
+                        .HasColumnName("job_id");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name");
+
+                    b.Property<int?>("ProjectId")
+                        .HasColumnType("integer")
+                        .HasColumnName("project_id");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasDefaultValue("Draft")
+                        .HasColumnName("status");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_deliverables");
+
+                    b.HasIndex("CustomerId")
+                        .HasDatabaseName("ix_deliverables_customer_id")
+                        .HasFilter("deleted_at IS NULL");
+
+                    b.HasIndex("DueDate")
+                        .HasDatabaseName("ix_deliverables_due_date");
+
+                    b.HasIndex("JobId")
+                        .HasDatabaseName("ix_deliverables_job_id")
+                        .HasFilter("deleted_at IS NULL");
+
+                    b.HasIndex("ProjectId")
+                        .HasDatabaseName("ix_deliverables_project_id")
+                        .HasFilter("deleted_at IS NULL");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_deliverables_status");
+
+                    b.ToTable("deliverables");
+                });
+
             modelBuilder.Entity("QBEngineer.Core.Entities.DemandForecast", b =>
                 {
                     b.Property<int>("Id")
@@ -21844,6 +21949,33 @@ namespace QBEngineer.Data.Migrations
                     b.Navigation("BinContent");
 
                     b.Navigation("CycleCount");
+                });
+
+            modelBuilder.Entity("QBEngineer.Core.Entities.Deliverable", b =>
+                {
+                    b.HasOne("QBEngineer.Core.Entities.Customer", "Customer")
+                        .WithMany()
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_deliverables_customers_customer_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Job", "Job")
+                        .WithMany()
+                        .HasForeignKey("JobId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_deliverables__jobs_job_id");
+
+                    b.HasOne("QBEngineer.Core.Entities.Project", "Project")
+                        .WithMany()
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_deliverables__projects_project_id");
+
+                    b.Navigation("Customer");
+
+                    b.Navigation("Job");
+
+                    b.Navigation("Project");
                 });
 
             modelBuilder.Entity("QBEngineer.Core.Entities.DemandForecast", b =>
