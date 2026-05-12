@@ -6093,6 +6093,24 @@ namespace QBEngineer.Data.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("BankAccountProtected")
+                        .HasColumnType("text")
+                        .HasColumnName("bank_account_protected");
+
+                    b.Property<string>("BankAccountType")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("bank_account_type");
+
+                    b.Property<string>("BankName")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("bank_name");
+
+                    b.Property<string>("BankRoutingProtected")
+                        .HasColumnType("text")
+                        .HasColumnName("bank_routing_protected");
+
                     b.Property<string>("City")
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
@@ -6207,6 +6225,10 @@ namespace QBEngineer.Data.Migrations
                         .HasPrecision(12, 2)
                         .HasColumnType("numeric(12,2)")
                         .HasColumnName("salary_amount");
+
+                    b.Property<string>("SsnProtected")
+                        .HasColumnType("text")
+                        .HasColumnName("ssn_protected");
 
                     b.Property<DateTimeOffset?>("StartDate")
                         .HasColumnType("timestamp with time zone")
@@ -7838,6 +7860,15 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("text")
                         .HasColumnName("deleted_by");
 
+                    b.Property<string>("DocumentName")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("document_name");
+
+                    b.Property<string>("DocumentNumberProtected")
+                        .HasColumnType("text")
+                        .HasColumnName("document_number_protected");
+
                     b.Property<int>("DocumentType")
                         .HasColumnType("integer")
                         .HasColumnName("document_type");
@@ -7849,6 +7880,11 @@ namespace QBEngineer.Data.Migrations
                     b.Property<int>("FileAttachmentId")
                         .HasColumnType("integer")
                         .HasColumnName("file_attachment_id");
+
+                    b.Property<string>("IssuingAuthority")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("issuing_authority");
 
                     b.Property<string>("Notes")
                         .HasMaxLength(500)
