@@ -6185,6 +6185,15 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("numeric(10,2)")
                         .HasColumnName("hourly_rate");
 
+                    b.Property<string>("I9AlienRegProtected")
+                        .HasColumnType("text")
+                        .HasColumnName("i9_alien_reg_protected");
+
+                    b.Property<string>("I9CitizenshipStatus")
+                        .HasMaxLength(4)
+                        .HasColumnType("character varying(4)")
+                        .HasColumnName("i9_citizenship_status");
+
                     b.Property<DateTimeOffset?>("I9CompletedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("i9_completed_at");
@@ -6192,6 +6201,23 @@ namespace QBEngineer.Data.Migrations
                     b.Property<DateTimeOffset?>("I9ExpirationDate")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("i9_expiration_date");
+
+                    b.Property<string>("I9ForeignPassportCountry")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("i9_foreign_passport_country");
+
+                    b.Property<string>("I9ForeignPassportProtected")
+                        .HasColumnType("text")
+                        .HasColumnName("i9_foreign_passport_protected");
+
+                    b.Property<string>("I9I94Protected")
+                        .HasColumnType("text")
+                        .HasColumnName("i9_i94_protected");
+
+                    b.Property<DateTimeOffset?>("I9WorkAuthExpiry")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("i9_work_auth_expiry");
 
                     b.Property<string>("JobTitle")
                         .HasMaxLength(200)
@@ -6239,6 +6265,24 @@ namespace QBEngineer.Data.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("state");
 
+                    b.Property<decimal?>("StateAdditionalWithholding")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("state_additional_withholding");
+
+                    b.Property<int?>("StateAllowances")
+                        .HasColumnType("integer")
+                        .HasColumnName("state_allowances");
+
+                    b.Property<bool?>("StateExempt")
+                        .HasColumnType("boolean")
+                        .HasColumnName("state_exempt");
+
+                    b.Property<string>("StateFilingStatus")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("state_filing_status");
+
                     b.Property<DateTimeOffset?>("StateWithholdingCompletedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("state_withholding_completed_at");
@@ -6264,6 +6308,42 @@ namespace QBEngineer.Data.Migrations
                     b.Property<DateTimeOffset?>("W4CompletedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("w4_completed_at");
+
+                    b.Property<decimal?>("W4Deductions")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("w4_deductions");
+
+                    b.Property<bool?>("W4ExemptFromWithholding")
+                        .HasColumnType("boolean")
+                        .HasColumnName("w4_exempt_from_withholding");
+
+                    b.Property<decimal?>("W4ExtraWithholding")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("w4_extra_withholding");
+
+                    b.Property<string>("W4FilingStatus")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("w4_filing_status");
+
+                    b.Property<bool?>("W4MultipleJobs")
+                        .HasColumnType("boolean")
+                        .HasColumnName("w4_multiple_jobs");
+
+                    b.Property<int?>("W4OtherDependents")
+                        .HasColumnType("integer")
+                        .HasColumnName("w4_other_dependents");
+
+                    b.Property<decimal?>("W4OtherIncome")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("w4_other_income");
+
+                    b.Property<int?>("W4QualifyingChildren")
+                        .HasColumnType("integer")
+                        .HasColumnName("w4_qualifying_children");
 
                     b.Property<string>("WorkEmail")
                         .HasMaxLength(256)
