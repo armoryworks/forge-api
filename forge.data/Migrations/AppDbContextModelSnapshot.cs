@@ -17851,6 +17851,88 @@ namespace Forge.Data.Migrations
                     b.ToTable("sync_queue_entries", (string)null);
                 });
 
+            modelBuilder.Entity("Forge.Core.Entities.SystemApiKey", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AllowedIpsJson")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("allowed_ips_json");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<DateTimeOffset?>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("expires_at");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<string>("KeyHash")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("key_hash");
+
+                    b.Property<string>("KeyPrefix")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("key_prefix");
+
+                    b.Property<DateTimeOffset?>("LastUsedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_used_at");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("ScopesJson")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("scopes_json");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_system_api_keys");
+
+                    b.HasIndex("IsActive")
+                        .HasDatabaseName("ix_system_api_keys_is_active");
+
+                    b.HasIndex("KeyPrefix")
+                        .HasDatabaseName("ix_system_api_keys_key_prefix");
+
+                    b.HasIndex("UserId")
+                        .HasDatabaseName("ix_system_api_keys_user_id");
+
+                    b.ToTable("system_api_keys");
+                });
+
             modelBuilder.Entity("Forge.Core.Entities.SystemSetting", b =>
                 {
                     b.Property<int>("Id")
@@ -24661,6 +24743,16 @@ namespace Forge.Data.Migrations
                     b.Navigation("PurchaseOrder");
 
                     b.Navigation("Vendor");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.SystemApiKey", b =>
+                {
+                    b.HasOne("Forge.Data.Context.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_system_api_keys__asp_net_users_user_id");
                 });
 
             modelBuilder.Entity("Forge.Core.Entities.TaxDocument", b =>
