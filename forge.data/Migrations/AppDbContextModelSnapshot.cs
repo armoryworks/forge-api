@@ -19722,6 +19722,12 @@ namespace Forge.Data.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_approved");
 
+                    b.Property<bool>("IsManufacturer")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_manufacturer");
+
                     b.Property<bool>("IsPreferred")
                         .HasColumnType("boolean")
                         .HasColumnName("is_preferred");
