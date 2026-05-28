@@ -18,7 +18,7 @@ namespace Forge.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.9")
+                .HasAnnotation("ProductVersion", "10.0.8")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "vector");
@@ -4306,6 +4306,10 @@ namespace Forge.Data.Migrations
                         .HasColumnType("character varying(200)")
                         .HasColumnName("email");
 
+                    b.Property<DateOnly?>("ExemptionExpiryDate")
+                        .HasColumnType("date")
+                        .HasColumnName("exemption_expiry_date");
+
                     b.Property<string>("ExternalId")
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
@@ -4645,6 +4649,59 @@ namespace Forge.Data.Migrations
                         .HasDatabaseName("ix_customer_returns_status");
 
                     b.ToTable("customer_returns");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.CustomerSegment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("description");
+
+                    b.Property<string>("FilterCriteria")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("filter_criteria");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_customer_segments");
+
+                    b.HasIndex("Name")
+                        .HasDatabaseName("ix_customer_segments_name");
+
+                    b.ToTable("customer_segments");
                 });
 
             modelBuilder.Entity("Forge.Core.Entities.CycleCount", b =>
@@ -8162,6 +8219,7 @@ namespace Forge.Data.Migrations
                         .HasColumnName("updated_at");
 
                     b.Property<long>("Version")
+                        .IsConcurrencyToken()
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
                         .HasDefaultValue(1L)
@@ -8221,6 +8279,10 @@ namespace Forge.Data.Migrations
                         .HasPrecision(18, 4)
                         .HasColumnType("numeric(18,4)")
                         .HasColumnName("quantity");
+
+                    b.Property<string>("TaxCode")
+                        .HasColumnType("text")
+                        .HasColumnName("tax_code");
 
                     b.Property<decimal>("UnitPrice")
                         .HasPrecision(18, 4)
@@ -15713,6 +15775,10 @@ namespace Forge.Data.Migrations
                         .HasColumnType("numeric(18,4)")
                         .HasColumnName("shipped_quantity");
 
+                    b.Property<string>("TaxCode")
+                        .HasColumnType("text")
+                        .HasColumnName("tax_code");
+
                     b.Property<decimal>("UnitPrice")
                         .HasPrecision(18, 4)
                         .HasColumnType("numeric(18,4)")
@@ -16921,6 +16987,10 @@ namespace Forge.Data.Migrations
                         .HasPrecision(12, 4)
                         .HasColumnType("numeric(12,4)")
                         .HasColumnName("height");
+
+                    b.Property<DateTimeOffset?>("InventoryRelievedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("inventory_relieved_at");
 
                     b.Property<bool>("IsHazmat")
                         .HasColumnType("boolean")
