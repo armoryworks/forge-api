@@ -9382,8 +9382,10 @@ namespace Forge.Data.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("source");
 
-                    b.Property<int>("Status")
-                        .HasColumnType("integer")
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)")
                         .HasColumnName("status");
 
                     b.Property<DateTimeOffset>("UpdatedAt")
@@ -9423,6 +9425,9 @@ namespace Forge.Data.Migrations
 
                     b.HasIndex("SecondaryOwnerUserId")
                         .HasDatabaseName("ix_leads_secondary_owner_user_id");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_leads_status");
 
                     b.ToTable("leads");
                 });
