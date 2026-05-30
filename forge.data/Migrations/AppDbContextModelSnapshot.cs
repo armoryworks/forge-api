@@ -17981,6 +17981,10 @@ namespace Forge.Data.Migrations
                         .HasColumnType("character varying(200)")
                         .HasColumnName("name");
 
+                    b.Property<int?>("RoleTemplateId")
+                        .HasColumnType("integer")
+                        .HasColumnName("role_template_id");
+
                     b.Property<string>("ScopesJson")
                         .HasColumnType("jsonb")
                         .HasColumnName("scopes_json");
@@ -18001,6 +18005,9 @@ namespace Forge.Data.Migrations
 
                     b.HasIndex("KeyPrefix")
                         .HasDatabaseName("ix_system_api_keys_key_prefix");
+
+                    b.HasIndex("RoleTemplateId")
+                        .HasDatabaseName("ix_system_api_keys_role_template_id");
 
                     b.HasIndex("UserId")
                         .HasDatabaseName("ix_system_api_keys_user_id");
@@ -24828,6 +24835,12 @@ namespace Forge.Data.Migrations
 
             modelBuilder.Entity("Forge.Core.Entities.SystemApiKey", b =>
                 {
+                    b.HasOne("Forge.Core.Entities.RoleTemplate", null)
+                        .WithMany()
+                        .HasForeignKey("RoleTemplateId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_system_api_keys_role_templates_role_template_id");
+
                     b.HasOne("Forge.Data.Context.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
