@@ -1365,7 +1365,7 @@ namespace Forge.Data.Migrations
                     b.ToTable("auto_po_suggestions");
                 });
 
-            modelBuilder.Entity("Forge.Core.Entities.BOMEntry", b =>
+            modelBuilder.Entity("Forge.Core.Entities.BOMLine", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1434,22 +1434,22 @@ namespace Forge.Data.Migrations
                         .HasColumnName("vendor_id");
 
                     b.HasKey("Id")
-                        .HasName("pk_bomentries");
+                        .HasName("pk_bomlines");
 
                     b.HasIndex("ChildPartId")
-                        .HasDatabaseName("ix_bomentries_child_part_id");
+                        .HasDatabaseName("ix_bomlines_child_part_id");
 
                     b.HasIndex("ParentPartId")
-                        .HasDatabaseName("ix_bomentries_parent_part_id");
+                        .HasDatabaseName("ix_bomlines_parent_part_id");
 
                     b.HasIndex("UomId")
-                        .HasDatabaseName("ix_bomentries_uom_id");
+                        .HasDatabaseName("ix_bomlines_uom_id");
 
                     b.HasIndex("VendorId")
-                        .HasDatabaseName("ix_bomentries_vendor_id")
+                        .HasDatabaseName("ix_bomlines_vendor_id")
                         .HasFilter("vendor_id IS NOT NULL");
 
-                    b.ToTable("bomentries");
+                    b.ToTable("bomlines");
                 });
 
             modelBuilder.Entity("Forge.Core.Entities.Barcode", b =>
@@ -1858,7 +1858,7 @@ namespace Forge.Data.Migrations
                     b.ToTable("bom_revisions");
                 });
 
-            modelBuilder.Entity("Forge.Core.Entities.BomRevisionEntry", b =>
+            modelBuilder.Entity("Forge.Core.Entities.BomRevisionLine", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1929,15 +1929,15 @@ namespace Forge.Data.Migrations
                         .HasColumnName("updated_at");
 
                     b.HasKey("Id")
-                        .HasName("pk_bom_revision_entries");
+                        .HasName("pk_bom_revision_lines");
 
                     b.HasIndex("BomRevisionId")
-                        .HasDatabaseName("ix_bom_revision_entries_bom_revision_id");
+                        .HasDatabaseName("ix_bom_revision_lines_bom_revision_id");
 
                     b.HasIndex("PartId")
-                        .HasDatabaseName("ix_bom_revision_entries_part_id");
+                        .HasDatabaseName("ix_bom_revision_lines_part_id");
 
-                    b.ToTable("bom_revision_entries");
+                    b.ToTable("bom_revision_lines");
                 });
 
             modelBuilder.Entity("Forge.Core.Entities.CalibrationRecord", b =>
@@ -11595,9 +11595,9 @@ namespace Forge.Data.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("BomEntryId")
+                    b.Property<int>("BomLineId")
                         .HasColumnType("integer")
-                        .HasColumnName("bom_entry_id");
+                        .HasColumnName("bom_line_id");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
@@ -11632,8 +11632,8 @@ namespace Forge.Data.Migrations
                     b.HasKey("Id")
                         .HasName("pk_operation_materials");
 
-                    b.HasIndex("BomEntryId")
-                        .HasDatabaseName("ix_operation_materials_bom_entry_id");
+                    b.HasIndex("BomLineId")
+                        .HasDatabaseName("ix_operation_materials_bom_line_id");
 
                     b.HasIndex("OperationId")
                         .HasDatabaseName("ix_operation_materials_operation_id");
@@ -12275,7 +12275,7 @@ namespace Forge.Data.Migrations
                     b.ToTable("part_prices");
                 });
 
-            modelBuilder.Entity("Forge.Core.Entities.PartPurchaseOption", b =>
+            modelBuilder.Entity("Forge.Core.Entities.PartPurchaseUnit", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -12328,15 +12328,15 @@ namespace Forge.Data.Migrations
                         .HasColumnName("updated_at");
 
                     b.HasKey("Id")
-                        .HasName("pk_part_purchase_options");
+                        .HasName("pk_part_purchase_units");
 
                     b.HasIndex("ContentUomId")
-                        .HasDatabaseName("ix_part_purchase_options_content_uom_id");
+                        .HasDatabaseName("ix_part_purchase_units_content_uom_id");
 
                     b.HasIndex("PartId")
-                        .HasDatabaseName("ix_part_purchase_options_part_id");
+                        .HasDatabaseName("ix_part_purchase_units_part_id");
 
-                    b.ToTable("part_purchase_options");
+                    b.ToTable("part_purchase_units");
                 });
 
             modelBuilder.Entity("Forge.Core.Entities.PartRevision", b =>
@@ -14069,9 +14069,9 @@ namespace Forge.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("part_id");
 
-                    b.Property<int?>("PurchaseOptionId")
+                    b.Property<int?>("PurchaseUnitId")
                         .HasColumnType("integer")
-                        .HasColumnName("purchase_option_id");
+                        .HasColumnName("purchase_unit_id");
 
                     b.Property<int>("PurchaseOrderId")
                         .HasColumnType("integer")
@@ -14100,8 +14100,8 @@ namespace Forge.Data.Migrations
                     b.HasIndex("PartId")
                         .HasDatabaseName("ix_purchase_order_lines_part_id");
 
-                    b.HasIndex("PurchaseOptionId")
-                        .HasDatabaseName("ix_purchase_order_lines_purchase_option_id");
+                    b.HasIndex("PurchaseUnitId")
+                        .HasDatabaseName("ix_purchase_order_lines_purchase_unit_id");
 
                     b.HasIndex("PurchaseOrderId")
                         .HasDatabaseName("ix_purchase_order_lines_purchase_order_id");
@@ -20004,9 +20004,9 @@ namespace Forge.Data.Migrations
                         .HasColumnType("character varying(2000)")
                         .HasColumnName("notes");
 
-                    b.Property<int?>("PurchaseOptionId")
+                    b.Property<int?>("PurchaseUnitId")
                         .HasColumnType("integer")
-                        .HasColumnName("purchase_option_id");
+                        .HasColumnName("purchase_unit_id");
 
                     b.Property<decimal>("UnitPrice")
                         .HasPrecision(18, 4)
@@ -20020,8 +20020,8 @@ namespace Forge.Data.Migrations
                     b.HasKey("Id")
                         .HasName("pk_vendor_part_price_tiers");
 
-                    b.HasIndex("PurchaseOptionId")
-                        .HasDatabaseName("ix_vendor_part_price_tiers_purchase_option_id");
+                    b.HasIndex("PurchaseUnitId")
+                        .HasDatabaseName("ix_vendor_part_price_tiers_purchase_unit_id");
 
                     b.HasIndex("VendorPartId", "EffectiveFrom")
                         .HasDatabaseName("ix_vendor_part_price_tiers_vendor_part_id_effective_from");
@@ -21562,32 +21562,32 @@ namespace Forge.Data.Migrations
                     b.Navigation("Vendor");
                 });
 
-            modelBuilder.Entity("Forge.Core.Entities.BOMEntry", b =>
+            modelBuilder.Entity("Forge.Core.Entities.BOMLine", b =>
                 {
                     b.HasOne("Forge.Core.Entities.Part", "ChildPart")
                         .WithMany("UsedInBOM")
                         .HasForeignKey("ChildPartId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_bomentries__parts_child_part_id");
+                        .HasConstraintName("fk_bomlines__parts_child_part_id");
 
                     b.HasOne("Forge.Core.Entities.Part", "ParentPart")
-                        .WithMany("BOMEntries")
+                        .WithMany("BOMLines")
                         .HasForeignKey("ParentPartId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_bomentries__parts_parent_part_id");
+                        .HasConstraintName("fk_bomlines__parts_parent_part_id");
 
                     b.HasOne("Forge.Core.Entities.UnitOfMeasure", "Uom")
                         .WithMany()
                         .HasForeignKey("UomId")
-                        .HasConstraintName("fk_bomentries__units_of_measure_uom_id");
+                        .HasConstraintName("fk_bomlines__units_of_measure_uom_id");
 
                     b.HasOne("Forge.Core.Entities.Vendor", "Vendor")
                         .WithMany()
                         .HasForeignKey("VendorId")
                         .OnDelete(DeleteBehavior.SetNull)
-                        .HasConstraintName("fk_bomentries__vendors_vendor_id");
+                        .HasConstraintName("fk_bomlines__vendors_vendor_id");
 
                     b.Navigation("ChildPart");
 
@@ -21729,21 +21729,21 @@ namespace Forge.Data.Migrations
                     b.Navigation("Part");
                 });
 
-            modelBuilder.Entity("Forge.Core.Entities.BomRevisionEntry", b =>
+            modelBuilder.Entity("Forge.Core.Entities.BomRevisionLine", b =>
                 {
                     b.HasOne("Forge.Core.Entities.BomRevision", "BomRevision")
                         .WithMany("Entries")
                         .HasForeignKey("BomRevisionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_bom_revision_entries_bom_revisions_bom_revision_id");
+                        .HasConstraintName("fk_bom_revision_lines_bom_revisions_bom_revision_id");
 
                     b.HasOne("Forge.Core.Entities.Part", "Part")
                         .WithMany()
                         .HasForeignKey("PartId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_bom_revision_entries__parts_part_id");
+                        .HasConstraintName("fk_bom_revision_lines__parts_part_id");
 
                     b.Navigation("BomRevision");
 
@@ -23554,12 +23554,12 @@ namespace Forge.Data.Migrations
 
             modelBuilder.Entity("Forge.Core.Entities.OperationMaterial", b =>
                 {
-                    b.HasOne("Forge.Core.Entities.BOMEntry", "BomEntry")
+                    b.HasOne("Forge.Core.Entities.BOMLine", "BomLine")
                         .WithMany()
-                        .HasForeignKey("BomEntryId")
+                        .HasForeignKey("BomLineId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_operation_materials_bomentries_bom_entry_id");
+                        .HasConstraintName("fk_operation_materials_bomlines_bom_line_id");
 
                     b.HasOne("Forge.Core.Entities.Operation", "Operation")
                         .WithMany("Materials")
@@ -23568,7 +23568,7 @@ namespace Forge.Data.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_operation_materials_operations_operation_id");
 
-                    b.Navigation("BomEntry");
+                    b.Navigation("BomLine");
 
                     b.Navigation("Operation");
                 });
@@ -23700,20 +23700,20 @@ namespace Forge.Data.Migrations
                     b.Navigation("Part");
                 });
 
-            modelBuilder.Entity("Forge.Core.Entities.PartPurchaseOption", b =>
+            modelBuilder.Entity("Forge.Core.Entities.PartPurchaseUnit", b =>
                 {
                     b.HasOne("Forge.Core.Entities.UnitOfMeasure", "ContentUom")
                         .WithMany()
                         .HasForeignKey("ContentUomId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .HasConstraintName("fk_part_purchase_options__units_of_measure_content_uom_id");
+                        .HasConstraintName("fk_part_purchase_units__units_of_measure_content_uom_id");
 
                     b.HasOne("Forge.Core.Entities.Part", "Part")
-                        .WithMany("PurchaseOptions")
+                        .WithMany("PurchaseUnits")
                         .HasForeignKey("PartId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_part_purchase_options_parts_part_id");
+                        .HasConstraintName("fk_part_purchase_units_parts_part_id");
 
                     b.Navigation("ContentUom");
 
@@ -24090,11 +24090,11 @@ namespace Forge.Data.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_purchase_order_lines_parts_part_id");
 
-                    b.HasOne("Forge.Core.Entities.PartPurchaseOption", "PurchaseOption")
+                    b.HasOne("Forge.Core.Entities.PartPurchaseUnit", "PurchaseUnit")
                         .WithMany()
-                        .HasForeignKey("PurchaseOptionId")
+                        .HasForeignKey("PurchaseUnitId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .HasConstraintName("fk_purchase_order_lines_part_purchase_options_purchase_option_~");
+                        .HasConstraintName("fk_purchase_order_lines_part_purchase_units_purchase_unit_id");
 
                     b.HasOne("Forge.Core.Entities.PurchaseOrder", "PurchaseOrder")
                         .WithMany("Lines")
@@ -24112,7 +24112,7 @@ namespace Forge.Data.Migrations
 
                     b.Navigation("Part");
 
-                    b.Navigation("PurchaseOption");
+                    b.Navigation("PurchaseUnit");
 
                     b.Navigation("PurchaseOrder");
 
@@ -25206,11 +25206,11 @@ namespace Forge.Data.Migrations
 
             modelBuilder.Entity("Forge.Core.Entities.VendorPartPriceTier", b =>
                 {
-                    b.HasOne("Forge.Core.Entities.PartPurchaseOption", "PurchaseOption")
+                    b.HasOne("Forge.Core.Entities.PartPurchaseUnit", "PurchaseUnit")
                         .WithMany()
-                        .HasForeignKey("PurchaseOptionId")
+                        .HasForeignKey("PurchaseUnitId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .HasConstraintName("fk_vendor_part_price_tiers_part_purchase_options_purchase_opti~");
+                        .HasConstraintName("fk_vendor_part_price_tiers_part_purchase_units_purchase_unit_id");
 
                     b.HasOne("Forge.Core.Entities.VendorPart", "VendorPart")
                         .WithMany("PriceTiers")
@@ -25219,7 +25219,7 @@ namespace Forge.Data.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_vendor_part_price_tiers_vendor_parts_vendor_part_id");
 
-                    b.Navigation("PurchaseOption");
+                    b.Navigation("PurchaseUnit");
 
                     b.Navigation("VendorPart");
                 });
@@ -25702,13 +25702,13 @@ namespace Forge.Data.Migrations
                 {
                     b.Navigation("Alternates");
 
-                    b.Navigation("BOMEntries");
+                    b.Navigation("BOMLines");
 
                     b.Navigation("BomRevisions");
 
                     b.Navigation("Operations");
 
-                    b.Navigation("PurchaseOptions");
+                    b.Navigation("PurchaseUnits");
 
                     b.Navigation("PurchaseOrderLines");
 
