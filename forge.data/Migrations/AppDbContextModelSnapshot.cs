@@ -14051,6 +14051,11 @@ namespace Forge.Data.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("description");
 
+                    b.Property<string>("ManualOverrideReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("manual_override_reason");
+
                     b.Property<int?>("MrpPlannedOrderId")
                         .HasColumnType("integer")
                         .HasColumnName("mrp_planned_order_id");
@@ -14069,13 +14074,13 @@ namespace Forge.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("part_id");
 
-                    b.Property<int?>("PurchaseUnitId")
-                        .HasColumnType("integer")
-                        .HasColumnName("purchase_unit_id");
-
                     b.Property<int>("PurchaseOrderId")
                         .HasColumnType("integer")
                         .HasColumnName("purchase_order_id");
+
+                    b.Property<int?>("PurchaseUnitId")
+                        .HasColumnType("integer")
+                        .HasColumnName("purchase_unit_id");
 
                     b.Property<decimal>("ReceivedQuantity")
                         .HasPrecision(18, 4)
@@ -14100,11 +14105,11 @@ namespace Forge.Data.Migrations
                     b.HasIndex("PartId")
                         .HasDatabaseName("ix_purchase_order_lines_part_id");
 
-                    b.HasIndex("PurchaseUnitId")
-                        .HasDatabaseName("ix_purchase_order_lines_purchase_unit_id");
-
                     b.HasIndex("PurchaseOrderId")
                         .HasDatabaseName("ix_purchase_order_lines_purchase_order_id");
+
+                    b.HasIndex("PurchaseUnitId")
+                        .HasDatabaseName("ix_purchase_order_lines_purchase_unit_id");
 
                     b.HasIndex("UomId")
                         .HasDatabaseName("ix_purchase_order_lines_uom_id");
@@ -24090,18 +24095,18 @@ namespace Forge.Data.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_purchase_order_lines_parts_part_id");
 
-                    b.HasOne("Forge.Core.Entities.PartPurchaseUnit", "PurchaseUnit")
-                        .WithMany()
-                        .HasForeignKey("PurchaseUnitId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .HasConstraintName("fk_purchase_order_lines_part_purchase_units_purchase_unit_id");
-
                     b.HasOne("Forge.Core.Entities.PurchaseOrder", "PurchaseOrder")
                         .WithMany("Lines")
                         .HasForeignKey("PurchaseOrderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_purchase_order_lines_purchase_orders_purchase_order_id");
+
+                    b.HasOne("Forge.Core.Entities.PartPurchaseUnit", "PurchaseUnit")
+                        .WithMany()
+                        .HasForeignKey("PurchaseUnitId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_purchase_order_lines_part_purchase_units_purchase_unit_id");
 
                     b.HasOne("Forge.Core.Entities.UnitOfMeasure", "Uom")
                         .WithMany()
@@ -24112,9 +24117,9 @@ namespace Forge.Data.Migrations
 
                     b.Navigation("Part");
 
-                    b.Navigation("PurchaseUnit");
-
                     b.Navigation("PurchaseOrder");
+
+                    b.Navigation("PurchaseUnit");
 
                     b.Navigation("Uom");
                 });
@@ -25708,9 +25713,9 @@ namespace Forge.Data.Migrations
 
                     b.Navigation("Operations");
 
-                    b.Navigation("PurchaseUnits");
-
                     b.Navigation("PurchaseOrderLines");
+
+                    b.Navigation("PurchaseUnits");
 
                     b.Navigation("SerialNumbers");
 
