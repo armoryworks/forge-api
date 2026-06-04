@@ -405,6 +405,14 @@ namespace Forge.Data.Migrations
                         .HasColumnType("character varying(20)")
                         .HasColumnName("code");
 
+                    b.Property<string>("DefaultCostingMethod")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasDefaultValue("Standard")
+                        .HasColumnName("default_costing_method");
+
                     b.Property<int>("FunctionalCurrencyId")
                         .HasColumnType("integer")
                         .HasColumnName("functional_currency_id");
@@ -424,6 +432,14 @@ namespace Forge.Data.Migrations
                         .HasMaxLength(64)
                         .HasColumnType("character varying(64)")
                         .HasColumnName("reporting_time_zone");
+
+                    b.Property<string>("RevenueRecognitionMethod")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasDefaultValue("PointInTime")
+                        .HasColumnName("revenue_recognition_method");
 
                     b.Property<decimal>("RoundingTolerance")
                         .HasPrecision(18, 4)
