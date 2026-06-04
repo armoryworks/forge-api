@@ -308,6 +308,657 @@ namespace Forge.Data.Migrations
                     b.ToTable("account_contacts");
                 });
 
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.AccountDeterminationRule", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BookId")
+                        .HasColumnType("integer")
+                        .HasColumnName("book_id");
+
+                    b.Property<int?>("CategoryId")
+                        .HasColumnType("integer")
+                        .HasColumnName("category_id");
+
+                    b.Property<int>("GlAccountId")
+                        .HasColumnType("integer")
+                        .HasColumnName("gl_account_id");
+
+                    b.Property<int?>("ItemId")
+                        .HasColumnType("integer")
+                        .HasColumnName("item_id");
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("key");
+
+                    b.Property<int?>("ValuationClassId")
+                        .HasColumnType("integer")
+                        .HasColumnName("valuation_class_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_acct_account_determination_rules");
+
+                    b.HasIndex("GlAccountId")
+                        .HasDatabaseName("ix_acct_account_determination_rules_gl_account_id");
+
+                    b.HasIndex("BookId", "Key", "ItemId", "CategoryId", "ValuationClassId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_acct_determination_book_key_scope");
+
+                    b.ToTable("acct_account_determination_rules", (string)null);
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.AcctNumberSequence", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BookId")
+                        .HasColumnType("integer")
+                        .HasColumnName("book_id");
+
+                    b.Property<int>("FiscalYearId")
+                        .HasColumnType("integer")
+                        .HasColumnName("fiscal_year_id");
+
+                    b.Property<long>("NextValue")
+                        .HasColumnType("bigint")
+                        .HasColumnName("next_value");
+
+                    b.HasKey("Id")
+                        .HasName("pk_acct_number_sequences");
+
+                    b.HasIndex("FiscalYearId")
+                        .HasDatabaseName("ix_acct_number_sequences_fiscal_year_id");
+
+                    b.HasIndex("BookId", "FiscalYearId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_acct_number_sequences_book_year");
+
+                    b.ToTable("acct_number_sequences", (string)null);
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.Book", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("code");
+
+                    b.Property<string>("DefaultCostingMethod")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasDefaultValue("Standard")
+                        .HasColumnName("default_costing_method");
+
+                    b.Property<int>("FunctionalCurrencyId")
+                        .HasColumnType("integer")
+                        .HasColumnName("functional_currency_id");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("ReportingTimeZone")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("reporting_time_zone");
+
+                    b.Property<string>("RevenueRecognitionMethod")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasDefaultValue("PointInTime")
+                        .HasColumnName("revenue_recognition_method");
+
+                    b.Property<decimal>("RoundingTolerance")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("rounding_tolerance");
+
+                    b.HasKey("Id")
+                        .HasName("pk_acct_books");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ux_acct_books_code");
+
+                    b.HasIndex("FunctionalCurrencyId")
+                        .HasDatabaseName("ix_acct_books_functional_currency_id");
+
+                    b.ToTable("acct_books", (string)null);
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.CostCenter", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BookId")
+                        .HasColumnType("integer")
+                        .HasColumnName("book_id");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("code");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name");
+
+                    b.Property<int?>("ParentId")
+                        .HasColumnType("integer")
+                        .HasColumnName("parent_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_acct_cost_centers");
+
+                    b.HasIndex("ParentId")
+                        .HasDatabaseName("ix_acct_cost_centers_parent");
+
+                    b.HasIndex("BookId", "Code")
+                        .IsUnique()
+                        .HasDatabaseName("ux_acct_cost_centers_book_code");
+
+                    b.ToTable("acct_cost_centers", (string)null);
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.FiscalPeriod", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateOnly>("EndDate")
+                        .HasColumnType("date")
+                        .HasColumnName("end_date");
+
+                    b.Property<int>("FiscalYearId")
+                        .HasColumnType("integer")
+                        .HasColumnName("fiscal_year_id");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name");
+
+                    b.Property<int>("PeriodNumber")
+                        .HasColumnType("integer")
+                        .HasColumnName("period_number");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date")
+                        .HasColumnName("start_date");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("status");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.HasKey("Id")
+                        .HasName("pk_acct_fiscal_periods");
+
+                    b.HasIndex("FiscalYearId", "PeriodNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ux_acct_fiscal_periods_year_number");
+
+                    b.ToTable("acct_fiscal_periods", (string)null);
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.FiscalYear", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BookId")
+                        .HasColumnType("integer")
+                        .HasColumnName("book_id");
+
+                    b.Property<DateOnly>("EndDate")
+                        .HasColumnType("date")
+                        .HasColumnName("end_date");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date")
+                        .HasColumnName("start_date");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("status");
+
+                    b.HasKey("Id")
+                        .HasName("pk_acct_fiscal_years");
+
+                    b.HasIndex("BookId", "Name")
+                        .IsUnique()
+                        .HasDatabaseName("ux_acct_fiscal_years_book_name");
+
+                    b.ToTable("acct_fiscal_years", (string)null);
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.GlAccount", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AccountNumber")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("account_number");
+
+                    b.Property<string>("AccountType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("account_type");
+
+                    b.Property<int>("BookId")
+                        .HasColumnType("integer")
+                        .HasColumnName("book_id");
+
+                    b.Property<string>("ControlType")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("control_type");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("description");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<bool>("IsControlAccount")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_control_account");
+
+                    b.Property<bool>("IsPostable")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_postable");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("NormalBalance")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("normal_balance");
+
+                    b.Property<int?>("ParentAccountId")
+                        .HasColumnType("integer")
+                        .HasColumnName("parent_account_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_acct_gl_accounts");
+
+                    b.HasIndex("ParentAccountId")
+                        .HasDatabaseName("ix_acct_gl_accounts_parent");
+
+                    b.HasIndex("BookId", "AccountNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ux_acct_gl_accounts_book_number");
+
+                    b.ToTable("acct_gl_accounts", (string)null);
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.JournalEntry", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<int?>("ApprovedBy")
+                        .HasColumnType("integer")
+                        .HasColumnName("approved_by");
+
+                    b.Property<bool>("AutoReverseNextPeriod")
+                        .HasColumnType("boolean")
+                        .HasColumnName("auto_reverse_next_period");
+
+                    b.Property<int>("BookId")
+                        .HasColumnType("integer")
+                        .HasColumnName("book_id");
+
+                    b.Property<int>("CurrencyId")
+                        .HasColumnType("integer")
+                        .HasColumnName("currency_id");
+
+                    b.Property<DateOnly>("EntryDate")
+                        .HasColumnType("date")
+                        .HasColumnName("entry_date");
+
+                    b.Property<long>("EntryNumber")
+                        .HasColumnType("bigint")
+                        .HasColumnName("entry_number");
+
+                    b.Property<int>("FiscalPeriodId")
+                        .HasColumnType("integer")
+                        .HasColumnName("fiscal_period_id");
+
+                    b.Property<int>("FiscalYearId")
+                        .HasColumnType("integer")
+                        .HasColumnName("fiscal_year_id");
+
+                    b.Property<string>("IdempotencyKey")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("idempotency_key");
+
+                    b.Property<string>("Memo")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("memo");
+
+                    b.Property<DateTimeOffset?>("PostedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("posted_at");
+
+                    b.Property<int?>("PostedBy")
+                        .HasColumnType("integer")
+                        .HasColumnName("posted_by");
+
+                    b.Property<long?>("ReversalOfEntryId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("reversal_of_entry_id");
+
+                    b.Property<long?>("ReversedByEntryId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("reversed_by_entry_id");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("source");
+
+                    b.Property<long?>("SourceId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("source_id");
+
+                    b.Property<string>("SourceType")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("source_type");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("status");
+
+                    b.HasKey("Id")
+                        .HasName("pk_acct_journal_entries");
+
+                    b.HasIndex("CurrencyId")
+                        .HasDatabaseName("ix_acct_journal_entries_currency_id");
+
+                    b.HasIndex("FiscalPeriodId")
+                        .HasDatabaseName("ix_acct_journal_entries_period");
+
+                    b.HasIndex("FiscalYearId")
+                        .HasDatabaseName("ix_acct_journal_entries_fiscal_year_id");
+
+                    b.HasIndex("ReversalOfEntryId")
+                        .HasDatabaseName("ix_acct_journal_entries_reversal_of_entry_id");
+
+                    b.HasIndex("ReversedByEntryId")
+                        .HasDatabaseName("ix_acct_journal_entries_reversed_by_entry_id");
+
+                    b.HasIndex("BookId", "IdempotencyKey")
+                        .IsUnique()
+                        .HasDatabaseName("ux_acct_journal_entries_book_idemp")
+                        .HasFilter("idempotency_key IS NOT NULL");
+
+                    b.HasIndex("SourceType", "SourceId")
+                        .HasDatabaseName("ix_acct_journal_entries_source");
+
+                    b.HasIndex("BookId", "FiscalYearId", "EntryNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ux_acct_journal_entries_book_year_num");
+
+                    b.ToTable("acct_journal_entries", (string)null);
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.JournalLine", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<int>("BookId")
+                        .HasColumnType("integer")
+                        .HasColumnName("book_id");
+
+                    b.Property<int?>("CostCenterId")
+                        .HasColumnType("integer")
+                        .HasColumnName("cost_center_id");
+
+                    b.Property<decimal>("Credit")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("credit");
+
+                    b.Property<int>("CurrencyId")
+                        .HasColumnType("integer")
+                        .HasColumnName("currency_id");
+
+                    b.Property<decimal>("Debit")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("debit");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("description");
+
+                    b.Property<decimal>("FunctionalAmount")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("functional_amount");
+
+                    b.Property<decimal>("FxRate")
+                        .HasPrecision(18, 8)
+                        .HasColumnType("numeric(18,8)")
+                        .HasColumnName("fx_rate");
+
+                    b.Property<int>("GlAccountId")
+                        .HasColumnType("integer")
+                        .HasColumnName("gl_account_id");
+
+                    b.Property<int?>("JobId")
+                        .HasColumnType("integer")
+                        .HasColumnName("job_id");
+
+                    b.Property<long>("JournalEntryId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("journal_entry_id");
+
+                    b.Property<int>("LineNumber")
+                        .HasColumnType("integer")
+                        .HasColumnName("line_number");
+
+                    b.Property<int?>("SubledgerPartyId")
+                        .HasColumnType("integer")
+                        .HasColumnName("subledger_party_id");
+
+                    b.Property<string>("SubledgerPartyType")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("subledger_party_type");
+
+                    b.Property<decimal>("TxnAmount")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("txn_amount");
+
+                    b.HasKey("Id")
+                        .HasName("pk_acct_journal_lines");
+
+                    b.HasIndex("BookId")
+                        .HasDatabaseName("ix_acct_journal_lines_book");
+
+                    b.HasIndex("CostCenterId")
+                        .HasDatabaseName("ix_acct_journal_lines_cost_center_id");
+
+                    b.HasIndex("CurrencyId")
+                        .HasDatabaseName("ix_acct_journal_lines_currency_id");
+
+                    b.HasIndex("GlAccountId")
+                        .HasDatabaseName("ix_acct_journal_lines_account");
+
+                    b.HasIndex("JobId")
+                        .HasDatabaseName("ix_acct_journal_lines_job_id");
+
+                    b.HasIndex("JournalEntryId")
+                        .HasDatabaseName("ix_acct_journal_lines_entry");
+
+                    b.HasIndex("SubledgerPartyType", "SubledgerPartyId")
+                        .HasDatabaseName("ix_acct_journal_lines_party");
+
+                    b.ToTable("acct_journal_lines", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_acct_journal_lines_debit_xor_credit", "(debit = 0) <> (credit = 0)");
+                        });
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.LedgerBalance", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BookId")
+                        .HasColumnType("integer")
+                        .HasColumnName("book_id");
+
+                    b.Property<decimal>("CreditTotal")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("credit_total");
+
+                    b.Property<int>("CurrencyId")
+                        .HasColumnType("integer")
+                        .HasColumnName("currency_id");
+
+                    b.Property<decimal>("DebitTotal")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("debit_total");
+
+                    b.Property<int>("FiscalPeriodId")
+                        .HasColumnType("integer")
+                        .HasColumnName("fiscal_period_id");
+
+                    b.Property<int>("GlAccountId")
+                        .HasColumnType("integer")
+                        .HasColumnName("gl_account_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_acct_ledger_balances");
+
+                    b.HasIndex("CurrencyId")
+                        .HasDatabaseName("ix_acct_ledger_balances_currency_id");
+
+                    b.HasIndex("FiscalPeriodId")
+                        .HasDatabaseName("ix_acct_ledger_balances_fiscal_period_id");
+
+                    b.HasIndex("GlAccountId")
+                        .HasDatabaseName("ix_acct_ledger_balances_gl_account_id");
+
+                    b.HasIndex("BookId", "GlAccountId", "FiscalPeriodId", "CurrencyId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_acct_ledger_balances_grain");
+
+                    b.ToTable("acct_ledger_balances", (string)null);
+                });
+
             modelBuilder.Entity("Forge.Core.Entities.ActivityLog", b =>
                 {
                     b.Property<int>("Id")
@@ -21397,6 +22048,264 @@ namespace Forge.Data.Migrations
                     b.Navigation("Account");
                 });
 
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.AccountDeterminationRule", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.Accounting.Book", "Book")
+                        .WithMany()
+                        .HasForeignKey("BookId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_determination_book");
+
+                    b.HasOne("Forge.Core.Entities.Accounting.GlAccount", "GlAccount")
+                        .WithMany()
+                        .HasForeignKey("GlAccountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_determination_account");
+
+                    b.Navigation("Book");
+
+                    b.Navigation("GlAccount");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.AcctNumberSequence", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.Accounting.Book", "Book")
+                        .WithMany()
+                        .HasForeignKey("BookId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_number_sequences_book");
+
+                    b.HasOne("Forge.Core.Entities.Accounting.FiscalYear", "FiscalYear")
+                        .WithMany()
+                        .HasForeignKey("FiscalYearId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_number_sequences_year");
+
+                    b.Navigation("Book");
+
+                    b.Navigation("FiscalYear");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.Book", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.Currency", "FunctionalCurrency")
+                        .WithMany()
+                        .HasForeignKey("FunctionalCurrencyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_books_currency");
+
+                    b.Navigation("FunctionalCurrency");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.CostCenter", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.Accounting.Book", "Book")
+                        .WithMany()
+                        .HasForeignKey("BookId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_cost_centers_book");
+
+                    b.HasOne("Forge.Core.Entities.Accounting.CostCenter", "Parent")
+                        .WithMany("Children")
+                        .HasForeignKey("ParentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_acct_cost_centers_parent");
+
+                    b.Navigation("Book");
+
+                    b.Navigation("Parent");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.FiscalPeriod", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.Accounting.FiscalYear", "FiscalYear")
+                        .WithMany("Periods")
+                        .HasForeignKey("FiscalYearId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_fiscal_periods_year");
+
+                    b.Navigation("FiscalYear");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.FiscalYear", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.Accounting.Book", "Book")
+                        .WithMany()
+                        .HasForeignKey("BookId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_fiscal_years_book");
+
+                    b.Navigation("Book");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.GlAccount", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.Accounting.Book", "Book")
+                        .WithMany()
+                        .HasForeignKey("BookId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_gl_accounts_book");
+
+                    b.HasOne("Forge.Core.Entities.Accounting.GlAccount", "ParentAccount")
+                        .WithMany("ChildAccounts")
+                        .HasForeignKey("ParentAccountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_acct_gl_accounts_parent");
+
+                    b.Navigation("Book");
+
+                    b.Navigation("ParentAccount");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.JournalEntry", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.Accounting.Book", "Book")
+                        .WithMany()
+                        .HasForeignKey("BookId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_journal_entries_book");
+
+                    b.HasOne("Forge.Core.Entities.Currency", "Currency")
+                        .WithMany()
+                        .HasForeignKey("CurrencyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_journal_entries_currency");
+
+                    b.HasOne("Forge.Core.Entities.Accounting.FiscalPeriod", "FiscalPeriod")
+                        .WithMany("JournalEntries")
+                        .HasForeignKey("FiscalPeriodId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_journal_entries_period");
+
+                    b.HasOne("Forge.Core.Entities.Accounting.FiscalYear", "FiscalYear")
+                        .WithMany()
+                        .HasForeignKey("FiscalYearId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_journal_entries_year");
+
+                    b.HasOne("Forge.Core.Entities.Accounting.JournalEntry", "ReversalOfEntry")
+                        .WithMany()
+                        .HasForeignKey("ReversalOfEntryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_acct_journal_entries_reversal_of");
+
+                    b.HasOne("Forge.Core.Entities.Accounting.JournalEntry", "ReversedByEntry")
+                        .WithMany()
+                        .HasForeignKey("ReversedByEntryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_acct_journal_entries_reversed_by");
+
+                    b.Navigation("Book");
+
+                    b.Navigation("Currency");
+
+                    b.Navigation("FiscalPeriod");
+
+                    b.Navigation("FiscalYear");
+
+                    b.Navigation("ReversalOfEntry");
+
+                    b.Navigation("ReversedByEntry");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.JournalLine", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.Accounting.CostCenter", "CostCenter")
+                        .WithMany()
+                        .HasForeignKey("CostCenterId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_acct_journal_lines_cost_center");
+
+                    b.HasOne("Forge.Core.Entities.Currency", "Currency")
+                        .WithMany()
+                        .HasForeignKey("CurrencyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_journal_lines_currency");
+
+                    b.HasOne("Forge.Core.Entities.Accounting.GlAccount", "GlAccount")
+                        .WithMany()
+                        .HasForeignKey("GlAccountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_journal_lines_account");
+
+                    b.HasOne("Forge.Core.Entities.Job", "Job")
+                        .WithMany()
+                        .HasForeignKey("JobId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_acct_journal_lines_job");
+
+                    b.HasOne("Forge.Core.Entities.Accounting.JournalEntry", "JournalEntry")
+                        .WithMany("Lines")
+                        .HasForeignKey("JournalEntryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_journal_lines_entry");
+
+                    b.Navigation("CostCenter");
+
+                    b.Navigation("Currency");
+
+                    b.Navigation("GlAccount");
+
+                    b.Navigation("Job");
+
+                    b.Navigation("JournalEntry");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.LedgerBalance", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.Accounting.Book", "Book")
+                        .WithMany()
+                        .HasForeignKey("BookId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_ledger_balances_book");
+
+                    b.HasOne("Forge.Core.Entities.Currency", "Currency")
+                        .WithMany()
+                        .HasForeignKey("CurrencyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_ledger_balances_currency");
+
+                    b.HasOne("Forge.Core.Entities.Accounting.FiscalPeriod", "FiscalPeriod")
+                        .WithMany()
+                        .HasForeignKey("FiscalPeriodId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_ledger_balances_period");
+
+                    b.HasOne("Forge.Core.Entities.Accounting.GlAccount", "GlAccount")
+                        .WithMany()
+                        .HasForeignKey("GlAccountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_ledger_balances_account");
+
+                    b.Navigation("Book");
+
+                    b.Navigation("Currency");
+
+                    b.Navigation("FiscalPeriod");
+
+                    b.Navigation("GlAccount");
+                });
+
             modelBuilder.Entity("Forge.Core.Entities.AndonAlert", b =>
                 {
                     b.HasOne("Forge.Core.Entities.Job", "Job")
@@ -25458,6 +26367,31 @@ namespace Forge.Data.Migrations
             modelBuilder.Entity("Forge.Core.Entities.Account", b =>
                 {
                     b.Navigation("Contacts");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.CostCenter", b =>
+                {
+                    b.Navigation("Children");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.FiscalPeriod", b =>
+                {
+                    b.Navigation("JournalEntries");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.FiscalYear", b =>
+                {
+                    b.Navigation("Periods");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.GlAccount", b =>
+                {
+                    b.Navigation("ChildAccounts");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.JournalEntry", b =>
+                {
+                    b.Navigation("Lines");
                 });
 
             modelBuilder.Entity("Forge.Core.Entities.Announcement", b =>
