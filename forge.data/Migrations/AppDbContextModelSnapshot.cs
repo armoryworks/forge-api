@@ -20513,6 +20513,176 @@ namespace Forge.Data.Migrations
                     b.ToTable("vendors");
                 });
 
+            modelBuilder.Entity("Forge.Core.Entities.VendorBill", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("BillDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("bill_date");
+
+                    b.Property<string>("BillNumber")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("bill_number");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int?>("CreditTerms")
+                        .HasColumnType("integer")
+                        .HasColumnName("credit_terms");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<DateTimeOffset>("DueDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("due_date");
+
+                    b.Property<string>("ExternalId")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("external_id");
+
+                    b.Property<string>("ExternalRef")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("external_ref");
+
+                    b.Property<DateTimeOffset?>("LastSyncedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_synced_at");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("notes");
+
+                    b.Property<string>("Provider")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("provider");
+
+                    b.Property<int?>("PurchaseOrderId")
+                        .HasColumnType("integer")
+                        .HasColumnName("purchase_order_id");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<decimal>("TaxAmount")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("tax_amount");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<int>("VendorId")
+                        .HasColumnType("integer")
+                        .HasColumnName("vendor_id");
+
+                    b.Property<string>("VendorInvoiceNumber")
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)")
+                        .HasColumnName("vendor_invoice_number");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.HasKey("Id")
+                        .HasName("pk_vendor_bills");
+
+                    b.HasIndex("BillNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ux_vendor_bills_number");
+
+                    b.HasIndex("PurchaseOrderId")
+                        .HasDatabaseName("ix_vendor_bills_po");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_vendor_bills_status");
+
+                    b.HasIndex("VendorId")
+                        .HasDatabaseName("ix_vendor_bills_vendor");
+
+                    b.ToTable("vendor_bills", (string)null);
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.VendorBillLine", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AccountDeterminationKey")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("account_determination_key");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("description");
+
+                    b.Property<int>("LineNumber")
+                        .HasColumnType("integer")
+                        .HasColumnName("line_number");
+
+                    b.Property<int?>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("quantity");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("unit_price");
+
+                    b.Property<int>("VendorBillId")
+                        .HasColumnType("integer")
+                        .HasColumnName("vendor_bill_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_vendor_bill_lines");
+
+                    b.HasIndex("PartId")
+                        .HasDatabaseName("ix_vendor_bill_lines_part");
+
+                    b.HasIndex("VendorBillId")
+                        .HasDatabaseName("ix_vendor_bill_lines_vendor_bill_id");
+
+                    b.ToTable("vendor_bill_lines", (string)null);
+                });
+
             modelBuilder.Entity("Forge.Core.Entities.VendorPart", b =>
                 {
                     b.Property<int>("Id")
@@ -20703,6 +20873,137 @@ namespace Forge.Data.Migrations
                         .HasDatabaseName("ix_vendor_part_price_tiers_vendor_part_id_min_quantity");
 
                     b.ToTable("vendor_part_price_tiers");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.VendorPayment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("amount");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("ExternalId")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("external_id");
+
+                    b.Property<string>("ExternalRef")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("external_ref");
+
+                    b.Property<DateTimeOffset?>("LastSyncedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_synced_at");
+
+                    b.Property<int>("Method")
+                        .HasColumnType("integer")
+                        .HasColumnName("method");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("notes");
+
+                    b.Property<DateTimeOffset>("PaymentDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("payment_date");
+
+                    b.Property<string>("PaymentNumber")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("payment_number");
+
+                    b.Property<string>("Provider")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("provider");
+
+                    b.Property<string>("ReferenceNumber")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("reference_number");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<int>("VendorId")
+                        .HasColumnType("integer")
+                        .HasColumnName("vendor_id");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.HasKey("Id")
+                        .HasName("pk_vendor_payments");
+
+                    b.HasIndex("PaymentNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ux_vendor_payments_number");
+
+                    b.HasIndex("VendorId")
+                        .HasDatabaseName("ix_vendor_payments_vendor");
+
+                    b.ToTable("vendor_payments", (string)null);
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.VendorPaymentApplication", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("amount");
+
+                    b.Property<int>("VendorBillId")
+                        .HasColumnType("integer")
+                        .HasColumnName("vendor_bill_id");
+
+                    b.Property<int>("VendorPaymentId")
+                        .HasColumnType("integer")
+                        .HasColumnName("vendor_payment_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_vendor_payment_applications");
+
+                    b.HasIndex("VendorBillId")
+                        .HasDatabaseName("ix_vpa_bill");
+
+                    b.HasIndex("VendorPaymentId")
+                        .HasDatabaseName("ix_vpa_payment");
+
+                    b.ToTable("vendor_payment_applications", (string)null);
                 });
 
             modelBuilder.Entity("Forge.Core.Entities.VendorScorecard", b =>
@@ -26122,6 +26423,46 @@ namespace Forge.Data.Migrations
                         .HasConstraintName("fk_user_scan_identifiers__asp_net_users_user_id");
                 });
 
+            modelBuilder.Entity("Forge.Core.Entities.VendorBill", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.PurchaseOrder", "PurchaseOrder")
+                        .WithMany()
+                        .HasForeignKey("PurchaseOrderId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_vendor_bills_po");
+
+                    b.HasOne("Forge.Core.Entities.Vendor", "Vendor")
+                        .WithMany()
+                        .HasForeignKey("VendorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_vendor_bills_vendor");
+
+                    b.Navigation("PurchaseOrder");
+
+                    b.Navigation("Vendor");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.VendorBillLine", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.Part", "Part")
+                        .WithMany()
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_vendor_bill_lines_part");
+
+                    b.HasOne("Forge.Core.Entities.VendorBill", "VendorBill")
+                        .WithMany("Lines")
+                        .HasForeignKey("VendorBillId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_vendor_bill_lines_bill");
+
+                    b.Navigation("Part");
+
+                    b.Navigation("VendorBill");
+                });
+
             modelBuilder.Entity("Forge.Core.Entities.VendorPart", b =>
                 {
                     b.HasOne("Forge.Core.Entities.Part", "Part")
@@ -26161,6 +26502,39 @@ namespace Forge.Data.Migrations
                     b.Navigation("PurchaseUnit");
 
                     b.Navigation("VendorPart");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.VendorPayment", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.Vendor", "Vendor")
+                        .WithMany()
+                        .HasForeignKey("VendorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_vendor_payments_vendor");
+
+                    b.Navigation("Vendor");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.VendorPaymentApplication", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.VendorBill", "VendorBill")
+                        .WithMany("PaymentApplications")
+                        .HasForeignKey("VendorBillId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_vpa_bill");
+
+                    b.HasOne("Forge.Core.Entities.VendorPayment", "VendorPayment")
+                        .WithMany("Applications")
+                        .HasForeignKey("VendorPaymentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_vpa_payment");
+
+                    b.Navigation("VendorBill");
+
+                    b.Navigation("VendorPayment");
                 });
 
             modelBuilder.Entity("Forge.Core.Entities.VendorScorecard", b =>
@@ -26877,9 +27251,21 @@ namespace Forge.Data.Migrations
                     b.Navigation("PurchaseOrders");
                 });
 
+            modelBuilder.Entity("Forge.Core.Entities.VendorBill", b =>
+                {
+                    b.Navigation("Lines");
+
+                    b.Navigation("PaymentApplications");
+                });
+
             modelBuilder.Entity("Forge.Core.Entities.VendorPart", b =>
                 {
                     b.Navigation("PriceTiers");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.VendorPayment", b =>
+                {
+                    b.Navigation("Applications");
                 });
 
             modelBuilder.Entity("Forge.Core.Entities.WbsElement", b =>
