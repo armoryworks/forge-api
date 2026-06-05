@@ -2403,6 +2403,11 @@ namespace Forge.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("moved_by");
 
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("notes");
+
                     b.Property<decimal>("Quantity")
                         .HasPrecision(18, 4)
                         .HasColumnType("numeric(18,4)")
