@@ -619,6 +619,14 @@ namespace Forge.Data.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTimeOffset?>("ClosedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("closed_at");
+
+                    b.Property<int?>("ClosedByUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("closed_by_user_id");
+
                     b.Property<DateOnly>("EndDate")
                         .HasColumnType("date")
                         .HasColumnName("end_date");
@@ -636,6 +644,14 @@ namespace Forge.Data.Migrations
                     b.Property<int>("PeriodNumber")
                         .HasColumnType("integer")
                         .HasColumnName("period_number");
+
+                    b.Property<DateTimeOffset?>("ReopenedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("reopened_at");
+
+                    b.Property<int?>("ReopenedByUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("reopened_by_user_id");
 
                     b.Property<DateOnly>("StartDate")
                         .HasColumnType("date")
@@ -676,6 +692,14 @@ namespace Forge.Data.Migrations
                     b.Property<int>("BookId")
                         .HasColumnType("integer")
                         .HasColumnName("book_id");
+
+                    b.Property<DateTimeOffset?>("ClosedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("closed_at");
+
+                    b.Property<int?>("ClosedByUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("closed_by_user_id");
 
                     b.Property<DateOnly>("EndDate")
                         .HasColumnType("date")
