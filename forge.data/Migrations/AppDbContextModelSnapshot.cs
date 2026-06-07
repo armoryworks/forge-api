@@ -526,6 +526,10 @@ namespace Forge.Data.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_active");
 
+                    b.Property<decimal?>("MakerCheckerThreshold")
+                        .HasColumnType("numeric")
+                        .HasColumnName("maker_checker_threshold");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(200)
