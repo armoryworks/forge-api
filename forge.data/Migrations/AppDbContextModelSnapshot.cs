@@ -14872,6 +14872,14 @@ namespace Forge.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("part_id");
 
+                    b.Property<int>("ReceivedQuantity")
+                        .HasColumnType("integer")
+                        .HasColumnName("received_quantity");
+
+                    b.Property<DateTimeOffset?>("ReceivedToStockAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("received_to_stock_at");
+
                     b.Property<int>("ReworkQuantity")
                         .HasColumnType("integer")
                         .HasColumnName("rework_quantity");
