@@ -1039,6 +1039,134 @@ namespace Forge.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.JournalTemplate", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("AutoReverseNextPeriod")
+                        .HasColumnType("boolean")
+                        .HasColumnName("auto_reverse_next_period");
+
+                    b.Property<int>("BookId")
+                        .HasColumnType("integer")
+                        .HasColumnName("book_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("description");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<string>("Memo")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("memo");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("source");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_acct_journal_templates");
+
+                    b.HasIndex("BookId", "Name")
+                        .IsUnique()
+                        .HasDatabaseName("ux_acct_journal_templates_book_name");
+
+                    b.ToTable("acct_journal_templates", (string)null);
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.JournalTemplateLine", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AccountDeterminationKey")
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)")
+                        .HasColumnName("account_determination_key");
+
+                    b.Property<decimal>("Credit")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("credit");
+
+                    b.Property<decimal>("Debit")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("debit");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("description");
+
+                    b.Property<int?>("GlAccountId")
+                        .HasColumnType("integer")
+                        .HasColumnName("gl_account_id");
+
+                    b.Property<int>("JournalTemplateId")
+                        .HasColumnType("integer")
+                        .HasColumnName("journal_template_id");
+
+                    b.Property<int>("LineNumber")
+                        .HasColumnType("integer")
+                        .HasColumnName("line_number");
+
+                    b.Property<int?>("PartyId")
+                        .HasColumnType("integer")
+                        .HasColumnName("party_id");
+
+                    b.Property<string>("PartyType")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("party_type");
+
+                    b.HasKey("Id")
+                        .HasName("pk_acct_journal_template_lines");
+
+                    b.HasIndex("JournalTemplateId")
+                        .HasDatabaseName("ix_acct_journal_template_lines_template");
+
+                    b.ToTable("acct_journal_template_lines", (string)null);
+                });
+
             modelBuilder.Entity("Forge.Core.Entities.Accounting.LedgerBalance", b =>
                 {
                     b.Property<int>("Id")
@@ -22769,6 +22897,18 @@ namespace Forge.Data.Migrations
                     b.Navigation("JournalEntry");
                 });
 
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.JournalTemplateLine", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.Accounting.JournalTemplate", "JournalTemplate")
+                        .WithMany("Lines")
+                        .HasForeignKey("JournalTemplateId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_journal_template_lines_template");
+
+                    b.Navigation("JournalTemplate");
+                });
+
             modelBuilder.Entity("Forge.Core.Entities.Accounting.LedgerBalance", b =>
                 {
                     b.HasOne("Forge.Core.Entities.Accounting.Book", "Book")
@@ -26986,6 +27126,11 @@ namespace Forge.Data.Migrations
                 });
 
             modelBuilder.Entity("Forge.Core.Entities.Accounting.JournalEntry", b =>
+                {
+                    b.Navigation("Lines");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.JournalTemplate", b =>
                 {
                     b.Navigation("Lines");
                 });
