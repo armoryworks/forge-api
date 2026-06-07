@@ -610,6 +610,42 @@ namespace Forge.Data.Migrations
                     b.ToTable("acct_cost_centers", (string)null);
                 });
 
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.DepreciationEntry", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("amount");
+
+                    b.Property<int>("FixedAssetId")
+                        .HasColumnType("integer")
+                        .HasColumnName("fixed_asset_id");
+
+                    b.Property<long>("JournalEntryId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("journal_entry_id");
+
+                    b.Property<DateOnly>("PeriodMonth")
+                        .HasColumnType("date")
+                        .HasColumnName("period_month");
+
+                    b.HasKey("Id")
+                        .HasName("pk_acct_depreciation_entries");
+
+                    b.HasIndex("FixedAssetId", "PeriodMonth")
+                        .IsUnique()
+                        .HasDatabaseName("ux_acct_depreciation_entries_asset_month");
+
+                    b.ToTable("acct_depreciation_entries", (string)null);
+                });
+
             modelBuilder.Entity("Forge.Core.Entities.Accounting.FiscalPeriod", b =>
                 {
                     b.Property<int>("Id")
@@ -729,6 +765,97 @@ namespace Forge.Data.Migrations
                         .HasDatabaseName("ux_acct_fiscal_years_book_name");
 
                     b.ToTable("acct_fiscal_years", (string)null);
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.FixedAsset", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AccumulatedDepreciationGlAccountId")
+                        .HasColumnType("integer")
+                        .HasColumnName("accumulated_depreciation_gl_account_id");
+
+                    b.Property<int>("AssetGlAccountId")
+                        .HasColumnType("integer")
+                        .HasColumnName("asset_gl_account_id");
+
+                    b.Property<string>("AssetTag")
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)")
+                        .HasColumnName("asset_tag");
+
+                    b.Property<int>("BookId")
+                        .HasColumnType("integer")
+                        .HasColumnName("book_id");
+
+                    b.Property<decimal>("Cost")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("cost");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<int>("DepreciationExpenseGlAccountId")
+                        .HasColumnType("integer")
+                        .HasColumnName("depreciation_expense_gl_account_id");
+
+                    b.Property<DateOnly>("InServiceDate")
+                        .HasColumnType("date")
+                        .HasColumnName("in_service_date");
+
+                    b.Property<string>("Method")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("method");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name");
+
+                    b.Property<decimal>("SalvageValue")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("salvage_value");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("status");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<int>("UsefulLifeMonths")
+                        .HasColumnType("integer")
+                        .HasColumnName("useful_life_months");
+
+                    b.HasKey("Id")
+                        .HasName("pk_acct_fixed_assets");
+
+                    b.HasIndex("BookId")
+                        .HasDatabaseName("ix_acct_fixed_assets_book");
+
+                    b.ToTable("acct_fixed_assets", (string)null);
                 });
 
             modelBuilder.Entity("Forge.Core.Entities.Accounting.GlAccount", b =>
@@ -22804,6 +22931,18 @@ namespace Forge.Data.Migrations
                     b.Navigation("Parent");
                 });
 
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.DepreciationEntry", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.Accounting.FixedAsset", "FixedAsset")
+                        .WithMany("DepreciationEntries")
+                        .HasForeignKey("FixedAssetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_depreciation_entries_asset");
+
+                    b.Navigation("FixedAsset");
+                });
+
             modelBuilder.Entity("Forge.Core.Entities.Accounting.FiscalPeriod", b =>
                 {
                     b.HasOne("Forge.Core.Entities.Accounting.FiscalYear", "FiscalYear")
@@ -27182,6 +27321,11 @@ namespace Forge.Data.Migrations
             modelBuilder.Entity("Forge.Core.Entities.Accounting.FiscalYear", b =>
                 {
                     b.Navigation("Periods");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.FixedAsset", b =>
+                {
+                    b.Navigation("DepreciationEntries");
                 });
 
             modelBuilder.Entity("Forge.Core.Entities.Accounting.GlAccount", b =>
