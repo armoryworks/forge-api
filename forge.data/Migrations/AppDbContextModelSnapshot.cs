@@ -812,6 +812,58 @@ namespace Forge.Data.Migrations
                     b.ToTable("acct_gl_accounts", (string)null);
                 });
 
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.InventoryValuation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("AverageUnitCost")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("numeric(18,6)")
+                        .HasColumnName("average_unit_cost");
+
+                    b.Property<int>("BookId")
+                        .HasColumnType("integer")
+                        .HasColumnName("book_id");
+
+                    b.Property<decimal>("OnHandQuantity")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("on_hand_quantity");
+
+                    b.Property<int>("PartId")
+                        .HasColumnType("integer")
+                        .HasColumnName("part_id");
+
+                    b.Property<decimal>("TotalValue")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("total_value");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.HasKey("Id")
+                        .HasName("pk_acct_inventory_valuations");
+
+                    b.HasIndex("PartId")
+                        .HasDatabaseName("ix_acct_inventory_valuations_part_id");
+
+                    b.HasIndex("BookId", "PartId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_acct_inventory_valuations_book_part");
+
+                    b.ToTable("acct_inventory_valuations", (string)null);
+                });
+
             modelBuilder.Entity("Forge.Core.Entities.Accounting.JournalEntry", b =>
                 {
                     b.Property<long>("Id")
@@ -22794,6 +22846,18 @@ namespace Forge.Data.Migrations
                     b.Navigation("Book");
 
                     b.Navigation("ParentAccount");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.InventoryValuation", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.Part", "Part")
+                        .WithMany()
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_inventory_valuations_part");
+
+                    b.Navigation("Part");
                 });
 
             modelBuilder.Entity("Forge.Core.Entities.Accounting.JournalEntry", b =>
