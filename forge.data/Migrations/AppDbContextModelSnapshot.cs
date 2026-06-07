@@ -14706,6 +14706,13 @@ namespace Forge.Data.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<decimal>("BilledQuantity")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasDefaultValue(0m)
+                        .HasColumnName("billed_quantity");
+
                     b.Property<decimal>("CancelledShortCloseQuantity")
                         .ValueGeneratedOnAdd()
                         .HasPrecision(18, 4)
@@ -20657,6 +20664,10 @@ namespace Forge.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("part_id");
 
+                    b.Property<int?>("PurchaseOrderLineId")
+                        .HasColumnType("integer")
+                        .HasColumnName("purchase_order_line_id");
+
                     b.Property<decimal>("Quantity")
                         .HasPrecision(18, 4)
                         .HasColumnType("numeric(18,4)")
@@ -20676,6 +20687,9 @@ namespace Forge.Data.Migrations
 
                     b.HasIndex("PartId")
                         .HasDatabaseName("ix_vendor_bill_lines_part");
+
+                    b.HasIndex("PurchaseOrderLineId")
+                        .HasDatabaseName("ix_vendor_bill_lines_po_line");
 
                     b.HasIndex("VendorBillId")
                         .HasDatabaseName("ix_vendor_bill_lines_vendor_bill_id");
@@ -26451,6 +26465,12 @@ namespace Forge.Data.Migrations
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("fk_vendor_bill_lines_part");
 
+                    b.HasOne("Forge.Core.Entities.PurchaseOrderLine", "PurchaseOrderLine")
+                        .WithMany()
+                        .HasForeignKey("PurchaseOrderLineId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_vendor_bill_lines_po_line");
+
                     b.HasOne("Forge.Core.Entities.VendorBill", "VendorBill")
                         .WithMany("Lines")
                         .HasForeignKey("VendorBillId")
@@ -26459,6 +26479,8 @@ namespace Forge.Data.Migrations
                         .HasConstraintName("fk_vendor_bill_lines_bill");
 
                     b.Navigation("Part");
+
+                    b.Navigation("PurchaseOrderLine");
 
                     b.Navigation("VendorBill");
                 });
