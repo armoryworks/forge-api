@@ -390,6 +390,111 @@ namespace Forge.Data.Migrations
                     b.ToTable("acct_number_sequences", (string)null);
                 });
 
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.BankReconciliation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BookId")
+                        .HasColumnType("integer")
+                        .HasColumnName("book_id");
+
+                    b.Property<int>("CashGlAccountId")
+                        .HasColumnType("integer")
+                        .HasColumnName("cash_gl_account_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<DateTimeOffset?>("FinalizedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("finalized_at");
+
+                    b.Property<DateOnly>("StatementDate")
+                        .HasColumnType("date")
+                        .HasColumnName("statement_date");
+
+                    b.Property<decimal>("StatementEndingBalance")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("statement_ending_balance");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("status");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("version");
+
+                    b.HasKey("Id")
+                        .HasName("pk_acct_bank_reconciliations");
+
+                    b.HasIndex("CashGlAccountId")
+                        .HasDatabaseName("ix_acct_bank_reconciliations_cash_gl_account_id");
+
+                    b.HasIndex("BookId", "CashGlAccountId", "StatementDate")
+                        .HasDatabaseName("ix_acct_bank_recs_book_account_date");
+
+                    b.ToTable("acct_bank_reconciliations", (string)null);
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.BankReconciliationItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BankReconciliationId")
+                        .HasColumnType("integer")
+                        .HasColumnName("bank_reconciliation_id");
+
+                    b.Property<bool>("IsCleared")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_cleared");
+
+                    b.Property<long>("JournalLineId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("journal_line_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_acct_bank_reconciliation_items");
+
+                    b.HasIndex("JournalLineId")
+                        .HasDatabaseName("ix_acct_bank_rec_items_line");
+
+                    b.HasIndex("BankReconciliationId", "JournalLineId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_acct_bank_rec_items_rec_line");
+
+                    b.ToTable("acct_bank_reconciliation_items", (string)null);
+                });
+
             modelBuilder.Entity("Forge.Core.Entities.Accounting.Book", b =>
                 {
                     b.Property<int>("Id")
@@ -22427,6 +22532,37 @@ namespace Forge.Data.Migrations
                     b.Navigation("FiscalYear");
                 });
 
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.BankReconciliation", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.Accounting.GlAccount", null)
+                        .WithMany()
+                        .HasForeignKey("CashGlAccountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_bank_recs_cash_account");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.BankReconciliationItem", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.Accounting.BankReconciliation", "BankReconciliation")
+                        .WithMany("Items")
+                        .HasForeignKey("BankReconciliationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_bank_rec_items_rec");
+
+                    b.HasOne("Forge.Core.Entities.Accounting.JournalLine", "JournalLine")
+                        .WithMany()
+                        .HasForeignKey("JournalLineId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_bank_rec_items_line");
+
+                    b.Navigation("BankReconciliation");
+
+                    b.Navigation("JournalLine");
+                });
+
             modelBuilder.Entity("Forge.Core.Entities.Accounting.Book", b =>
                 {
                     b.HasOne("Forge.Core.Entities.Currency", "FunctionalCurrency")
@@ -26793,6 +26929,11 @@ namespace Forge.Data.Migrations
             modelBuilder.Entity("Forge.Core.Entities.Account", b =>
                 {
                     b.Navigation("Contacts");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.BankReconciliation", b =>
+                {
+                    b.Navigation("Items");
                 });
 
             modelBuilder.Entity("Forge.Core.Entities.Accounting.CostCenter", b =>
