@@ -732,6 +732,11 @@ namespace Forge.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("book_id");
 
+                    b.Property<string>("CashFlowCategory")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("cash_flow_category");
+
                     b.Property<string>("ControlType")
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)")
