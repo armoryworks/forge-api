@@ -926,6 +926,14 @@ namespace Forge.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("parent_account_id");
 
+                    b.Property<bool>("RequiresCostCenter")
+                        .HasColumnType("boolean")
+                        .HasColumnName("requires_cost_center");
+
+                    b.Property<bool>("RequiresJob")
+                        .HasColumnType("boolean")
+                        .HasColumnName("requires_job");
+
                     b.HasKey("Id")
                         .HasName("pk_acct_gl_accounts");
 
