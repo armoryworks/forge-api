@@ -20632,6 +20632,11 @@ namespace Forge.Data.Migrations
                     b.HasIndex("VendorId")
                         .HasDatabaseName("ix_vendor_bills_vendor");
 
+                    b.HasIndex("VendorId", "VendorInvoiceNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ux_vendor_bills_vendor_invoice")
+                        .HasFilter("vendor_invoice_number IS NOT NULL");
+
                     b.ToTable("vendor_bills", (string)null);
                 });
 
