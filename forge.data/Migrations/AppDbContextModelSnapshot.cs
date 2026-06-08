@@ -10399,6 +10399,10 @@ namespace Forge.Data.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<decimal?>("ActualRatePerHour")
+                        .HasColumnType("numeric")
+                        .HasColumnName("actual_rate_per_hour");
+
                     b.Property<decimal?>("DoubletimeRatePerHour")
                         .HasPrecision(18, 4)
                         .HasColumnType("numeric(18,4)")
@@ -19699,6 +19703,10 @@ namespace Forge.Data.Migrations
                     b.Property<int?>("ActivityTypeId")
                         .HasColumnType("integer")
                         .HasColumnName("activity_type_id");
+
+                    b.Property<decimal>("ActualLaborCost")
+                        .HasColumnType("numeric")
+                        .HasColumnName("actual_labor_cost");
 
                     b.Property<decimal?>("BillRate")
                         .HasPrecision(10, 2)
