@@ -9338,6 +9338,12 @@ namespace Forge.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("credit_terms");
 
+                    b.Property<int>("CurrencyId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(1)
+                        .HasColumnName("currency_id");
+
                     b.Property<int>("CustomerId")
                         .HasColumnType("integer")
                         .HasColumnName("customer_id");
@@ -9368,6 +9374,13 @@ namespace Forge.Data.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
                         .HasColumnName("external_ref");
+
+                    b.Property<decimal>("FxRate")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(18, 8)
+                        .HasColumnType("numeric(18,8)")
+                        .HasDefaultValue(1m)
+                        .HasColumnName("fx_rate");
 
                     b.Property<DateTimeOffset>("InvoiceDate")
                         .HasColumnType("timestamp with time zone")
@@ -9423,6 +9436,9 @@ namespace Forge.Data.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_invoices");
+
+                    b.HasIndex("CurrencyId")
+                        .HasDatabaseName("ix_invoices_currency_id");
 
                     b.HasIndex("CustomerId")
                         .HasDatabaseName("ix_invoices_customer_id");
@@ -13853,6 +13869,13 @@ namespace Forge.Data.Migrations
                     b.Property<int>("PaymentId")
                         .HasColumnType("integer")
                         .HasColumnName("payment_id");
+
+                    b.Property<decimal>("SettlementFxRate")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(18, 8)
+                        .HasColumnType("numeric(18,8)")
+                        .HasDefaultValue(1m)
+                        .HasColumnName("settlement_fx_rate");
 
                     b.HasKey("Id")
                         .HasName("pk_payment_applications");
@@ -21091,6 +21114,12 @@ namespace Forge.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("credit_terms");
 
+                    b.Property<int>("CurrencyId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(1)
+                        .HasColumnName("currency_id");
+
                     b.Property<DateTimeOffset?>("DeletedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("deleted_at");
@@ -21112,6 +21141,13 @@ namespace Forge.Data.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
                         .HasColumnName("external_ref");
+
+                    b.Property<decimal>("FxRate")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(18, 8)
+                        .HasColumnType("numeric(18,8)")
+                        .HasDefaultValue(1m)
+                        .HasColumnName("fx_rate");
 
                     b.Property<DateTimeOffset?>("LastSyncedAt")
                         .HasColumnType("timestamp with time zone")
@@ -21166,6 +21202,9 @@ namespace Forge.Data.Migrations
                     b.HasIndex("BillNumber")
                         .IsUnique()
                         .HasDatabaseName("ux_vendor_bills_number");
+
+                    b.HasIndex("CurrencyId")
+                        .HasDatabaseName("ix_vendor_bills_currency");
 
                     b.HasIndex("PurchaseOrderId")
                         .HasDatabaseName("ix_vendor_bills_po");
@@ -21548,6 +21587,13 @@ namespace Forge.Data.Migrations
                         .HasPrecision(18, 4)
                         .HasColumnType("numeric(18,4)")
                         .HasColumnName("amount");
+
+                    b.Property<decimal>("SettlementFxRate")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(18, 8)
+                        .HasColumnType("numeric(18,8)")
+                        .HasDefaultValue(1m)
+                        .HasColumnName("settlement_fx_rate");
 
                     b.Property<int>("VendorBillId")
                         .HasColumnType("integer")
@@ -24595,6 +24641,13 @@ namespace Forge.Data.Migrations
 
             modelBuilder.Entity("Forge.Core.Entities.Invoice", b =>
                 {
+                    b.HasOne("Forge.Core.Entities.Currency", "Currency")
+                        .WithMany()
+                        .HasForeignKey("CurrencyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_invoices_currencies_currency_id");
+
                     b.HasOne("Forge.Core.Entities.Customer", "Customer")
                         .WithMany("Invoices")
                         .HasForeignKey("CustomerId")
@@ -24613,6 +24666,8 @@ namespace Forge.Data.Migrations
                         .HasForeignKey("Forge.Core.Entities.Invoice", "ShipmentId")
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("fk_invoices__shipments_shipment_id");
+
+                    b.Navigation("Currency");
 
                     b.Navigation("Customer");
 
@@ -27055,6 +27110,13 @@ namespace Forge.Data.Migrations
 
             modelBuilder.Entity("Forge.Core.Entities.VendorBill", b =>
                 {
+                    b.HasOne("Forge.Core.Entities.Currency", "Currency")
+                        .WithMany()
+                        .HasForeignKey("CurrencyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_vendor_bills_currency");
+
                     b.HasOne("Forge.Core.Entities.PurchaseOrder", "PurchaseOrder")
                         .WithMany()
                         .HasForeignKey("PurchaseOrderId")
@@ -27067,6 +27129,8 @@ namespace Forge.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_vendor_bills_vendor");
+
+                    b.Navigation("Currency");
 
                     b.Navigation("PurchaseOrder");
 
