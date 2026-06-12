@@ -685,6 +685,150 @@ namespace Forge.Data.Migrations
                     b.ToTable("acct_bank_reconciliation_items", (string)null);
                 });
 
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.BankStatementImport", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BookId")
+                        .HasColumnType("integer")
+                        .HasColumnName("book_id");
+
+                    b.Property<int>("CashGlAccountId")
+                        .HasColumnType("integer")
+                        .HasColumnName("cash_gl_account_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<int>("DuplicateCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("duplicate_count");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasMaxLength(260)
+                        .HasColumnType("character varying(260)")
+                        .HasColumnName("file_name");
+
+                    b.Property<string>("Format")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("format");
+
+                    b.Property<int>("ImportedByUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("imported_by_user_id");
+
+                    b.Property<int>("LineCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("line_count");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_acct_bank_statement_imports");
+
+                    b.HasIndex("CashGlAccountId")
+                        .HasDatabaseName("ix_acct_bank_statement_imports_cash_gl_account_id");
+
+                    b.HasIndex("BookId", "CashGlAccountId")
+                        .HasDatabaseName("ix_acct_stmt_imports_book_account");
+
+                    b.ToTable("acct_bank_statement_imports", (string)null);
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.BankStatementLine", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("amount");
+
+                    b.Property<int>("BankStatementImportId")
+                        .HasColumnType("integer")
+                        .HasColumnName("bank_statement_import_id");
+
+                    b.Property<int>("CashGlAccountId")
+                        .HasColumnType("integer")
+                        .HasColumnName("cash_gl_account_id");
+
+                    b.Property<DateTimeOffset?>("ConfirmedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("confirmed_at");
+
+                    b.Property<int?>("ConfirmedByUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("confirmed_by_user_id");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)")
+                        .HasColumnName("description");
+
+                    b.Property<string>("Fitid")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)")
+                        .HasColumnName("fitid");
+
+                    b.Property<string>("MatchStatus")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("match_status");
+
+                    b.Property<long?>("MatchedJournalLineId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("matched_journal_line_id");
+
+                    b.Property<DateOnly>("PostedDate")
+                        .HasColumnType("date")
+                        .HasColumnName("posted_date");
+
+                    b.HasKey("Id")
+                        .HasName("pk_acct_bank_statement_lines");
+
+                    b.HasIndex("BankStatementImportId")
+                        .HasDatabaseName("ix_acct_bank_statement_lines_bank_statement_import_id");
+
+                    b.HasIndex("MatchStatus")
+                        .HasDatabaseName("ix_acct_stmt_lines_status");
+
+                    b.HasIndex("MatchedJournalLineId")
+                        .HasDatabaseName("ix_acct_stmt_lines_journal_line");
+
+                    b.HasIndex("CashGlAccountId", "Fitid")
+                        .IsUnique()
+                        .HasDatabaseName("ux_acct_stmt_lines_account_fitid");
+
+                    b.ToTable("acct_bank_statement_lines", (string)null);
+                });
+
             modelBuilder.Entity("Forge.Core.Entities.Accounting.Book", b =>
                 {
                     b.Property<int>("Id")
@@ -14214,6 +14358,139 @@ namespace Forge.Data.Migrations
                     b.ToTable("payment_applications");
                 });
 
+            modelBuilder.Entity("Forge.Core.Entities.PaymentBatch", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("BatchNumber")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("batch_number");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("CreatedByUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("created_by_user_id");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<DateOnly>("EffectiveEntryDate")
+                        .HasColumnType("date")
+                        .HasColumnName("effective_entry_date");
+
+                    b.Property<int>("EntryCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("entry_count");
+
+                    b.Property<string>("FileContents")
+                        .HasColumnType("text")
+                        .HasColumnName("file_contents");
+
+                    b.Property<DateTimeOffset?>("GeneratedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("generated_at");
+
+                    b.Property<bool>("IsPrenote")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_prenote");
+
+                    b.Property<DateTimeOffset?>("ReleasedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("released_at");
+
+                    b.Property<int?>("ReleasedByUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("released_by_user_id");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("status");
+
+                    b.Property<decimal>("TotalAmount")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("total_amount");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_payment_batches");
+
+                    b.HasIndex("BatchNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ux_payment_batches_number");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_payment_batches_status");
+
+                    b.ToTable("payment_batches", (string)null);
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.PaymentBatchItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("amount");
+
+                    b.Property<int>("PaymentBatchId")
+                        .HasColumnType("integer")
+                        .HasColumnName("payment_batch_id");
+
+                    b.Property<string>("TraceNumber")
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)")
+                        .HasColumnName("trace_number");
+
+                    b.Property<int>("VendorBankAccountId")
+                        .HasColumnType("integer")
+                        .HasColumnName("vendor_bank_account_id");
+
+                    b.Property<int?>("VendorPaymentId")
+                        .HasColumnType("integer")
+                        .HasColumnName("vendor_payment_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_payment_batch_items");
+
+                    b.HasIndex("PaymentBatchId")
+                        .HasDatabaseName("ix_payment_batch_items_payment_batch_id");
+
+                    b.HasIndex("VendorBankAccountId")
+                        .HasDatabaseName("ix_payment_batch_items_account");
+
+                    b.HasIndex("VendorPaymentId")
+                        .HasDatabaseName("ix_payment_batch_items_payment");
+
+                    b.ToTable("payment_batch_items", (string)null);
+                });
+
             modelBuilder.Entity("Forge.Core.Entities.PaymentTransmission", b =>
                 {
                     b.Property<int>("Id")
@@ -21502,6 +21779,111 @@ namespace Forge.Data.Migrations
                     b.ToTable("vendors");
                 });
 
+            modelBuilder.Entity("Forge.Core.Entities.VendorBankAccount", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AccountNumberEncrypted")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("account_number_encrypted");
+
+                    b.Property<string>("AccountNumberMasked")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("account_number_masked");
+
+                    b.Property<int>("AccountType")
+                        .HasColumnType("integer")
+                        .HasColumnName("account_type");
+
+                    b.Property<DateTimeOffset?>("ApprovedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("approved_at");
+
+                    b.Property<int?>("ApprovedByUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("approved_by_user_id");
+
+                    b.Property<int>("ChangedByUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("changed_by_user_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<string>("Nickname")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("nickname");
+
+                    b.Property<DateTimeOffset?>("PrenoteSentAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("prenote_sent_at");
+
+                    b.Property<string>("RoutingNumberEncrypted")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("routing_number_encrypted");
+
+                    b.Property<string>("RoutingNumberMasked")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("routing_number_masked");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("status");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<int>("VendorId")
+                        .HasColumnType("integer")
+                        .HasColumnName("vendor_id");
+
+                    b.Property<DateTimeOffset?>("VerifiedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("verified_at");
+
+                    b.Property<int?>("VerifiedByUserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("verified_by_user_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_vendor_bank_accounts");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_vendor_bank_accounts_status");
+
+                    b.HasIndex("VendorId")
+                        .HasDatabaseName("ix_vendor_bank_accounts_vendor");
+
+                    b.ToTable("vendor_bank_accounts", (string)null);
+                });
+
             modelBuilder.Entity("Forge.Core.Entities.VendorBill", b =>
                 {
                     b.Property<int>("Id")
@@ -23511,6 +23893,36 @@ namespace Forge.Data.Migrations
                     b.Navigation("BankReconciliation");
 
                     b.Navigation("JournalLine");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.BankStatementImport", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.Accounting.GlAccount", null)
+                        .WithMany()
+                        .HasForeignKey("CashGlAccountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_stmt_imports_cash_account");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.BankStatementLine", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.Accounting.BankStatementImport", "Import")
+                        .WithMany("Lines")
+                        .HasForeignKey("BankStatementImportId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_stmt_lines_import");
+
+                    b.HasOne("Forge.Core.Entities.Accounting.JournalLine", "MatchedJournalLine")
+                        .WithMany()
+                        .HasForeignKey("MatchedJournalLineId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_acct_stmt_lines_journal_line");
+
+                    b.Navigation("Import");
+
+                    b.Navigation("MatchedJournalLine");
                 });
 
             modelBuilder.Entity("Forge.Core.Entities.Accounting.Book", b =>
@@ -26201,6 +26613,35 @@ namespace Forge.Data.Migrations
                     b.Navigation("Payment");
                 });
 
+            modelBuilder.Entity("Forge.Core.Entities.PaymentBatchItem", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.PaymentBatch", "PaymentBatch")
+                        .WithMany("Items")
+                        .HasForeignKey("PaymentBatchId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_payment_batch_items_batch");
+
+                    b.HasOne("Forge.Core.Entities.VendorBankAccount", "VendorBankAccount")
+                        .WithMany()
+                        .HasForeignKey("VendorBankAccountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_payment_batch_items_account");
+
+                    b.HasOne("Forge.Core.Entities.VendorPayment", "VendorPayment")
+                        .WithMany()
+                        .HasForeignKey("VendorPaymentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_payment_batch_items_payment");
+
+                    b.Navigation("PaymentBatch");
+
+                    b.Navigation("VendorBankAccount");
+
+                    b.Navigation("VendorPayment");
+                });
+
             modelBuilder.Entity("Forge.Core.Entities.PerformanceReview", b =>
                 {
                     b.HasOne("Forge.Core.Entities.ReviewCycle", "Cycle")
@@ -27596,6 +28037,18 @@ namespace Forge.Data.Migrations
                         .HasConstraintName("fk_user_scan_identifiers__asp_net_users_user_id");
                 });
 
+            modelBuilder.Entity("Forge.Core.Entities.VendorBankAccount", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.Vendor", "Vendor")
+                        .WithMany()
+                        .HasForeignKey("VendorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_vendor_bank_accounts_vendor");
+
+                    b.Navigation("Vendor");
+                });
+
             modelBuilder.Entity("Forge.Core.Entities.VendorBill", b =>
                 {
                     b.HasOne("Forge.Core.Entities.Currency", "Currency")
@@ -27979,6 +28432,11 @@ namespace Forge.Data.Migrations
                     b.Navigation("Items");
                 });
 
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.BankStatementImport", b =>
+                {
+                    b.Navigation("Lines");
+                });
+
             modelBuilder.Entity("Forge.Core.Entities.Accounting.CostCenter", b =>
                 {
                     b.Navigation("Children");
@@ -28289,6 +28747,11 @@ namespace Forge.Data.Migrations
             modelBuilder.Entity("Forge.Core.Entities.Payment", b =>
                 {
                     b.Navigation("Applications");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.PaymentBatch", b =>
+                {
+                    b.Navigation("Items");
                 });
 
             modelBuilder.Entity("Forge.Core.Entities.PickWave", b =>
