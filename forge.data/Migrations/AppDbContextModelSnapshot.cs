@@ -1506,6 +1506,122 @@ namespace Forge.Data.Migrations
                     b.ToTable("acct_pay_runs", (string)null);
                 });
 
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.QboAccountMap", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<int>("GlAccountId")
+                        .HasColumnType("integer")
+                        .HasColumnName("gl_account_id");
+
+                    b.Property<string>("QboAccountId")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("qbo_account_id");
+
+                    b.Property<string>("QboAccountName")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("qbo_account_name");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_acct_qbo_account_maps");
+
+                    b.HasIndex("GlAccountId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_acct_qbo_account_maps_gl_account")
+                        .HasFilter("deleted_at IS NULL");
+
+                    b.ToTable("acct_qbo_account_maps", (string)null);
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.QboExportLog", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BookId")
+                        .HasColumnType("integer")
+                        .HasColumnName("book_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("text")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<DateOnly>("FromDate")
+                        .HasColumnType("date")
+                        .HasColumnName("from_date");
+
+                    b.Property<DateTimeOffset>("PushedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("pushed_at");
+
+                    b.Property<int?>("PushedBy")
+                        .HasColumnType("integer")
+                        .HasColumnName("pushed_by");
+
+                    b.Property<string>("QboDocId")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("qbo_doc_id");
+
+                    b.Property<DateOnly>("ToDate")
+                        .HasColumnType("date")
+                        .HasColumnName("to_date");
+
+                    b.Property<decimal>("TotalDebit")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("total_debit");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_acct_qbo_export_logs");
+
+                    b.HasIndex("BookId", "FromDate", "ToDate")
+                        .HasDatabaseName("ix_acct_qbo_export_logs_book_range");
+
+                    b.ToTable("acct_qbo_export_logs", (string)null);
+                });
+
             modelBuilder.Entity("Forge.Core.Entities.ActivityLog", b =>
                 {
                     b.Property<int>("Id")
@@ -23416,6 +23532,18 @@ namespace Forge.Data.Migrations
                     b.Navigation("Currency");
 
                     b.Navigation("FiscalPeriod");
+
+                    b.Navigation("GlAccount");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.QboAccountMap", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.Accounting.GlAccount", "GlAccount")
+                        .WithMany()
+                        .HasForeignKey("GlAccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_qbo_account_maps_gl_account");
 
                     b.Navigation("GlAccount");
                 });
