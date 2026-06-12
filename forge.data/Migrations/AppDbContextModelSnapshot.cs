@@ -390,6 +390,196 @@ namespace Forge.Data.Migrations
                     b.ToTable("acct_number_sequences", (string)null);
                 });
 
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.ApOpenItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("AppliedFunctionalAmount")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("applied_functional_amount");
+
+                    b.Property<decimal>("AppliedTxnAmount")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("applied_txn_amount");
+
+                    b.Property<int>("BookId")
+                        .HasColumnType("integer")
+                        .HasColumnName("book_id");
+
+                    b.Property<int>("CurrencyId")
+                        .HasColumnType("integer")
+                        .HasColumnName("currency_id");
+
+                    b.Property<DateTimeOffset>("DocumentDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("document_date");
+
+                    b.Property<string>("DocumentNumber")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("document_number");
+
+                    b.Property<DateTimeOffset>("DueDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("due_date");
+
+                    b.Property<decimal>("FxRate")
+                        .HasPrecision(18, 8)
+                        .HasColumnType("numeric(18,8)")
+                        .HasColumnName("fx_rate");
+
+                    b.Property<decimal>("OriginalFunctionalAmount")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("original_functional_amount");
+
+                    b.Property<decimal>("OriginalTxnAmount")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("original_txn_amount");
+
+                    b.Property<int>("SourceId")
+                        .HasColumnType("integer")
+                        .HasColumnName("source_id");
+
+                    b.Property<string>("SourceType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("source_type");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("status");
+
+                    b.Property<int>("VendorId")
+                        .HasColumnType("integer")
+                        .HasColumnName("vendor_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_acct_ap_open_items");
+
+                    b.HasIndex("CurrencyId")
+                        .HasDatabaseName("ix_acct_ap_open_items_currency_id");
+
+                    b.HasIndex("VendorId")
+                        .HasDatabaseName("ix_acct_ap_open_items_vendor");
+
+                    b.HasIndex("BookId", "Status")
+                        .HasDatabaseName("ix_acct_ap_open_items_book_status");
+
+                    b.HasIndex("SourceType", "SourceId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_acct_ap_open_items_source");
+
+                    b.ToTable("acct_ap_open_items", (string)null);
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.ArOpenItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("AppliedFunctionalAmount")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("applied_functional_amount");
+
+                    b.Property<decimal>("AppliedTxnAmount")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("applied_txn_amount");
+
+                    b.Property<int>("BookId")
+                        .HasColumnType("integer")
+                        .HasColumnName("book_id");
+
+                    b.Property<int>("CurrencyId")
+                        .HasColumnType("integer")
+                        .HasColumnName("currency_id");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("integer")
+                        .HasColumnName("customer_id");
+
+                    b.Property<DateTimeOffset>("DocumentDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("document_date");
+
+                    b.Property<string>("DocumentNumber")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("document_number");
+
+                    b.Property<DateTimeOffset>("DueDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("due_date");
+
+                    b.Property<decimal>("FxRate")
+                        .HasPrecision(18, 8)
+                        .HasColumnType("numeric(18,8)")
+                        .HasColumnName("fx_rate");
+
+                    b.Property<decimal>("OriginalFunctionalAmount")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("original_functional_amount");
+
+                    b.Property<decimal>("OriginalTxnAmount")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)")
+                        .HasColumnName("original_txn_amount");
+
+                    b.Property<int>("SourceId")
+                        .HasColumnType("integer")
+                        .HasColumnName("source_id");
+
+                    b.Property<string>("SourceType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("source_type");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("status");
+
+                    b.HasKey("Id")
+                        .HasName("pk_acct_ar_open_items");
+
+                    b.HasIndex("CurrencyId")
+                        .HasDatabaseName("ix_acct_ar_open_items_currency_id");
+
+                    b.HasIndex("CustomerId")
+                        .HasDatabaseName("ix_acct_ar_open_items_customer");
+
+                    b.HasIndex("BookId", "Status")
+                        .HasDatabaseName("ix_acct_ar_open_items_book_status");
+
+                    b.HasIndex("SourceType", "SourceId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_acct_ar_open_items_source");
+
+                    b.ToTable("acct_ar_open_items", (string)null);
+                });
+
             modelBuilder.Entity("Forge.Core.Entities.Accounting.BankReconciliation", b =>
                 {
                     b.Property<int>("Id")
@@ -23240,6 +23430,40 @@ namespace Forge.Data.Migrations
                     b.Navigation("Book");
 
                     b.Navigation("FiscalYear");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.ApOpenItem", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.Accounting.Book", null)
+                        .WithMany()
+                        .HasForeignKey("BookId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_ap_open_items_book");
+
+                    b.HasOne("Forge.Core.Entities.Currency", null)
+                        .WithMany()
+                        .HasForeignKey("CurrencyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_ap_open_items_currency");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.ArOpenItem", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.Accounting.Book", null)
+                        .WithMany()
+                        .HasForeignKey("BookId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_ar_open_items_book");
+
+                    b.HasOne("Forge.Core.Entities.Currency", null)
+                        .WithMany()
+                        .HasForeignKey("CurrencyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_ar_open_items_currency");
                 });
 
             modelBuilder.Entity("Forge.Core.Entities.Accounting.BankReconciliation", b =>
