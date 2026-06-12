@@ -21547,6 +21547,10 @@ namespace Forge.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("due_date");
 
+                    b.Property<int?>("ExpenseId")
+                        .HasColumnType("integer")
+                        .HasColumnName("expense_id");
+
                     b.Property<string>("ExternalId")
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
@@ -21621,6 +21625,11 @@ namespace Forge.Data.Migrations
                     b.HasIndex("CurrencyId")
                         .HasDatabaseName("ix_vendor_bills_currency");
 
+                    b.HasIndex("ExpenseId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_vendor_bills_expense_live")
+                        .HasFilter("expense_id IS NOT NULL AND status <> 4");
+
                     b.HasIndex("PurchaseOrderId")
                         .HasDatabaseName("ix_vendor_bills_po");
 
@@ -21659,6 +21668,10 @@ namespace Forge.Data.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("description");
 
+                    b.Property<int?>("JobId")
+                        .HasColumnType("integer")
+                        .HasColumnName("job_id");
+
                     b.Property<int>("LineNumber")
                         .HasColumnType("integer")
                         .HasColumnName("line_number");
@@ -21687,6 +21700,9 @@ namespace Forge.Data.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_vendor_bill_lines");
+
+                    b.HasIndex("JobId")
+                        .HasDatabaseName("ix_vendor_bill_lines_job");
 
                     b.HasIndex("PartId")
                         .HasDatabaseName("ix_vendor_bill_lines_part");
@@ -27589,6 +27605,12 @@ namespace Forge.Data.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_vendor_bills_currency");
 
+                    b.HasOne("Forge.Core.Entities.Expense", "Expense")
+                        .WithMany()
+                        .HasForeignKey("ExpenseId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_vendor_bills_expense");
+
                     b.HasOne("Forge.Core.Entities.PurchaseOrder", "PurchaseOrder")
                         .WithMany()
                         .HasForeignKey("PurchaseOrderId")
@@ -27604,6 +27626,8 @@ namespace Forge.Data.Migrations
 
                     b.Navigation("Currency");
 
+                    b.Navigation("Expense");
+
                     b.Navigation("PurchaseOrder");
 
                     b.Navigation("Vendor");
@@ -27611,6 +27635,12 @@ namespace Forge.Data.Migrations
 
             modelBuilder.Entity("Forge.Core.Entities.VendorBillLine", b =>
                 {
+                    b.HasOne("Forge.Core.Entities.Job", "Job")
+                        .WithMany()
+                        .HasForeignKey("JobId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_vendor_bill_lines_job");
+
                     b.HasOne("Forge.Core.Entities.Part", "Part")
                         .WithMany()
                         .HasForeignKey("PartId")
@@ -27629,6 +27659,8 @@ namespace Forge.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_vendor_bill_lines_bill");
+
+                    b.Navigation("Job");
 
                     b.Navigation("Part");
 
