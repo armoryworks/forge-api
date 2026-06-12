@@ -822,6 +822,17 @@ namespace Forge.Data.Migrations
                         .HasColumnType("date")
                         .HasColumnName("in_service_date");
 
+                    b.Property<decimal>("LastDepreciatedUnits")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasDefaultValue(0m)
+                        .HasColumnName("last_depreciated_units");
+
+                    b.Property<int?>("LinkedAssetId")
+                        .HasColumnType("integer")
+                        .HasColumnName("linked_asset_id");
+
                     b.Property<string>("Method")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -853,11 +864,19 @@ namespace Forge.Data.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("useful_life_months");
 
+                    b.Property<decimal?>("UsefulLifeUnits")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("useful_life_units");
+
                     b.HasKey("Id")
                         .HasName("pk_acct_fixed_assets");
 
                     b.HasIndex("BookId")
                         .HasDatabaseName("ix_acct_fixed_assets_book");
+
+                    b.HasIndex("LinkedAssetId")
+                        .HasDatabaseName("ix_acct_fixed_assets_linked_asset");
 
                     b.ToTable("acct_fixed_assets", (string)null);
                 });
@@ -23204,6 +23223,17 @@ namespace Forge.Data.Migrations
                         .HasConstraintName("fk_acct_fiscal_years_book");
 
                     b.Navigation("Book");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.FixedAsset", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.Asset", "LinkedAsset")
+                        .WithMany()
+                        .HasForeignKey("LinkedAssetId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_acct_fixed_assets_linked_asset");
+
+                    b.Navigation("LinkedAsset");
                 });
 
             modelBuilder.Entity("Forge.Core.Entities.Accounting.GlAccount", b =>
