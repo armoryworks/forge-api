@@ -1840,6 +1840,69 @@ namespace Forge.Data.Migrations
                     b.ToTable("acct_pay_runs", (string)null);
                 });
 
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.PayRunLine", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("EmployeeName")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)")
+                        .HasColumnName("employee_name");
+
+                    b.Property<decimal>("EmployerTax")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("employer_tax");
+
+                    b.Property<decimal>("FederalWithholding")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("federal_withholding");
+
+                    b.Property<decimal>("FicaEmployee")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("fica_employee");
+
+                    b.Property<decimal>("GrossPay")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("gross_pay");
+
+                    b.Property<decimal>("NetPay")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("net_pay");
+
+                    b.Property<decimal>("OtherDeductions")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("other_deductions");
+
+                    b.Property<int>("PayRunId")
+                        .HasColumnType("integer")
+                        .HasColumnName("pay_run_id");
+
+                    b.Property<decimal>("StateWithholding")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("state_withholding");
+
+                    b.HasKey("Id")
+                        .HasName("pk_acct_pay_run_lines");
+
+                    b.HasIndex("PayRunId")
+                        .HasDatabaseName("ix_acct_pay_run_lines_run");
+
+                    b.ToTable("acct_pay_run_lines", (string)null);
+                });
+
             modelBuilder.Entity("Forge.Core.Entities.Accounting.QboAccountMap", b =>
                 {
                     b.Property<int>("Id")
@@ -24188,6 +24251,18 @@ namespace Forge.Data.Migrations
                     b.Navigation("GlAccount");
                 });
 
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.PayRunLine", b =>
+                {
+                    b.HasOne("Forge.Core.Entities.Accounting.PayRun", "PayRun")
+                        .WithMany("Lines")
+                        .HasForeignKey("PayRunId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_acct_pay_run_lines_run");
+
+                    b.Navigation("PayRun");
+                });
+
             modelBuilder.Entity("Forge.Core.Entities.Accounting.QboAccountMap", b =>
                 {
                     b.HasOne("Forge.Core.Entities.Accounting.GlAccount", "GlAccount")
@@ -28468,6 +28543,11 @@ namespace Forge.Data.Migrations
                 });
 
             modelBuilder.Entity("Forge.Core.Entities.Accounting.JournalTemplate", b =>
+                {
+                    b.Navigation("Lines");
+                });
+
+            modelBuilder.Entity("Forge.Core.Entities.Accounting.PayRun", b =>
                 {
                     b.Navigation("Lines");
                 });
