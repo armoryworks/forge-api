@@ -1284,12 +1284,16 @@ namespace Forge.Data.Migrations
                         .HasColumnName("parent_account_id");
 
                     b.Property<bool>("RequiresCostCenter")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
-                        .HasColumnName("requires_cost_center");
+                        .HasColumnName("requires_cost_center")
+                        .HasDefaultValueSql("false");
 
                     b.Property<bool>("RequiresJob")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
-                        .HasColumnName("requires_job");
+                        .HasColumnName("requires_job")
+                        .HasDefaultValueSql("false");
 
                     b.HasKey("Id")
                         .HasName("pk_acct_gl_accounts");
@@ -4016,8 +4020,10 @@ namespace Forge.Data.Migrations
                         .HasColumnName("thread_last_reply_at");
 
                     b.Property<int>("ThreadReplyCount")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("integer")
-                        .HasColumnName("thread_reply_count");
+                        .HasColumnName("thread_reply_count")
+                        .HasDefaultValueSql("0");
 
                     b.Property<DateTimeOffset>("UpdatedAt")
                         .HasColumnType("timestamp with time zone")
@@ -4100,9 +4106,11 @@ namespace Forge.Data.Migrations
 
                     b.Property<string>("ChannelType")
                         .IsRequired()
+                        .ValueGeneratedOnAdd()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)")
-                        .HasColumnName("channel_type");
+                        .HasColumnName("channel_type")
+                        .HasDefaultValueSql("''");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
@@ -4113,8 +4121,10 @@ namespace Forge.Data.Migrations
                         .HasColumnName("created_by_id");
 
                     b.Property<bool>("CreatedBySystem")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
-                        .HasColumnName("created_by_system");
+                        .HasColumnName("created_by_system")
+                        .HasDefaultValueSql("false");
 
                     b.Property<DateTimeOffset?>("DeletedAt")
                         .HasColumnType("timestamp with time zone")
@@ -4139,8 +4149,10 @@ namespace Forge.Data.Migrations
                         .HasColumnName("is_group");
 
                     b.Property<bool>("IsReadOnly")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
-                        .HasColumnName("is_read_only");
+                        .HasColumnName("is_read_only")
+                        .HasDefaultValueSql("false");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -4211,9 +4223,11 @@ namespace Forge.Data.Migrations
 
                     b.Property<string>("Role")
                         .IsRequired()
+                        .ValueGeneratedOnAdd()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)")
-                        .HasColumnName("role");
+                        .HasColumnName("role")
+                        .HasDefaultValueSql("''");
 
                     b.Property<DateTimeOffset>("UpdatedAt")
                         .HasColumnType("timestamp with time zone")
@@ -6041,32 +6055,46 @@ namespace Forge.Data.Migrations
                         .HasColumnName("is_active");
 
                     b.Property<bool>("IsAerospace")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
-                        .HasColumnName("is_aerospace");
+                        .HasColumnName("is_aerospace")
+                        .HasDefaultValueSql("false");
 
                     b.Property<bool>("IsAutomotive")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
-                        .HasColumnName("is_automotive");
+                        .HasColumnName("is_automotive")
+                        .HasDefaultValueSql("false");
 
                     b.Property<bool>("IsFdaRegulated")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
-                        .HasColumnName("is_fda_regulated");
+                        .HasColumnName("is_fda_regulated")
+                        .HasDefaultValueSql("false");
 
                     b.Property<bool>("IsItarControlled")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
-                        .HasColumnName("is_itar_controlled");
+                        .HasColumnName("is_itar_controlled")
+                        .HasDefaultValueSql("false");
 
                     b.Property<bool>("IsOnCreditHold")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
-                        .HasColumnName("is_on_credit_hold");
+                        .HasColumnName("is_on_credit_hold")
+                        .HasDefaultValueSql("false");
 
                     b.Property<bool>("IsReferenceOk")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
-                        .HasColumnName("is_reference_ok");
+                        .HasColumnName("is_reference_ok")
+                        .HasDefaultValueSql("false");
 
                     b.Property<bool>("IsTaxExempt")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
-                        .HasColumnName("is_tax_exempt");
+                        .HasColumnName("is_tax_exempt")
+                        .HasDefaultValueSql("false");
 
                     b.Property<DateTimeOffset?>("LastCreditReviewDate")
                         .HasColumnType("timestamp with time zone")
@@ -8404,8 +8432,10 @@ namespace Forge.Data.Migrations
                         .HasColumnName("event_type");
 
                     b.Property<bool>("IsAllDay")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
-                        .HasColumnName("is_all_day");
+                        .HasColumnName("is_all_day")
+                        .HasDefaultValueSql("false");
 
                     b.Property<bool>("IsCancelled")
                         .HasColumnType("boolean")
@@ -8416,8 +8446,10 @@ namespace Forge.Data.Migrations
                         .HasColumnName("is_required");
 
                     b.Property<bool>("IsSystemGenerated")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
-                        .HasColumnName("is_system_generated");
+                        .HasColumnName("is_system_generated")
+                        .HasDefaultValueSql("false");
 
                     b.Property<string>("Location")
                         .HasMaxLength(200)
@@ -10129,24 +10161,32 @@ namespace Forge.Data.Migrations
                         .HasColumnName("engagement_type_id");
 
                     b.Property<decimal>("EstimatedBurdenCost")
+                        .ValueGeneratedOnAdd()
                         .HasPrecision(18, 4)
                         .HasColumnType("numeric(18,4)")
-                        .HasColumnName("estimated_burden_cost");
+                        .HasColumnName("estimated_burden_cost")
+                        .HasDefaultValueSql("0.0");
 
                     b.Property<decimal>("EstimatedLaborCost")
+                        .ValueGeneratedOnAdd()
                         .HasPrecision(18, 4)
                         .HasColumnType("numeric(18,4)")
-                        .HasColumnName("estimated_labor_cost");
+                        .HasColumnName("estimated_labor_cost")
+                        .HasDefaultValueSql("0.0");
 
                     b.Property<decimal>("EstimatedMaterialCost")
+                        .ValueGeneratedOnAdd()
                         .HasPrecision(18, 4)
                         .HasColumnType("numeric(18,4)")
-                        .HasColumnName("estimated_material_cost");
+                        .HasColumnName("estimated_material_cost")
+                        .HasDefaultValueSql("0.0");
 
                     b.Property<decimal>("EstimatedSubcontractCost")
+                        .ValueGeneratedOnAdd()
                         .HasPrecision(18, 4)
                         .HasColumnType("numeric(18,4)")
-                        .HasColumnName("estimated_subcontract_cost");
+                        .HasColumnName("estimated_subcontract_cost")
+                        .HasDefaultValueSql("0.0");
 
                     b.Property<string>("ExternalId")
                         .HasMaxLength(100)
@@ -10210,9 +10250,11 @@ namespace Forge.Data.Migrations
                         .HasColumnName("provider");
 
                     b.Property<decimal>("QuotedPrice")
+                        .ValueGeneratedOnAdd()
                         .HasPrecision(18, 4)
                         .HasColumnType("numeric(18,4)")
-                        .HasColumnName("quoted_price");
+                        .HasColumnName("quoted_price")
+                        .HasDefaultValueSql("0.0");
 
                     b.Property<decimal?>("RetainerBalanceHours")
                         .HasPrecision(10, 2)
@@ -11015,9 +11057,11 @@ namespace Forge.Data.Migrations
 
                     b.Property<string>("CapabilityFit")
                         .IsRequired()
+                        .ValueGeneratedOnAdd()
                         .HasMaxLength(40)
                         .HasColumnType("character varying(40)")
-                        .HasColumnName("capability_fit");
+                        .HasColumnName("capability_fit")
+                        .HasDefaultValueSql("''");
 
                     b.Property<string>("CompanyName")
                         .IsRequired()
@@ -11060,14 +11104,18 @@ namespace Forge.Data.Migrations
                         .HasColumnName("email");
 
                     b.Property<int>("EngagementShape")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("integer")
-                        .HasColumnName("engagement_shape");
+                        .HasColumnName("engagement_shape")
+                        .HasDefaultValueSql("0");
 
                     b.Property<string>("ExportControl")
                         .IsRequired()
+                        .ValueGeneratedOnAdd()
                         .HasMaxLength(40)
                         .HasColumnType("character varying(40)")
-                        .HasColumnName("export_control");
+                        .HasColumnName("export_control")
+                        .HasDefaultValueSql("''");
 
                     b.Property<DateTimeOffset?>("FollowUpDate")
                         .HasColumnType("timestamp with time zone")
@@ -11096,9 +11144,11 @@ namespace Forge.Data.Migrations
 
                     b.Property<string>("NdaState")
                         .IsRequired()
+                        .ValueGeneratedOnAdd()
                         .HasMaxLength(40)
                         .HasColumnType("character varying(40)")
-                        .HasColumnName("nda_state");
+                        .HasColumnName("nda_state")
+                        .HasDefaultValueSql("''");
 
                     b.Property<string>("Notes")
                         .HasMaxLength(2000)
@@ -11107,9 +11157,11 @@ namespace Forge.Data.Migrations
 
                     b.Property<string>("OutreachState")
                         .IsRequired()
+                        .ValueGeneratedOnAdd()
                         .HasMaxLength(40)
                         .HasColumnType("character varying(40)")
-                        .HasColumnName("outreach_state");
+                        .HasColumnName("outreach_state")
+                        .HasDefaultValueSql("''");
 
                     b.Property<string>("PartClassCode")
                         .HasMaxLength(100)
@@ -13187,9 +13239,11 @@ namespace Forge.Data.Migrations
                         .HasColumnName("asset_id");
 
                     b.Property<decimal>("BurdenRate")
+                        .ValueGeneratedOnAdd()
                         .HasPrecision(18, 4)
                         .HasColumnType("numeric(18,4)")
-                        .HasColumnName("burden_rate");
+                        .HasColumnName("burden_rate")
+                        .HasDefaultValueSql("0.0");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
@@ -13204,14 +13258,18 @@ namespace Forge.Data.Migrations
                         .HasColumnName("deleted_by");
 
                     b.Property<decimal>("EstimatedBurdenCost")
+                        .ValueGeneratedOnAdd()
                         .HasPrecision(18, 4)
                         .HasColumnType("numeric(18,4)")
-                        .HasColumnName("estimated_burden_cost");
+                        .HasColumnName("estimated_burden_cost")
+                        .HasDefaultValueSql("0.0");
 
                     b.Property<decimal>("EstimatedLaborCost")
+                        .ValueGeneratedOnAdd()
                         .HasPrecision(18, 4)
                         .HasColumnType("numeric(18,4)")
-                        .HasColumnName("estimated_labor_cost");
+                        .HasColumnName("estimated_labor_cost")
+                        .HasDefaultValueSql("0.0");
 
                     b.Property<int?>("EstimatedMinutes")
                         .HasColumnType("integer")
@@ -13227,18 +13285,24 @@ namespace Forge.Data.Migrations
                         .HasColumnName("is_qc_checkpoint");
 
                     b.Property<bool>("IsSubcontract")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
-                        .HasColumnName("is_subcontract");
+                        .HasColumnName("is_subcontract")
+                        .HasDefaultValueSql("false");
 
                     b.Property<decimal>("LaborRate")
+                        .ValueGeneratedOnAdd()
                         .HasPrecision(18, 4)
                         .HasColumnType("numeric(18,4)")
-                        .HasColumnName("labor_rate");
+                        .HasColumnName("labor_rate")
+                        .HasDefaultValueSql("0.0");
 
                     b.Property<decimal>("OverlapPercent")
+                        .ValueGeneratedOnAdd()
                         .HasPrecision(5, 2)
                         .HasColumnType("numeric(5,2)")
-                        .HasColumnName("overlap_percent");
+                        .HasColumnName("overlap_percent")
+                        .HasDefaultValueSql("0.0");
 
                     b.Property<int>("PartId")
                         .HasColumnType("integer")
@@ -13254,24 +13318,32 @@ namespace Forge.Data.Migrations
                         .HasColumnName("referenced_operation_id");
 
                     b.Property<decimal>("RunMinutesEach")
+                        .ValueGeneratedOnAdd()
                         .HasPrecision(10, 2)
                         .HasColumnType("numeric(10,2)")
-                        .HasColumnName("run_minutes_each");
+                        .HasColumnName("run_minutes_each")
+                        .HasDefaultValueSql("0.0");
 
                     b.Property<decimal>("RunMinutesLot")
+                        .ValueGeneratedOnAdd()
                         .HasPrecision(10, 2)
                         .HasColumnType("numeric(10,2)")
-                        .HasColumnName("run_minutes_lot");
+                        .HasColumnName("run_minutes_lot")
+                        .HasDefaultValueSql("0.0");
 
                     b.Property<decimal>("ScrapFactor")
+                        .ValueGeneratedOnAdd()
                         .HasPrecision(5, 4)
                         .HasColumnType("numeric(5,4)")
-                        .HasColumnName("scrap_factor");
+                        .HasColumnName("scrap_factor")
+                        .HasDefaultValueSql("0.0");
 
                     b.Property<decimal>("SetupMinutes")
+                        .ValueGeneratedOnAdd()
                         .HasPrecision(10, 2)
                         .HasColumnType("numeric(10,2)")
-                        .HasColumnName("setup_minutes");
+                        .HasColumnName("setup_minutes")
+                        .HasDefaultValueSql("0.0");
 
                     b.Property<int>("StepNumber")
                         .HasColumnType("integer")
@@ -13605,8 +13677,10 @@ namespace Forge.Data.Migrations
                         .HasColumnName("dimension_display_unit");
 
                     b.Property<bool>("ExcludeFromAutoPo")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
-                        .HasColumnName("exclude_from_auto_po");
+                        .HasColumnName("exclude_from_auto_po")
+                        .HasDefaultValueSql("false");
 
                     b.Property<string>("ExternalId")
                         .HasMaxLength(100)
@@ -13639,8 +13713,10 @@ namespace Forge.Data.Migrations
                         .HasColumnName("hts_code");
 
                     b.Property<int>("InspectionFrequency")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("integer")
-                        .HasColumnName("inspection_frequency");
+                        .HasColumnName("inspection_frequency")
+                        .HasDefaultValueSql("0");
 
                     b.Property<int?>("InspectionSkipAfterN")
                         .HasColumnType("integer")
@@ -13648,9 +13724,11 @@ namespace Forge.Data.Migrations
 
                     b.Property<string>("InventoryClass")
                         .IsRequired()
+                        .ValueGeneratedOnAdd()
                         .HasMaxLength(32)
                         .HasColumnType("character varying(32)")
-                        .HasColumnName("inventory_class");
+                        .HasColumnName("inventory_class")
+                        .HasDefaultValueSql("'Component'");
 
                     b.Property<bool>("IsConfigurable")
                         .ValueGeneratedOnAdd()
@@ -13702,9 +13780,11 @@ namespace Forge.Data.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
+                        .ValueGeneratedOnAdd()
                         .HasMaxLength(256)
                         .HasColumnType("character varying(256)")
-                        .HasColumnName("name");
+                        .HasColumnName("name")
+                        .HasDefaultValueSql("''");
 
                     b.Property<decimal?>("OrderMultiple")
                         .HasPrecision(18, 4)
@@ -13727,9 +13807,11 @@ namespace Forge.Data.Migrations
 
                     b.Property<string>("ProcurementSource")
                         .IsRequired()
+                        .ValueGeneratedOnAdd()
                         .HasMaxLength(32)
                         .HasColumnType("character varying(32)")
-                        .HasColumnName("procurement_source");
+                        .HasColumnName("procurement_source")
+                        .HasDefaultValueSql("'Buy'");
 
                     b.Property<string>("Provider")
                         .HasMaxLength(50)
@@ -13753,8 +13835,10 @@ namespace Forge.Data.Migrations
                         .HasColumnName("reorder_quantity");
 
                     b.Property<bool>("RequiresReceivingInspection")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
-                        .HasColumnName("requires_receiving_inspection");
+                        .HasColumnName("requires_receiving_inspection")
+                        .HasDefaultValueSql("false");
 
                     b.Property<string>("Revision")
                         .IsRequired()
@@ -13767,8 +13851,10 @@ namespace Forge.Data.Migrations
                         .HasColumnName("safety_stock_days");
 
                     b.Property<int>("SafetyStockQty")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("integer")
-                        .HasColumnName("safety_stock_qty");
+                        .HasColumnName("safety_stock_qty")
+                        .HasDefaultValueSql("0");
 
                     b.Property<int?>("SalesUomId")
                         .HasColumnType("integer")
@@ -13796,9 +13882,11 @@ namespace Forge.Data.Migrations
 
                     b.Property<string>("TraceabilityType")
                         .IsRequired()
+                        .ValueGeneratedOnAdd()
                         .HasMaxLength(16)
                         .HasColumnType("character varying(16)")
-                        .HasColumnName("traceability_type");
+                        .HasColumnName("traceability_type")
+                        .HasDefaultValueSql("'None'");
 
                     b.Property<DateTimeOffset>("UpdatedAt")
                         .HasColumnType("timestamp with time zone")
@@ -15655,16 +15743,20 @@ namespace Forge.Data.Migrations
                         .HasColumnName("part_id");
 
                     b.Property<int>("ReceivedQuantity")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("integer")
-                        .HasColumnName("received_quantity");
+                        .HasColumnName("received_quantity")
+                        .HasDefaultValueSql("0");
 
                     b.Property<DateTimeOffset?>("ReceivedToStockAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("received_to_stock_at");
 
                     b.Property<int>("ReworkQuantity")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("integer")
-                        .HasColumnName("rework_quantity");
+                        .HasColumnName("rework_quantity")
+                        .HasDefaultValueSql("0");
 
                     b.Property<string>("RunNumber")
                         .IsRequired()
@@ -15926,12 +16018,16 @@ namespace Forge.Data.Migrations
                         .HasColumnName("fx_rate_source");
 
                     b.Property<int>("Incoterm")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("integer")
-                        .HasColumnName("incoterm");
+                        .HasColumnName("incoterm")
+                        .HasDefaultValueSql("0");
 
                     b.Property<bool>("IsBlanket")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
-                        .HasColumnName("is_blanket");
+                        .HasColumnName("is_blanket")
+                        .HasDefaultValueSql("false");
 
                     b.Property<int?>("JobId")
                         .HasColumnType("integer")
@@ -16729,8 +16825,10 @@ namespace Forge.Data.Migrations
                         .HasColumnName("deleted_by");
 
                     b.Property<int>("FreightAllocationMethod")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("integer")
-                        .HasColumnName("freight_allocation_method");
+                        .HasColumnName("freight_allocation_method")
+                        .HasDefaultValueSql("0");
 
                     b.Property<DateTimeOffset?>("InspectedAt")
                         .HasColumnType("timestamp with time zone")
@@ -16753,8 +16851,10 @@ namespace Forge.Data.Migrations
                         .HasColumnName("inspection_notes");
 
                     b.Property<int>("InspectionStatus")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("integer")
-                        .HasColumnName("inspection_status");
+                        .HasColumnName("inspection_status")
+                        .HasDefaultValueSql("0");
 
                     b.Property<string>("Notes")
                         .HasMaxLength(1000)
@@ -17918,8 +18018,10 @@ namespace Forge.Data.Migrations
                         .HasColumnName("effective_to");
 
                     b.Property<bool>("ExemptFlag")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
-                        .HasColumnName("exempt_flag");
+                        .HasColumnName("exempt_flag")
+                        .HasDefaultValueSql("false");
 
                     b.Property<string>("GlPostingAccount")
                         .HasMaxLength(100)
@@ -18794,9 +18896,11 @@ namespace Forge.Data.Migrations
                         .HasColumnName("break_minutes");
 
                     b.Property<decimal>("CapacityHours")
+                        .ValueGeneratedOnAdd()
                         .HasPrecision(8, 2)
                         .HasColumnType("numeric(8,2)")
-                        .HasColumnName("capacity_hours");
+                        .HasColumnName("capacity_hours")
+                        .HasDefaultValueSql("0.0");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
@@ -18834,9 +18938,11 @@ namespace Forge.Data.Migrations
                         .HasColumnName("net_hours");
 
                     b.Property<decimal>("PremiumMultiplier")
+                        .ValueGeneratedOnAdd()
                         .HasPrecision(5, 2)
                         .HasColumnType("numeric(5,2)")
-                        .HasColumnName("premium_multiplier");
+                        .HasColumnName("premium_multiplier")
+                        .HasDefaultValueSql("1.0");
 
                     b.Property<TimeOnly>("StartTime")
                         .HasColumnType("time without time zone")
@@ -18992,8 +19098,10 @@ namespace Forge.Data.Migrations
                         .HasColumnName("shipping_cost");
 
                     b.Property<bool>("SignatureRequired")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
-                        .HasColumnName("signature_required");
+                        .HasColumnName("signature_required")
+                        .HasDefaultValueSql("false");
 
                     b.Property<int>("Status")
                         .HasColumnType("integer")
@@ -19067,8 +19175,10 @@ namespace Forge.Data.Migrations
                         .HasColumnName("inventory_relieved_at");
 
                     b.Property<bool>("IsHazmat")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
-                        .HasColumnName("is_hazmat");
+                        .HasColumnName("is_hazmat")
+                        .HasDefaultValueSql("false");
 
                     b.Property<decimal?>("Length")
                         .HasPrecision(12, 4)
@@ -20483,8 +20593,10 @@ namespace Forge.Data.Migrations
                         .HasColumnName("activity_type_id");
 
                     b.Property<decimal>("ActualLaborCost")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("numeric")
-                        .HasColumnName("actual_labor_cost");
+                        .HasColumnName("actual_labor_cost")
+                        .HasDefaultValueSql("0.0");
 
                     b.Property<decimal?>("BillRate")
                         .HasPrecision(10, 2)
@@ -20497,9 +20609,11 @@ namespace Forge.Data.Migrations
                         .HasColumnName("bill_rate_currency");
 
                     b.Property<decimal>("BurdenCost")
+                        .ValueGeneratedOnAdd()
                         .HasPrecision(18, 4)
                         .HasColumnType("numeric(18,4)")
-                        .HasColumnName("burden_cost");
+                        .HasColumnName("burden_cost")
+                        .HasDefaultValueSql("0.0");
 
                     b.Property<string>("Category")
                         .HasColumnType("text")
@@ -20526,8 +20640,10 @@ namespace Forge.Data.Migrations
                         .HasColumnName("duration_minutes");
 
                     b.Property<int>("EntryType")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("integer")
-                        .HasColumnName("entry_type");
+                        .HasColumnName("entry_type")
+                        .HasDefaultValueSql("0");
 
                     b.Property<bool>("IsBillable")
                         .ValueGeneratedOnAdd()
@@ -20548,9 +20664,11 @@ namespace Forge.Data.Migrations
                         .HasColumnName("job_id");
 
                     b.Property<decimal>("LaborCost")
+                        .ValueGeneratedOnAdd()
                         .HasPrecision(18, 4)
                         .HasColumnType("numeric(18,4)")
-                        .HasColumnName("labor_cost");
+                        .HasColumnName("labor_cost")
+                        .HasDefaultValueSql("0.0");
 
                     b.Property<string>("Notes")
                         .HasColumnType("text")
@@ -21114,8 +21232,10 @@ namespace Forge.Data.Migrations
                         .HasColumnName("user_id");
 
                     b.Property<bool>("WasSuccessful")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
-                        .HasColumnName("was_successful");
+                        .HasColumnName("was_successful")
+                        .HasDefaultValueSql("false");
 
                     b.HasKey("Id")
                         .HasName("pk_training_scan_logs");
@@ -21356,8 +21476,10 @@ namespace Forge.Data.Migrations
                         .HasColumnName("updated_at");
 
                     b.Property<int>("UserId")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("integer")
-                        .HasColumnName("user_id");
+                        .HasColumnName("user_id")
+                        .HasDefaultValueSql("0");
 
                     b.HasKey("Id")
                         .HasName("pk_user_cloud_storage_links");
@@ -22205,8 +22327,10 @@ namespace Forge.Data.Migrations
                         .HasColumnName("hts_code");
 
                     b.Property<int>("Incoterm")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("integer")
-                        .HasColumnName("incoterm");
+                        .HasColumnName("incoterm")
+                        .HasDefaultValueSql("0");
 
                     b.Property<bool>("IsApproved")
                         .HasColumnType("boolean")
@@ -22312,8 +22436,10 @@ namespace Forge.Data.Migrations
                         .HasColumnName("effective_to");
 
                     b.Property<bool>("FreightIncluded")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
-                        .HasColumnName("freight_included");
+                        .HasColumnName("freight_included")
+                        .HasDefaultValueSql("false");
 
                     b.Property<decimal>("MinQuantity")
                         .HasPrecision(18, 4)
@@ -23522,20 +23648,26 @@ namespace Forge.Data.Migrations
                         .HasColumnName("lockout_end");
 
                     b.Property<bool>("MfaEnabled")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
-                        .HasColumnName("mfa_enabled");
+                        .HasColumnName("mfa_enabled")
+                        .HasDefaultValueSql("false");
 
                     b.Property<DateTimeOffset?>("MfaEnabledAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("mfa_enabled_at");
 
                     b.Property<bool>("MfaEnforcedByPolicy")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
-                        .HasColumnName("mfa_enforced_by_policy");
+                        .HasColumnName("mfa_enforced_by_policy")
+                        .HasDefaultValueSql("false");
 
                     b.Property<int>("MfaRecoveryCodesRemaining")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("integer")
-                        .HasColumnName("mfa_recovery_codes_remaining");
+                        .HasColumnName("mfa_recovery_codes_remaining")
+                        .HasDefaultValueSql("0");
 
                     b.Property<string>("MicrosoftId")
                         .HasColumnType("text")
@@ -28452,7 +28584,7 @@ namespace Forge.Data.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_asp_net_user_claims_asp_net_users_user_id");
+                        .HasConstraintName("fk_asp_net_user_claims__asp_net_users_user_id");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<int>", b =>
@@ -28462,7 +28594,7 @@ namespace Forge.Data.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_asp_net_user_logins_asp_net_users_user_id");
+                        .HasConstraintName("fk_asp_net_user_logins__asp_net_users_user_id");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<int>", b =>
@@ -28479,7 +28611,7 @@ namespace Forge.Data.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_asp_net_user_roles_asp_net_users_user_id");
+                        .HasConstraintName("fk_asp_net_user_roles__asp_net_users_user_id");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<int>", b =>
@@ -28489,7 +28621,7 @@ namespace Forge.Data.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_asp_net_user_tokens_asp_net_users_user_id");
+                        .HasConstraintName("fk_asp_net_user_tokens__asp_net_users_user_id");
                 });
 
             modelBuilder.Entity("Forge.Core.Entities.AbcClassificationRun", b =>
