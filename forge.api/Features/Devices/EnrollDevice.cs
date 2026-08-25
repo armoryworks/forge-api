@@ -50,8 +50,8 @@ public class EnrollDeviceHandler(
     ITokenService tokenService,
     ISessionStore sessionStore,
     IRoleClaimsExpander roleClaimsExpander,
+    IDeviceCredentialService deviceCredentials,
     IClock clock,
-    IOptions<MobileOptions> options,
     IHttpContextAccessor httpContext,
     ISystemAuditWriter auditWriter)
     : IRequestHandler<EnrollDeviceCommand, MobileAuthResponseModel>
@@ -82,56 +82,16 @@ public class EnrollDeviceHandler(
         if (won == 0)
             throw new UnauthorizedAccessException("Enrollment code is invalid or expired.");
 
-        // Re-enrollment with a known UUID reclaims the row (fresh family,
-        // flags cleared) — the enrollment token authorizes it.
-        var device = await db.UserDevices
-            .IgnoreQueryFilters()
-            .FirstOrDefaultAsync(d => d.DeviceUuid == request.DeviceUuid, cancellationToken);
-
-        if (device is null)
-        {
-            device = new UserDevice { DeviceUuid = request.DeviceUuid };
-            db.UserDevices.Add(device);
-        }
-
-        device.UserId = user.Id;
-        device.Name = request.DeviceName;
-        device.Platform = request.Platform;
-        device.OsVersion = request.OsVersion;
-        device.AppVersion = request.AppVersion;
-        device.IsShared = false;
-        device.EnrolledByUserId = token.IssuedByUserId;
-        device.LastSeenAt = now;
-        device.RevokedAt = null;
-        device.RevokedByUserId = null;
-        device.IsFlagged = false;
-        device.DeletedAt = null;
-        device.DeletedBy = null;
-        await db.SaveChangesAsync(cancellationToken);
+        var credential = await deviceCredentials.MintAsync(
+            user.Id, request.DeviceUuid, request.DeviceName, request.Platform,
+            request.OsVersion, request.AppVersion,
+            enrolledByUserId: token.IssuedByUserId, cancellationToken);
+        var device = credential.Device;
 
         await db.DeviceEnrollmentTokens
             .Where(t => t.Id == token.Id)
             .ExecuteUpdateAsync(s => s.SetProperty(x => x.ConsumedByDeviceId, device.Id),
                 cancellationToken);
-
-        // Fresh refresh family. Any previous family for this device dies with
-        // the re-enrollment.
-        await db.DeviceRefreshTokens
-            .Where(t => t.UserDeviceId == device.Id && t.RevokedAt == null)
-            .ExecuteUpdateAsync(s => s.SetProperty(x => x.RevokedAt, now), cancellationToken);
-
-        var rawRefresh = OpaqueTokens.NewToken();
-        var refreshExpiresAt = now.AddDays(options.Value.RefreshTokenLifetimeDays);
-        db.DeviceRefreshTokens.Add(new DeviceRefreshToken
-        {
-            UserDeviceId = device.Id,
-            UserId = user.Id,
-            FamilyId = Guid.NewGuid(),
-            TokenHash = OpaqueTokens.Sha256Hex(rawRefresh),
-            IssuedAt = now,
-            ExpiresAt = refreshExpiresAt,
-        });
-        await db.SaveChangesAsync(cancellationToken);
 
         var roles = await roleClaimsExpander.GetEffectiveRolesAsync(user, cancellationToken);
         var access = tokenService.GenerateToken(
@@ -162,7 +122,7 @@ public class EnrollDeviceHandler(
 
         return new MobileAuthResponseModel(
             access.Token, access.ExpiresAt,
-            rawRefresh, refreshExpiresAt,
+            credential.RawRefreshToken, credential.RefreshTokenExpiresAt,
             device.Id, device.Name,
             new AuthUserResponseModel(
                 user.Id, user.Email!, user.FirstName, user.LastName,
