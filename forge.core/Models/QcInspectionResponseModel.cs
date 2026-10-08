@@ -7,6 +7,8 @@ public record QcInspectionResponseModel(
     int? ProductionRunId,
     int? TemplateId,
     string? TemplateName,
+    int? PartId,
+    string? PartNumber,
     int InspectorId,
     string InspectorName,
     string? LotNumber,
