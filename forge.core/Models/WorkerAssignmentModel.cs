@@ -8,4 +8,7 @@ public record WorkerAssignmentModel(
     string StageName,
     string StageColor,
     bool IsOverdue,
-    bool HasActiveTimer);
+    bool HasActiveTimer,
+    DateTimeOffset? TimerStartedAt,
+    string? PartNumber,
+    KioskNextOperationResponseModel? NextOperation);
