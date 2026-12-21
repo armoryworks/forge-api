@@ -11,9 +11,9 @@
 
   <ItemGroup>
 <PackageReference Include="MailKit" Version="5.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.15" />
-    <PackageReference Include="Microsoft.AspNetCore.DataProtection" Version="10.0.15" />
-    <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.16" />
+    <PackageReference Include="Microsoft.AspNetCore.DataProtection" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.16" />
     <PackageReference Include="Minio" Version="7.0.0" />
     <PackageReference Include="PuppeteerSharp" Version="25.15.0" />
     <PackageReference Include="SkiaSharp" Version="4.155.0" />
